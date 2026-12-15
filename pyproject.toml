@@ -4,8 +4,19 @@ version = "0.1.0"
 description = "Пакетный перевод ранобе (EPUB/FB2) EN→RU с единым глоссарием серии через все тома."
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Eugene Green", email = "dev@grn.one" }
+]
+keywords = ["light novel", "ranobe", "translation", "epub", "fb2", "claude", "anthropic", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Russian",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = [
     "anthropic>=0.70",
@@ -14,11 +25,15 @@ dependencies = [
     "python-dotenv>=1.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/e-grn/ranobe-translator"
+Changelog = "https://github.com/e-grn/ranobe-translator/blob/main/CHANGELOG.md"
+
 [project.scripts]
 ranobe = "ranobe_translator.cli:main"
 
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

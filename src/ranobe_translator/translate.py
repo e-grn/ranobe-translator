@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -43,8 +44,7 @@ RULES = """Ты — литературный переводчик японско
 Правила стиля этой серии:
 {style}
 
-Глоссарий серии (английский → русский):
-{glossary}"""
+Глоссарий и реестр обращений даны отдельно: в них только то, что встречается в этом фрагменте."""
 
 DEFAULT_STYLE = """- Прямая речь — по русской книжной норме, через тире с новой строки:
   — Текст реплики, — сказал он.
@@ -119,14 +119,25 @@ class Translator:
     context_paragraphs: int
     register: Register | None = None
     events: list[dict] = field(default_factory=list)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def system_static(self) -> str:
-        return RULES.format(style=self.style, glossary=Glossary.render(list(self.glossary.entries.values())))
+        """Правила и стиль — одинаковы для всех кусков серии, кэшируются."""
+        return RULES.format(style=self.style)
 
-    def system_dynamic(self, volume: str) -> str:
-        if self.register is None:
-            return ""
-        return "Реестр обращений (кто → к кому: форма), действует для этого тома:\n" + self.register.render(volume)
+    def system_dynamic(self, volume: str, text: str = "") -> str:
+        """Глоссарий и реестр обращений — только то, что встречается в тексте куска (и в хвосте контекста)."""
+        entries = self.glossary.slice_for(text) if text else []
+        parts = ["Глоссарий (английский → русский):\n" + (Glossary.render(entries) or "(в этом фрагменте терминов нет)")]
+        if self.register is not None:
+            present = {e.ru.split()[0].lower() for e in entries if e.kind == "person"}
+            pairs = [a for a in self.register.current(volume)
+                     if a.from_.split()[0].lower() in present and a.to.split()[0].lower() in present]
+            lines = "\n".join(f"- {a.from_} → {a.to}: {a.form}" + (f" ({a.note})" if a.note else "")
+                              for a in sorted(pairs, key=lambda a: (a.from_, a.to)))
+            parts.append("Реестр обращений (кто → к кому: форма) для персонажей этого фрагмента:\n"
+                         + (lines or "(пар нет — решай по общему правилу)"))
+        return "\n\n".join(parts)
 
     def _deliberate_for(self, src: str, volume: str) -> str:
         """Ручные/закреплённые записи реестра для пар, чьи оба участника есть в куске."""
@@ -138,39 +149,64 @@ class Translator:
                 and vol_no(a.since) <= vol_no(volume)]
         return "\n".join(f"{a.from_}>{a.to}:{a.form}@{a.since}" for a in sorted(keep, key=lambda a: (a.from_, a.to, a.since)))
 
-    def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str]) -> list[str]:
+    def key(self, volume: str, chunk: Chunk) -> str:
+        """Ключ кэша: текст куска + стиль + только встречающиеся в нём записи глоссария
+        + ручные записи реестра обращений для присутствующих персонажей. Правка одного имени или
+        одной пары переводит заново лишь затронутые куски; автодописывание реестра кэш не сбивает."""
         src = chunk.source_text()
-        # Ключ кэша: текст куска + стиль + только те записи глоссария, что в нём встречаются,
-        # + ручные записи реестра обращений для присутствующих персонажей. Правка одного имени или
-        # одной пары переводит заново лишь затронутые куски; автодописывание реестра кэш не сбивает.
         relevant = Glossary.render(self.glossary.slice_for(src))
-        h = text_hash(src + "\n" + self.style + "\n" + relevant + "\n" + self._deliberate_for(src, volume))
-        cached = self.store.get_chunk(volume, chunk.no, h)
-        n = len(chunk.blocks)
-        if cached is not None:
-            got = parse_marked(cached, n)
-            return [got.get(i + 1, "") for i in range(n)]
+        return text_hash(src + "\n" + self.style + "\n" + relevant + "\n" + self._deliberate_for(src, volume))
+
+    def cached(self, volume: str, chunk: Chunk, h: str) -> list[str] | None:
+        res = self.store.get_chunk(volume, chunk.no, h)
+        if res is None:
+            return None
+        got = parse_marked(res, len(chunk.blocks))
+        return [got.get(i + 1, "") for i in range(len(chunk.blocks))]
+
+    def params(self, volume: str, chunk: Chunk, prev: list[str]) -> dict:
         context = ""
         if prev:
             context = ("Конец предыдущего фрагмента (уже переведён, только для связности, не переводить):\n"
                        + "\n\n".join(prev[-self.context_paragraphs:]) + "\n\n")
-        user = context + f"Переведи {n} абзацев:\n\n" + src
-        text, usage = self.llm.call(self.system_static(), self.system_dynamic(volume), user)
+        user = context + f"Переведи {len(chunk.blocks)} абзацев:\n\n" + chunk.source_text()
+        return self.llm.params(self.system_static(), self.system_dynamic(volume, chunk.source_text()), user)
+
+    def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str]) -> list[str]:
+        """Обычный (синхронный) перевод куска; готовый ответ из Batch API берётся из store.raw."""
+        h = self.key(volume, chunk)
+        done = self.cached(volume, chunk, h)
+        if done is not None:
+            return done
+        raw = self.store.get_raw(h)
+        if raw is None:
+            p = self.params(volume, chunk, prev)
+            sys_static, sys_dyn = p["system"][0]["text"], (p["system"][1]["text"] if len(p["system"]) > 1 else "")
+            text, usage = self.llm.call(sys_static, sys_dyn, p["messages"][0]["content"])
+        else:
+            text, usage = raw
+        return self.finish(volume, chunk, h, text, usage, prev)
+
+    def finish(self, volume: str, chunk: Chunk, h: str, text: str, usage: dict, prev: list[str]) -> list[str]:
+        """Разбор ответа: блок обращений, метки абзацев, дозапрос пропусков, сохранение в кэш."""
+        n = len(chunk.blocks)
         text, observed = split_addr_block(text)
         keys = person_keys(self.glossary)
         observed = [o for o in observed if known_pair(o["from"], o["to"], keys)]
         if observed and self.register is not None:
             where = f"{volume}, кусок {chunk.no + 1}"
-            self.events.extend(self.register.apply_observed(observed, vol_label(volume), where))
-            self.register.save()
+            with self._lock:  # реестр общий для параллельных потоков тома
+                self.events.extend(self.register.apply_observed(observed, vol_label(volume), where))
+                self.register.save()
         got = parse_marked(text, n)
         missing = [i for i in range(1, n + 1) if i not in got]
         if missing and usage.get("stop") != "max_tokens":
             retry = (f"В прошлом ответе пропущены метки {missing}. Переведи ТОЛЬКО эти абзацы, с теми же метками:\n\n"
                      + "\n\n".join(f"<<{i}>> {chunk.blocks[i - 1].text}" for i in missing))
-            text2, usage2 = self.llm.call(self.system_static(), self.system_dynamic(volume), retry)
+            text2, usage2 = self.llm.call(self.system_static(), self.system_dynamic(volume, retry), retry)
             got.update(parse_marked(split_addr_block(text2)[0], n))
-            usage = {k: usage.get(k, 0) + usage2.get(k, 0) for k in ("in", "out", "cache_read")}
+            usage = {**{k: usage.get(k, 0) + usage2.get(k, 0) for k in ("in", "out", "cache_read")},
+                     "stop": usage.get("stop"), "batch": usage.get("batch")}
             text = "\n\n".join(f"<<{i}>> {got[i]}" for i in sorted(got))
         if usage.get("stop") == "max_tokens" and len(chunk.blocks) > 1:
             half = len(chunk.blocks) // 2

@@ -10,7 +10,7 @@ from __future__ import annotations
 import posixpath
 import re
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from lxml import etree
@@ -21,6 +21,7 @@ ITALIC = {"em", "i", "emphasis", "cite"}
 BOLD = {"strong", "b"}
 HEAD = {"h1", "h2", "h3", "h4", "h5", "h6", "title", "subtitle"}
 SKIP_TAGS = {"script", "style", "rt", "rp"}
+META_FILE = "__meta__"  # псевдо-файл: заголовок книги в Book.extra
 
 
 @dataclass
@@ -45,6 +46,8 @@ class Book:
     fmt: str
     title: str
     blocks: list[Block]
+    # Служебное, переводится отдельным куском: заголовок книги и оглавление (nav).
+    extra: list[Block] = field(default_factory=list)
 
     @property
     def words(self) -> int:
@@ -92,19 +95,24 @@ def _is_leaf_block(el) -> bool:
     return True
 
 
-def _blocks_from_tree(root, file: str) -> list[Block]:
-    out: list[Block] = []
-    n = 0
+def leaf_elements(root) -> list[tuple]:
+    """(элемент, текст, вид) для всех текстовых блоков — один и тот же порядок при чтении и сборке."""
+    out = []
     for el in root.iter():
         if not _is_leaf_block(el):
             continue
         text = inline_md(el)
         if not text:
             continue
-        kind = "h" if _local(el) in HEAD or _local(el.getparent()) == "title" else "p"
-        out.append(Block(file=file, index=n, kind=kind, text=text))
-        n += 1
+        parent = el.getparent()
+        kind = "h" if _local(el) in HEAD or (parent is not None and _local(parent) == "title") else "p"
+        out.append((el, text, kind))
     return out
+
+
+def _blocks_from_tree(root, file: str) -> list[Block]:
+    return [Block(file=file, index=n, kind=kind, text=text)
+            for n, (_el, text, kind) in enumerate(leaf_elements(root))]
 
 
 def epub_spine(z: zipfile.ZipFile) -> tuple[str, list[str], str, set[str]]:
@@ -115,13 +123,11 @@ def epub_spine(z: zipfile.ZipFile) -> tuple[str, list[str], str, set[str]]:
     opf = etree.fromstring(z.read(opf_path))
     items = {i.get("id"): i for i in opf.xpath("//*[local-name()='item']")}
     spine = []
-    nav = set()
     for ref in opf.xpath("//*[local-name()='itemref']"):
         item = items[ref.get("idref")]
-        href = posixpath.normpath(posixpath.join(base, item.get("href")))
-        spine.append(href)
-        if "nav" in (item.get("properties") or ""):
-            nav.add(href)
+        spine.append(posixpath.normpath(posixpath.join(base, item.get("href"))))
+    nav = {posixpath.normpath(posixpath.join(base, i.get("href"))) for i in items.values()
+           if "nav" in (i.get("properties") or "").split()}
     titles = opf.xpath("//*[local-name()='title']/text()")
     return opf_path, spine, (titles[0] if titles else ""), nav
 
@@ -134,14 +140,14 @@ def read_epub(path: Path) -> Book:
     with zipfile.ZipFile(path) as z:
         _, spine, title, nav = epub_spine(z)
         blocks: list[Block] = []
-        for href in spine:
-            if href in nav:
-                continue
+        extra: list[Block] = [Block(file=META_FILE, index=0, kind="h", text=title)] if title else []
+        for href in spine + sorted(nav - set(spine)):
             doc = parse_html(z.read(href))
             body = doc.xpath("//*[local-name()='body']")
-            if body:
-                blocks.extend(_blocks_from_tree(body[0], href))
-    return Book(path=path, fmt="epub", title=title, blocks=blocks)
+            if not body:
+                continue
+            (extra if href in nav else blocks).extend(_blocks_from_tree(body[0], href))
+    return Book(path=path, fmt="epub", title=title, blocks=blocks, extra=extra)
 
 
 def read_fb2(path: Path) -> Book:
@@ -151,7 +157,9 @@ def read_fb2(path: Path) -> Book:
     blocks: list[Block] = []
     for i, body in enumerate(root.xpath("//*[local-name()='body']")):
         blocks.extend(_blocks_from_tree(body, f"body{i}"))
-    return Book(path=path, fmt="fb2", title=(titles[0] if titles else path.stem), blocks=blocks)
+    title = titles[0] if titles else path.stem
+    return Book(path=path, fmt="fb2", title=title, blocks=blocks,
+                extra=[Block(file=META_FILE, index=0, kind="h", text=title)])
 
 
 def read_book(path: Path) -> Book:

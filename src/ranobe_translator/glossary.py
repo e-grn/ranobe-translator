@@ -92,6 +92,11 @@ class Glossary:
         return "\n".join(lines)
 
 
+def render_compact(entries) -> str:
+    """Короткий вид для сборки глоссария: только «en → ru», без заметок (глоссарий растёт с томами)."""
+    return "\n".join(f"{e.en} → {e.ru}" for e in sorted(entries, key=lambda x: x.en.lower()))
+
+
 def find_candidates(book: Book, min_count: int, context_chars: int, known: set[str]) -> list[dict]:
     total: Counter = Counter()
     mid: Counter = Counter()
@@ -166,7 +171,7 @@ def update_glossary(g: Glossary, book: Book, volume_label: str, llm: LLM, cfg_gl
     step = cfg_glossary["max_candidates_per_call"]
     for i in range(0, len(cands), step):
         batch = cands[i: i + step]
-        existing = Glossary.render(list(g.entries.values())) or "(пусто)"
+        existing = render_compact(g.entries.values()) or "(пусто)"
         user = ("Готовый глоссарий серии:\n" + existing + "\n\nКандидаты (термин | сколько раз | пример):\n"
                 + "\n".join(f"{c['term']} | {c['count']} | {c['context']}" for c in batch))
         text, usage = llm.call(GLOSSARY_RULES, "", user)

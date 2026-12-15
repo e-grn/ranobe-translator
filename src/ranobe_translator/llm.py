@@ -15,35 +15,39 @@ class LLM:
         self.model = model
         self.max_tokens = max_tokens
 
-    def call(self, system_static: str, system_dynamic: str, user: str, retries: int = 3) -> tuple[str, dict]:
-        """system_static кэшируется между вызовами (правила, стиль), system_dynamic — нет."""
+    def params(self, system_static: str, system_dynamic: str, user: str) -> dict:
+        """Параметры запроса — общие для обычного вызова и Batch API.
+        system_static кэшируется между вызовами (правила, стиль, глоссарий), system_dynamic — нет."""
         system = [{"type": "text", "text": system_static, "cache_control": {"type": "ephemeral"}}]
         if system_dynamic:
             system.append({"type": "text", "text": system_dynamic})
+        return {"model": self.model, "max_tokens": self.max_tokens, "system": system,
+                "messages": [{"role": "user", "content": user}]}
+
+    def call(self, system_static: str, system_dynamic: str, user: str, retries: int = 3) -> tuple[str, dict]:
         last_err = None
         for attempt in range(retries):
             try:
-                with self.client.messages.stream(
-                    model=self.model,
-                    max_tokens=self.max_tokens,
-                    system=system,
-                    messages=[{"role": "user", "content": user}],
-                ) as stream:
+                with self.client.messages.stream(**self.params(system_static, system_dynamic, user)) as stream:
                     msg = stream.get_final_message()
-                text = "".join(b.text for b in msg.content if b.type == "text")
-                u = msg.usage
-                usage = {
-                    "in": (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0),
-                    "out": u.output_tokens or 0,
-                    "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
-                    "stop": msg.stop_reason,
-                }
-                return text, usage
+                return message_text_usage(msg)
             except (anthropic.APIConnectionError, anthropic.RateLimitError,
                     anthropic.InternalServerError) as e:
                 last_err = e
                 time.sleep(5 * (attempt + 1))
         raise RuntimeError(f"Вызов модели не удался после {retries} попыток: {last_err}")
+
+
+def message_text_usage(msg) -> tuple[str, dict]:
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    u = msg.usage
+    usage = {
+        "in": (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0),
+        "out": u.output_tokens or 0,
+        "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+        "stop": msg.stop_reason,
+    }
+    return text, usage
 
 
 def extract_json(text: str):

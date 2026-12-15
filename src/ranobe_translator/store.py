@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import sqlite3
+import threading
 from pathlib import Path
 
 SCHEMA = """
@@ -19,6 +21,30 @@ CREATE TABLE IF NOT EXISTS chunks (
     cache_read_tokens INTEGER NOT NULL DEFAULT 0,
     created TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (volume, chunk_no, src_hash)
+);
+CREATE TABLE IF NOT EXISTS raw (
+    src_hash TEXT PRIMARY KEY,
+    text TEXT NOT NULL,
+    in_tokens INTEGER NOT NULL,
+    out_tokens INTEGER NOT NULL,
+    cache_read_tokens INTEGER NOT NULL DEFAULT 0,
+    stop TEXT,
+    batch INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS batches (
+    id TEXT PRIMARY KEY,
+    created TEXT NOT NULL DEFAULT (datetime('now')),
+    status TEXT NOT NULL DEFAULT 'submitted'   -- submitted | collected
+);
+CREATE TABLE IF NOT EXISTS batch_items (
+    batch_id TEXT NOT NULL,
+    custom_id TEXT NOT NULL,
+    src_hash TEXT NOT NULL,
+    PRIMARY KEY (batch_id, custom_id)
+);
+CREATE TABLE IF NOT EXISTS prepass (
+    volume TEXT PRIMARY KEY,
+    created TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS usage (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,11 +63,34 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-class Store:
+def _locked(fn):
+    @functools.wraps(fn)
+    def wrapper(self, *args, **kwargs):
+        with self.lock:
+            return fn(self, *args, **kwargs)
+    return wrapper
+
+
+class _LockedMeta(type):
+    """Оборачивает все публичные методы Store в блокировку."""
+    def __new__(mcs, name, bases, ns):
+        for k, v in list(ns.items()):
+            if callable(v) and not k.startswith("_"):
+                ns[k] = _locked(v)
+        return super().__new__(mcs, name, bases, ns)
+
+
+class Store(metaclass=_LockedMeta):
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(path)
+        # Потоки внутри тома пишут в один кэш: одно соединение + блокировка на каждый метод.
+        self.lock = threading.RLock()
+        self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.executescript(SCHEMA)
+        cols = {r[1] for r in self.db.execute("PRAGMA table_info(chunks)")}
+        if "batch" not in cols:  # миграция: куски, переведённые через Batch API (цена −50 %)
+            self.db.execute("ALTER TABLE chunks ADD COLUMN batch INTEGER NOT NULL DEFAULT 0")
+            self.db.commit()
 
     def get_chunk(self, volume: str, chunk_no: int, src_hash: str) -> str | None:
         row = self.db.execute(
@@ -53,10 +102,51 @@ class Store:
     def put_chunk(self, volume, chunk_no, src_hash, src_words, result, model, usage) -> None:
         self.db.execute(
             "INSERT OR REPLACE INTO chunks(volume, chunk_no, src_hash, src_words, result, model,"
-            " in_tokens, out_tokens, cache_read_tokens) VALUES (?,?,?,?,?,?,?,?,?)",
+            " in_tokens, out_tokens, cache_read_tokens, batch) VALUES (?,?,?,?,?,?,?,?,?,?)",
             (volume, chunk_no, src_hash, src_words, result, model,
-             usage["in"], usage["out"], usage.get("cache_read", 0)),
+             usage["in"], usage["out"], usage.get("cache_read", 0), int(bool(usage.get("batch")))),
         )
+        self.db.commit()
+
+    # --- сырые ответы (Batch API или прерванный разбор) и сами батчи ---
+    def put_raw(self, src_hash: str, text: str, usage: dict, batch: bool) -> None:
+        self.db.execute(
+            "INSERT OR REPLACE INTO raw(src_hash, text, in_tokens, out_tokens, cache_read_tokens, stop, batch)"
+            " VALUES (?,?,?,?,?,?,?)",
+            (src_hash, text, usage["in"], usage["out"], usage.get("cache_read", 0), usage.get("stop"), int(batch)),
+        )
+        self.db.commit()
+
+    def get_raw(self, src_hash: str) -> tuple[str, dict] | None:
+        row = self.db.execute(
+            "SELECT text, in_tokens, out_tokens, cache_read_tokens, stop, batch FROM raw WHERE src_hash=?",
+            (src_hash,),
+        ).fetchone()
+        if not row:
+            return None
+        return row[0], {"in": row[1], "out": row[2], "cache_read": row[3], "stop": row[4], "batch": bool(row[5])}
+
+    def add_batch(self, batch_id: str, items: list[tuple[str, str]]) -> None:
+        self.db.execute("INSERT INTO batches(id) VALUES (?)", (batch_id,))
+        self.db.executemany("INSERT INTO batch_items(batch_id, custom_id, src_hash) VALUES (?,?,?)",
+                            [(batch_id, c, h) for c, h in items])
+        self.db.commit()
+
+    def pending_batches(self) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT id FROM batches WHERE status='submitted' ORDER BY created")]
+
+    def batch_map(self, batch_id: str) -> dict[str, str]:
+        return dict(self.db.execute("SELECT custom_id, src_hash FROM batch_items WHERE batch_id=?", (batch_id,)))
+
+    def mark_collected(self, batch_id: str) -> None:
+        self.db.execute("UPDATE batches SET status='collected' WHERE id=?", (batch_id,))
+        self.db.commit()
+
+    def prepass_done(self, volume: str) -> bool:
+        return self.db.execute("SELECT 1 FROM prepass WHERE volume=?", (volume,)).fetchone() is not None
+
+    def mark_prepass(self, volume: str) -> None:
+        self.db.execute("INSERT OR IGNORE INTO prepass(volume) VALUES (?)", (volume,))
         self.db.commit()
 
     def log_usage(self, purpose: str, model: str, usage: dict, src_words: int = 0) -> None:

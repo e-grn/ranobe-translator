@@ -3,6 +3,8 @@
   ranobe scan  <папка>                          — серии, тома, статусы, прогноз стоимости
   ranobe glossary <папка серии> [--volumes 1,2] — собрать/дополнить глоссарий
   ranobe pilot <папка серии> --volume 1 --words 12000 — пилот: начало тома → .md в папке [RU]
+  ranobe translate <папка серии> [--volumes 1,2] [--mode sync|batch] [--yes]
+                                                — полный перевод новых томов и сборка EPUB/FB2 в [RU]
 """
 
 from __future__ import annotations
@@ -19,14 +21,35 @@ from .cost import estimate
 from .glossary import Glossary, update_glossary
 from .library import Series, find_series, scan_series
 from .llm import LLM
+from .pipeline import Pipeline, series_paths
 from .store import Store
 from .translate import Translator, check_terms, style_text, to_markdown
 
 
-def series_paths(cfg, s: Series) -> dict[str, Path]:
-    d = cfg.data_dir / s.slug
-    return {"dir": d, "glossary": d / "glossary.yaml", "style": d / "style.md",
-            "addressing": d / "addressing.yaml", "cache": d / "cache.sqlite", "reports": d / "reports"}
+def cmd_translate(args, cfg) -> None:
+    _need_key()
+    s = scan_series(Path(args.path), cfg)
+    if args.volumes:
+        wanted = {int(x) for x in args.volumes.split(",")}
+        kind = "side" if args.side else "main"
+        vols = [v for v in s.volumes if v.key and v.key[0] == kind and v.key[1] in wanted]
+    else:
+        vols = s.todo()
+    if not vols:
+        print("Нечего переводить: все тома уже есть в папке перевода.")
+        return
+    store = Store(series_paths(cfg, s)["cache"])
+    model = cfg["models"]["translate"]
+    words = sum(read_book(v.source).words for v in vols)
+    est = estimate(words, cfg, model, store)
+    price = est.usd_batch if args.mode == "batch" else est.usd
+    print(f"{s.name}: томов {len(vols)}, {words} слов · {model} · режим {args.mode}")
+    print(f"прогноз ≈ ${price:.2f} (за том ≈ ${price / len(vols):.2f}); коэффициенты: {est.source}")
+    if not args.yes and not args.max_chunks:
+        if input("Запускаем? [y/N] ").strip().lower() not in ("y", "yes", "д", "да"):
+            print("Отменено.")
+            return
+    Pipeline(cfg, s, log=lambda m: print(m, flush=True)).run(vols, args.mode, args.max_chunks or None)
 
 
 def _draft_register(reg: Register, book, g: Glossary, label: str, cfg, store: Store) -> None:
@@ -158,13 +181,21 @@ def main(argv: list[str] | None = None) -> None:
     a = sub.add_parser("glossary")
     a.add_argument("path")
     a.add_argument("--volumes", default="")
+    a = sub.add_parser("translate")
+    a.add_argument("path")
+    a.add_argument("--volumes", default="", help="номера томов через запятую; по умолчанию — все новые")
+    a.add_argument("--side", action="store_true", help="--volumes относится к побочным томам (Short Stories)")
+    a.add_argument("--mode", choices=["sync", "batch"], default="batch")
+    a.add_argument("--max-chunks", type=int, default=0, help="для проверки: только первые N кусков, без сборки")
+    a.add_argument("--yes", action="store_true", help="не спрашивать подтверждение стоимости")
     a = sub.add_parser("pilot")
     a.add_argument("path")
     a.add_argument("--volume", type=int, default=1)
     a.add_argument("--words", type=int, default=12000)
     args = ap.parse_args(argv)
     cfg = load_config()
-    {"scan": cmd_scan, "glossary": cmd_glossary, "pilot": cmd_pilot}[args.cmd](args, cfg)
+    {"scan": cmd_scan, "glossary": cmd_glossary, "pilot": cmd_pilot,
+     "translate": cmd_translate}[args.cmd](args, cfg)
 
 
 if __name__ == "__main__":
