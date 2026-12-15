@@ -17,6 +17,7 @@ import tomllib
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from .addressing import Register, update_register
@@ -30,6 +31,8 @@ from .store import Store
 from .translate import Chunk, Translator, check_terms, make_chunks, parse_marked, style_text
 
 Log = Callable[[str], None]
+# Прогресс для GUI: {'volume': метка, 'done': n, 'total': m} или {'state': текст}.
+Progress = Callable[[dict], None]
 
 
 def series_paths(cfg: Config, s: Series) -> dict[str, Path]:
@@ -116,11 +119,13 @@ def series_pending_warning(cfg: Config, s: Series) -> str:
 
 
 class Pipeline:
-    def __init__(self, cfg: Config, series: Series, log: Log = print):
+    def __init__(self, cfg: Config, series: Series, log: Log = print, progress: Progress | None = None):
         self.cfg, self.s = cfg, series
         self.p = series_paths(cfg, series)
         self._lock_path = self.p["dir"] / "run.lock"
-        self.log = lambda m: (self._touch(), log(m))
+        self._file_lock = threading.Lock()
+        self.log = lambda m: (self._touch(), self._write_log(m), log(m))
+        self.progress = progress or (lambda _d: None)
         self.store = Store(self.p["cache"])
         self.glossary = Glossary.load(self.p["glossary"])
         self.register = Register.load(self.p["addressing"])
@@ -144,6 +149,7 @@ class Pipeline:
             if self.store.prepass_done(label) or any(e.first_seen == label for e in self.glossary.entries.values()):
                 self.store.mark_prepass(label)
                 continue
+            self.progress({"state": f"предпроход {label}: глоссарий и обращения"})
             book = read_book(v.source)
             added = update_glossary(self.glossary, book, label, self.llm_aux, self.cfg["glossary"],
                                     on_usage=lambda u, w=book.words: self.store.log_usage("glossary", self.llm_aux.model, u, w))
@@ -199,7 +205,9 @@ class Pipeline:
             s.pos += 1
             self._advance(s)  # забрать идущие следом готовые куски, чтобы счётчик был честным
             with self._log_lock:
-                self.log(f"{s.label}: готово кусков {sum(x.pos for x in siblings)}/{total}")
+                done = sum(x.pos for x in siblings)
+                self.log(f"{s.label}: готово кусков {done}/{total}")
+                self.progress({"volume": s.label, "done": done, "total": total})
 
     def translate_sync(self, jobs: list[Job]) -> None:
         """Тома по очереди; внутри тома потоки параллельно (streams_per_volume в config.toml)."""
@@ -210,6 +218,8 @@ class Pipeline:
             done = sum(s.pos for s in job.streams)
             todo = sum(1 for s in job.streams if not s.done)
             self.log(f"{job.label}: кусков {total}, уже готово {done}, работающих потоков {todo}")
+            self.progress({"volume": job.label, "done": done, "total": total})
+            self.progress({"state": f"{job.label}: перевод, потоков {todo}"})
             with ThreadPoolExecutor(max_workers=max(1, len(job.streams))) as ex:
                 for f in [ex.submit(self._run_stream, s, total, job.streams) for s in job.streams]:
                     f.result()
@@ -226,6 +236,8 @@ class Pipeline:
         while True:
             for s in streams:
                 self._advance(s)
+            for j in jobs:
+                self.progress({"volume": j.label, "done": sum(s.pos for s in j.streams), "total": len(j.chunks)})
             self._build_ready(jobs)
             active = [s for s in streams if not s.done]
             if not active or self.stop.is_set():
@@ -269,6 +281,9 @@ class Pipeline:
             b = client.messages.batches.retrieve(batch_id)
             if b.processing_status == "ended":
                 break
+            rc = b.request_counts
+            ready = rc.succeeded + rc.errored + rc.canceled + rc.expired
+            self.progress({"state": f"батч {batch_id[-8:]} на сервере: готово {ready}/{ready + rc.processing}"})
             self._touch()
             if self.stop.wait(poll):  # «Стоп»: батч доработает на сервере, результаты заберём при следующем запуске
                 self.log(f"батч {batch_id} оставлен на сервере — заберу при следующем запуске")
@@ -323,6 +338,7 @@ class Pipeline:
         issues = check_terms(job.book.blocks, job.out, self.glossary)
         (reports / f"{job.label}-terms.json").write_text(json.dumps(issues, ensure_ascii=False, indent=1), encoding="utf-8")
         (reports / f"{job.label}-build.json").write_text(json.dumps(problems, ensure_ascii=False, indent=1), encoding="utf-8")
+        self.progress({"volume": job.label, "built": True, "ok": not problems})
         self.log(f"{job.label}: собрано {dst.name}; проверка сборки: {'ок' if not problems else '; '.join(problems)};"
                  f" подозрительных терминов: {len(issues)}")
         if self.cfg["output"]["remove_pilot"] and not problems:
@@ -366,6 +382,14 @@ class Pipeline:
             extra = parse_marked(extra_res, len(job.book.extra)) if extra_res else {}
             extra_ru = [extra.get(i + 1, "") for i in range(len(job.book.extra))]
             self.log(f"готово: {self.build(job, extra_ru)}")
+
+    def _write_log(self, m: str) -> None:
+        """Журнал прогона в reports/run.log — его видно и после закрытия окна."""
+        path = self.p["reports"] / "run.log"
+        with self._file_lock:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as f:
+                f.write(f"{datetime.now():%Y-%m-%d %H:%M:%S}  {m}\n")
 
     def _touch(self) -> None:
         """Метка «серия занята»: обновляется на каждом шаге журнала и при ожидании батча."""

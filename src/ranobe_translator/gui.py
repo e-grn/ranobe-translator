@@ -5,12 +5,14 @@
 
 from __future__ import annotations
 
+import ctypes
 import os
 import sys
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QSettings, Qt, QThread, Signal
+from PySide6.QtCore import QObject, QSettings, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication,
@@ -23,6 +25,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QPlainTextEdit,
+    QProgressBar,
     QPushButton,
     QSplitter,
     QTreeWidget,
@@ -33,11 +36,13 @@ from PySide6.QtWidgets import (
 
 from .book import read_book
 from .config import Config, api_key_present, load_config
-from .cost import estimate
+from .cost import estimate, spent_usd
 from .library import Series, Volume, find_series
-from .pipeline import Pipeline, series_busy, series_paths, series_pending_warning
+from .pipeline import Pipeline, series_busy, series_paths, series_pending_warning, vol_label
 from .store import Store
 
+# Windows: не давать системе уснуть, пока идёт перевод (батч ждёт часами)
+ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
 STATUS_RU = {"todo": "не переведён", "done": "готов", "convert": "нужна конвертация", "pilot": "только пилот"}
 SELECTABLE = ("todo", "pilot")
 
@@ -81,6 +86,7 @@ class ScanWorker(QObject):
 
 class TranslateWorker(QObject):
     log = Signal(str)
+    progress = Signal(dict)
     finished = Signal()
 
     def __init__(self, cfg: Config, jobs: list[tuple[Series, list[Volume]]], mode: str):
@@ -94,7 +100,9 @@ class TranslateWorker(QObject):
             for series, vols in self.jobs:
                 if self.stopped:
                     break
-                self.current = Pipeline(self.cfg, series, log=self.log.emit)
+                key = str(series.source_dir)
+                self.current = Pipeline(self.cfg, series, log=self.log.emit,
+                                        progress=lambda d, k=key: self.progress.emit({**d, "series": k}))
                 done = [v for v in vols if v.status == "done"]
                 todo = [v for v in vols if v.status != "done"]
                 if done:  # готовые тома — только пересборка из переведённого текста, без API
@@ -124,6 +132,17 @@ class MainWindow(QMainWindow):
         self._stores: dict[str, Store] = {}
         self._rescan_after = False
         self.infos: list[VolInfo] = []
+        self.vol_items: dict[tuple[str, str], QTreeWidgetItem] = {}
+        self.vol_progress: dict[tuple[str, str], tuple[int, int]] = {}
+        self.run_series: list[Series] = []
+        self.run_started: datetime | None = None
+        self.run_forecast = 0.0
+        self.run_spent = 0.0
+        self.run_state = ""
+        self._last_price = 0.0
+        self._ticks = 0
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.tick)
         self.thread: QThread | None = None
         self.worker: QObject | None = None
         self.setWindowTitle("Ranobe Translator — перевод ранобе EN → RU")
@@ -169,6 +188,10 @@ class MainWindow(QMainWindow):
         self.mode_box.setCurrentIndex(0 if self.settings.value("mode", "batch") == "batch" else 1)
         self.mode_box.currentIndexChanged.connect(self.update_summary)
         row.addWidget(self.mode_box)
+        row.addSpacing(16)
+        thinking = self.cfg["models"].get("translate_thinking", "default")
+        row.addWidget(QLabel("обдумывание при переводе: " + ("выкл" if thinking == "off" else "вкл")
+                             + "  (config.toml → translate_thinking)"))
         row.addStretch(1)
         self.key_label = QLabel()
         row.addWidget(self.key_label)
@@ -193,6 +216,18 @@ class MainWindow(QMainWindow):
         lay.addWidget(self.summary)
 
         row = QHBoxLayout()
+        self.bar = QProgressBar()
+        self.bar.setFormat("%v / %m кусков (%p%)")
+        self.bar.setMinimumWidth(280)
+        row.addWidget(self.bar)
+        self.run_label = QLabel()
+        row.addWidget(self.run_label, 1)
+        self.run_widgets = (self.bar, self.run_label)
+        for w in self.run_widgets:
+            w.setVisible(False)
+        lay.addLayout(row)
+
+        row = QHBoxLayout()
         self.run_btn = QPushButton("Перевести выбранные")
         self.run_btn.clicked.connect(self.start_translate)
         row.addWidget(self.run_btn)
@@ -202,7 +237,8 @@ class MainWindow(QMainWindow):
         row.addWidget(self.stop_btn)
         row.addStretch(1)
         for title, key in (("Папка перевода", "target"), ("Глоссарий", "glossary"),
-                           ("Обращения", "addressing"), ("Стиль", "style"), ("Отчёты", "reports")):
+                           ("Обращения", "addressing"), ("Стиль", "style"), ("Отчёты", "reports"),
+                           ("Журнал", "runlog")):
             btn = QPushButton(title)
             btn.clicked.connect(lambda _=False, k=key: self.open_series_file(k))
             row.addWidget(btn)
@@ -247,6 +283,7 @@ class MainWindow(QMainWindow):
         model = self.model_box.currentText()
         self.tree.blockSignals(True)
         self.tree.clear()
+        self.vol_items.clear()
         by_series: dict[str, list[VolInfo]] = {}
         for i in self.infos:
             by_series.setdefault(str(i.series.source_dir), []).append(i)
@@ -282,6 +319,7 @@ class MainWindow(QMainWindow):
                 it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 it.setCheckState(0, Qt.CheckState.Checked if i.volume.status in SELECTABLE else Qt.CheckState.Unchecked)
                 it.setData(0, Qt.ItemDataRole.UserRole, ("volume", i))
+                self.vol_items[(str(s.source_dir), vol_label(i.volume))] = it
                 for c in (2, 3, 4):
                     it.setTextAlignment(c, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 top.addChild(it)
@@ -336,6 +374,7 @@ class MainWindow(QMainWindow):
         n = max(1, len(paid))
         batch_mode = self.mode_box.currentData() == "batch"
         price = total_batch if batch_mode else total_usd
+        self._last_price = price
         words_s = f"{words:,}".replace(",", " ")
         rebuild = len(sel) - len(paid)
         self.summary.setText(
@@ -384,9 +423,22 @@ class MainWindow(QMainWindow):
             return
         self.run_btn.setEnabled(False)
         self.rescan_btn.setEnabled(False)
+        self.model_box.setEnabled(False)
+        self.mode_box.setEnabled(False)
         self.stop_btn.setEnabled(True)
+        self.run_series = [s for s, _ in groups.values()]
+        self.run_started = datetime.now(UTC)
+        self.run_forecast, self.run_spent, self.run_state, self._ticks = self._last_price, 0.0, "запуск", 0
+        self.vol_progress.clear()
+        self.bar.setRange(0, 0)  # «бегущая» полоса, пока не пришли первые счётчики
+        for w in self.run_widgets:
+            w.setVisible(True)
+        self._keep_awake(True)
+        self.timer.start(1000)
+        self.append_log(f"== запуск: прогноз ≈ ${self.run_forecast:.2f}, режим {mode}")
         self._start(TranslateWorker(cfg, list(groups.values()), mode), self.on_translated)
         self.worker.log.connect(self.append_log)
+        self.worker.progress.connect(self.on_progress)
 
     def stop_translate(self) -> None:
         if isinstance(self.worker, TranslateWorker):
@@ -396,11 +448,75 @@ class MainWindow(QMainWindow):
 
     def on_translated(self) -> None:
         self.stop_btn.setEnabled(False)
-        self.append_log("— готово —")
+        self.timer.stop()
+        self._keep_awake(False)
+        self.refresh_spent()
+        self.run_state = "завершено"
+        self.tick(count=False)
+        self.append_log(f"— готово — прошло {self._elapsed()}, потрачено ≈ ${self.run_spent:.2f}"
+                        f" (прогноз ≈ ${self.run_forecast:.2f})")
+        self.model_box.setEnabled(True)
+        self.mode_box.setEnabled(True)
+        QApplication.alert(self)
         self._rescan_after = True  # пересканировать, когда фоновый поток закроется
 
+    # ---------- ход прогона ----------
+    def on_progress(self, d: dict) -> None:
+        if "state" in d:
+            self.run_state = d["state"]
+            self.tick(count=False)
+            return
+        key = (d["series"], d["volume"])
+        it = self.vol_items.get(key)
+        if d.get("built"):
+            total = self.vol_progress.get(key, (0, 0))[1]
+            self.vol_progress[key] = (total, total)
+            if it:
+                it.setText(1, "собран ✓" if d.get("ok") else "собран, есть замечания")
+        else:
+            self.vol_progress[key] = (d["done"], d["total"])
+            if it and d["total"]:
+                it.setText(1, f"в работе {d['done']}/{d['total']}")
+        done = sum(a for a, _ in self.vol_progress.values())
+        total = sum(b for _, b in self.vol_progress.values())
+        if total:
+            self.bar.setRange(0, total)
+            self.bar.setValue(done)
+
+    def tick(self, count: bool = True) -> None:
+        if count:
+            self._ticks += 1
+            every = int(self.cfg.raw.get("gui", {}).get("spend_refresh_seconds", 30))
+            if self._ticks % max(1, every) == 0:
+                self.refresh_spent()
+        self.run_label.setText(f"{self.run_state} · прошло {self._elapsed()} · потрачено ≈ ${self.run_spent:.2f}"
+                               f" из прогноза ≈ ${self.run_forecast:.2f}")
+
+    def refresh_spent(self) -> None:
+        if not self.run_started:
+            return
+        since = self.run_started.strftime("%Y-%m-%d %H:%M:%S")  # SQLite datetime('now') — UTC
+        total = 0.0
+        for s in self.run_series:
+            store = self._store(s)
+            if store:
+                total += spent_usd(store.spent_since(since), self.cfg)
+        self.run_spent = total
+
+    def _elapsed(self) -> str:
+        if not self.run_started:
+            return "0:00:00"
+        sec = int((datetime.now(UTC) - self.run_started).total_seconds())
+        return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+    def _keep_awake(self, on: bool) -> None:
+        if sys.platform != "win32" or not self.cfg.raw.get("gui", {}).get("keep_awake", True):
+            return
+        flags = ES_CONTINUOUS | ES_SYSTEM_REQUIRED if on else ES_CONTINUOUS
+        ctypes.windll.kernel32.SetThreadExecutionState(flags)
+
     def append_log(self, line: str) -> None:
-        self.log.appendPlainText(line)
+        self.log.appendPlainText(f"{datetime.now():%H:%M:%S}  {line}")
         self.statusBar().showMessage(line, 8000)
 
     # ---------- открыть файлы ----------
@@ -415,7 +531,9 @@ class MainWindow(QMainWindow):
         s = self._current_series()
         if s is None:
             return
-        path = s.target_dir if key == "target" else series_paths(self.cfg, s)[key]
+        paths = series_paths(self.cfg, s)
+        path = (s.target_dir if key == "target" else
+                paths["reports"] / "run.log" if key == "runlog" else paths[key])
         if not path.exists():
             QMessageBox.information(self, "Нет файла", f"Пока нет: {path}")
             return

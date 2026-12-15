@@ -54,3 +54,16 @@ def estimate(words: int, cfg: Config, model: str, store: Store | None = None,
     src = "config" if src_sync == src_batch == "config" else f"measured (обычный: {src_sync}, batch: {src_batch})"
     return Estimate(words=words, in_tokens=int(tin), cache_read_tokens=int(tcr), out_tokens=int(tout),
                     usd=usd, usd_batch=usd_b * p.get("batch_discount", 1.0), source=src)
+
+
+def spent_usd(rows: list[tuple[str, int, int, int, int]], cfg: Config) -> float:
+    """Цена фактического расхода (строки Store.spent_since); модель без цены в config — не считается."""
+    total = 0.0
+    for model, batch, tin, tout, tcr in rows:
+        try:
+            p = cfg.price(model)
+        except KeyError:
+            continue
+        usd = ((tin or 0) * p["input"] + (tcr or 0) * p.get("cache_read", p["input"]) + (tout or 0) * p["output"]) / 1e6
+        total += usd * (p.get("batch_discount", 1.0) if batch else 1.0)
+    return total

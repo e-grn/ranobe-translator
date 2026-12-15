@@ -195,6 +195,17 @@ class Store(metaclass=_LockedMeta):
         return {"in_per_word": tin / words, "cache_read_per_word": tcr / words,
                 "out_per_word": tout / words, "chunks": n, "words": words}
 
+    def spent_since(self, since: str) -> list[tuple[str, int, int, int, int]]:
+        """Токены с момента since (UTC, 'YYYY-MM-DD HH:MM:SS'): (модель, батч, вход, выход, кэш).
+        Переводы кусков и служебные вызовы (глоссарий, обращения — обычные запросы)."""
+        rows = list(self.db.execute(
+            "SELECT model, batch, SUM(in_tokens), SUM(out_tokens), SUM(cache_read_tokens) FROM chunks"
+            " WHERE created >= ? GROUP BY model, batch", (since,)))
+        rows += [(m, 0, a, b, c) for m, a, b, c in self.db.execute(
+            "SELECT model, SUM(in_tokens), SUM(out_tokens), SUM(cache_read_tokens) FROM usage"
+            " WHERE created >= ? GROUP BY model", (since,))]
+        return rows
+
     def glossary_usage(self) -> dict | None:
         """Токены сборки глоссария на слово тома."""
         row = self.db.execute(
