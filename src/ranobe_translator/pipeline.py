@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from collections.abc import Callable
@@ -94,10 +95,30 @@ def split_streams(chunks: list[Chunk], n: int) -> list[list[Chunk]]:
     return [chunks[a:b] for a, b in zip(bounds, bounds[1:], strict=False) if b > a]
 
 
+def series_busy(cfg: Config, s: Series) -> str:
+    """Почему серию сейчас нельзя запускать (идёт другой прогон — свежая метка run.lock). Пусто — можно."""
+    lock = series_paths(cfg, s)["dir"] / "run.lock"
+    stale = cfg["batch"].get("lock_stale_minutes", 15) * 60
+    if lock.exists() and time.time() - lock.stat().st_mtime < stale:
+        return "по серии уже идёт перевод (другое окно или командная строка)"
+    return ""
+
+
+def series_pending_warning(cfg: Config, s: Series) -> str:
+    """Недавно отправленный и не собранный батч без метки «занято»: его может ждать запуск без метки,
+    а может — просто остановленный прогон (тогда новый запуск его заберёт). Решает человек."""
+    path = series_paths(cfg, s)["cache"]
+    if path.exists() and Store(path).recent_pending(cfg["batch"].get("pending_busy_minutes", 60)):
+        return "по серии недавно отправлен батч, который ещё никто не забрал"
+    return ""
+
+
 class Pipeline:
     def __init__(self, cfg: Config, series: Series, log: Log = print):
-        self.cfg, self.s, self.log = cfg, series, log
+        self.cfg, self.s = cfg, series
         self.p = series_paths(cfg, series)
+        self._lock_path = self.p["dir"] / "run.lock"
+        self.log = lambda m: (self._touch(), log(m))
         self.store = Store(self.p["cache"])
         self.glossary = Glossary.load(self.p["glossary"])
         self.register = Register.load(self.p["addressing"])
@@ -109,6 +130,9 @@ class Pipeline:
                              style=style_text(self.p["style"]), context_paragraphs=ch["context_paragraphs"],
                              register=self.register)
         self._log_lock = threading.Lock()
+        self._built: set[str] = set()
+        self._build_enabled = True
+        self.stop = threading.Event()  # GUI: «Стоп» — мягкая остановка между кусками и волнами
 
     # ---------- предпроход ----------
     def prepass(self, volumes: list[Volume]) -> None:
@@ -167,7 +191,7 @@ class Pipeline:
     def _run_stream(self, s: Stream, total: int, siblings: list[Stream]) -> None:
         while True:
             self._advance(s)
-            if s.done:
+            if s.done or self.stop.is_set():
                 return
             s.out.extend(self.tr.translate_chunk(s.label, s.chunks[s.pos], s.out, s.lead))
             s.pos += 1
@@ -187,6 +211,9 @@ class Pipeline:
             with ThreadPoolExecutor(max_workers=max(1, len(job.streams))) as ex:
                 for f in [ex.submit(self._run_stream, s, total, job.streams) for s in job.streams]:
                     f.result()
+            if self.stop.is_set():
+                return
+            self._build_ready([job])
 
     def translate_batch(self, jobs: list[Job]) -> None:
         """Волна = по куску из каждого незаконченного потока всех томов (потоков больше — волн меньше)."""
@@ -197,8 +224,9 @@ class Pipeline:
         while True:
             for s in streams:
                 self._advance(s)
+            self._build_ready(jobs)
             active = [s for s in streams if not s.done]
-            if not active:
+            if not active or self.stop.is_set():
                 return
             wave += 1
             if len(active) < bcfg["min_requests"]:
@@ -239,7 +267,10 @@ class Pipeline:
             b = client.messages.batches.retrieve(batch_id)
             if b.processing_status == "ended":
                 break
-            time.sleep(poll)
+            self._touch()
+            if self.stop.wait(poll):  # «Стоп»: батч доработает на сервере, результаты заберём при следующем запуске
+                self.log(f"батч {batch_id} оставлен на сервере — заберу при следующем запуске")
+                return
         mapping = self.store.batch_map(batch_id)
         ok = 0
         for r in client.messages.batches.results(batch_id):
@@ -279,10 +310,41 @@ class Pipeline:
                     self.log(f"{job.label}: удалён пилотный файл {f.name}")
         return dst
 
+    def _build_ready(self, jobs: list[Job]) -> None:
+        """Собирает том, как только все его куски готовы, — не дожидаясь остальных томов прогона."""
+        if not self._build_enabled:
+            return
+        for job in jobs:
+            if job.done and job.label not in self._built:
+                self._built.add(job.label)
+                self.log(f"готово: {self.build(job, self.translate_extra(job))}")
+
+    def _touch(self) -> None:
+        """Метка «серия занята»: обновляется на каждом шаге журнала и при ожидании батча."""
+        if getattr(self, "_locked", False):
+            self._lock_path.write_text(f"{os.getpid()}\n", encoding="utf-8")
+
     def run(self, volumes: list[Volume], mode: str, max_chunks: int | None = None, build: bool = True) -> None:
+        busy = series_busy(self.cfg, self.s)
+        if busy:
+            raise RuntimeError(f"{self.s.name}: {busy}")
+        self._locked = True
+        self._touch()
+        try:
+            self._run(volumes, mode, max_chunks, build)
+        finally:
+            self._locked = False
+            self._lock_path.unlink(missing_ok=True)
+
+    def _run(self, volumes: list[Volume], mode: str, max_chunks: int | None, build: bool) -> None:
+        self._build_enabled = build and not max_chunks
         self.prepass(volumes)
+        if self.stop.is_set():
+            return
         jobs = [self.make_job(v, max_chunks) for v in volumes]
         (self.translate_batch if mode == "batch" else self.translate_sync)(jobs)
+        if self.stop.is_set():
+            self.log("остановлено; следующий запуск продолжит с того же места")
         if self.tr.events:
             rep = self.p["reports"] / "addressing-events.json"
             rep.parent.mkdir(parents=True, exist_ok=True)
@@ -291,8 +353,4 @@ class Pipeline:
             changes = [e for e in self.tr.events if e["event"] in ("change", "mismatch", "conflict_locked")]
             self.log(f"обращения: новых пар {sum(e['event'] == 'new' for e in self.tr.events)},"
                      f" смен и расхождений {len(changes)} → {rep.name}")
-        for job in jobs:
-            if not build or max_chunks:
-                continue
-            build_path = self.build(job, self.translate_extra(job))
-            self.log(f"готово: {build_path}")
+        self._build_ready(jobs)

@@ -135,6 +135,11 @@ class Store(metaclass=_LockedMeta):
     def pending_batches(self) -> list[str]:
         return [r[0] for r in self.db.execute("SELECT id FROM batches WHERE status='submitted' ORDER BY created")]
 
+    def recent_pending(self, minutes: int) -> list[str]:
+        """Несобранные батчи, отправленные за последние N минут (признак, что их ждёт другой запуск)."""
+        return [r[0] for r in self.db.execute(
+            "SELECT id FROM batches WHERE status='submitted' AND created >= datetime('now', ?)", (f"-{minutes} minutes",))]
+
     def batch_map(self, batch_id: str) -> dict[str, str]:
         return dict(self.db.execute("SELECT custom_id, src_hash FROM batch_items WHERE batch_id=?", (batch_id,)))
 

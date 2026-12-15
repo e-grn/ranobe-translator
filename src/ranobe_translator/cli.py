@@ -29,6 +29,8 @@ from .translate import Translator, check_terms, style_text, to_markdown
 def cmd_translate(args, cfg) -> None:
     _need_key()
     s = scan_series(Path(args.path), cfg)
+    if s.source_lang not in cfg["languages"].get("supported_sources", ["en"]):
+        raise SystemExit(f"Исходный язык «{s.source_lang}» пока не поддерживается (японский — этап 5 в ROADMAP).")
     if args.volumes:
         wanted = {int(x) for x in args.volumes.split(",")}
         kind = "side" if args.side else "main"
@@ -49,7 +51,10 @@ def cmd_translate(args, cfg) -> None:
         if input("Запускаем? [y/N] ").strip().lower() not in ("y", "yes", "д", "да"):
             print("Отменено.")
             return
-    Pipeline(cfg, s, log=lambda m: print(m, flush=True)).run(vols, args.mode, args.max_chunks or None)
+    try:
+        Pipeline(cfg, s, log=lambda m: print(m, flush=True)).run(vols, args.mode, args.max_chunks or None)
+    except RuntimeError as e:
+        raise SystemExit(str(e)) from e
 
 
 def _draft_register(reg: Register, book, g: Glossary, label: str, cfg, store: Store) -> None:

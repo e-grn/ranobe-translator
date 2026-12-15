@@ -53,3 +53,4 @@ data/series/*/cache.sqlite*
 data/series/*/work/
 # Отчёты проверки содержат фрагменты перевода — в публичный репо не идут.
 data/series/*/reports/
+data/series/*/run.lock

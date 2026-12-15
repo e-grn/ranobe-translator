@@ -1,6 +1,10 @@
 # Глоссарий серии. Правьте ru свободно; поставьте locked: true, чтобы модель
 # никогда не меняла запись. Новые термины дописываются при обработке новых томов.
 entries:
+- en: Accelerate Potion
+  ru: Зелье ускорения
+  kind: item
+  first_seen: vol06
 - en: Almighty Paralysis Removal
   ru: Универсальное средство от паралича
   kind: item
@@ -16,6 +20,29 @@ entries:
   kind: item
   note: лекарство, получившееся при алхимии
   first_seen: vol03
+- en: Arondight
+  ru: Арондайт
+  kind: item
+  note: священный меч
+  first_seen: vol06
+- en: Black Cave Cricket Spear
+  ru: Копьё чёрнопещерного сверчка
+  kind: item
+  first_seen: vol04
+- en: Black Flame Bone Swords
+  ru: Костяные мечи чёрного пламени
+  kind: item
+  note: оружие Короля нежити
+  first_seen: vol05
+- en: Black Warped Stone
+  ru: Чёрный искривлённый камень
+  kind: item
+  first_seen: vol04
+- en: Blaze Rod
+  ru: Пламенный жезл
+  kind: item
+  note: более мощная версия Огненного жезла
+  first_seen: vol06
 - en: Broken Mirror
   ru: Разбитое зеркало
   kind: item
@@ -31,11 +58,36 @@ entries:
   kind: item
   note: практическая книга в книжной лавке
   first_seen: vol02
+- en: Chaftal
+  ru: Шафтал
+  kind: item
+  note: магические доспехи
+  first_seen: vol06
+- en: Claidheamh Soluis
+  ru: Клаумх Солас
+  kind: item
+  note: священный меч, вариант написания Claíomh Solais
+  first_seen: vol06
 - en: Claíomh Solais
   ru: Клаумх Солас
   kind: item
   note: священный меч, охраняющий королевство
   first_seen: vol01
+- en: Corpse of Sara
+  ru: Труп Сары
+  kind: item
+  note: название предмета в AR
+  first_seen: vol05
+- en: Demon Blade Gjallarhorn
+  ru: Демонический клинок Гьяллархорн
+  kind: item
+  note: Подделка под Священный меч, выданная демоном
+  first_seen: vol04
+- en: Demon Summoning
+  ru: Призыв демона
+  kind: item
+  note: книга заклинаний
+  first_seen: vol06
 - en: Divine Blade
   ru: Божественный клинок
   kind: item
@@ -56,6 +108,24 @@ entries:
   kind: item
   note: материал для изготовления противоядия
   first_seen: vol02
+- en: Durandal
+  ru: Дюрандаль
+  kind: item
+  note: меч
+  first_seen: vol05
+- en: Dwarf Elixir
+  ru: Эликсир гномов
+  kind: item
+  first_seen: vol05
+- en: Dwarf Oil
+  ru: Масло гномов
+  kind: item
+  first_seen: vol05
+- en: Dwarf Water
+  ru: Вода гномов
+  kind: item
+  note: жидкость для закалки
+  first_seen: vol05
 - en: Edible Plants on Your Journey
   ru: Съедобные растения в дороге
   kind: item
@@ -71,6 +141,24 @@ entries:
   kind: item
   note: меч из запасов Сато
   first_seen: vol01
+- en: Fairy Sword
+  ru: Фейский меч
+  kind: item
+  first_seen: vol05
+- en: Fairy Sword Trazayuya
+  ru: Фейский меч Тразаюя
+  kind: item
+  first_seen: vol05
+- en: Fire Rod
+  ru: Огненный жезл
+  kind: item
+  note: магический инструмент
+  first_seen: vol05
+- en: Fire Rods
+  ru: Огненные жезлы
+  kind: item
+  note: магический инструмент
+  first_seen: vol05
 - en: Floating Board
   ru: Парящая доска
   kind: item
@@ -96,31 +184,166 @@ entries:
   kind: item
   note: священный меч, оставленный королём Ямато
   first_seen: vol01
+- en: Hayato's Holy Armor
+  ru: Священная броня Хаято
+  kind: item
+  first_seen: vol06
+- en: Heavenly Holy Sword
+  ru: Небесный священный меч
+  kind: item
+  note: дар богини Парион королю
+  first_seen: vol05
+- en: Holy Armor
+  ru: Священная броня
+  kind: item
+  first_seen: vol05
+- en: Holy Arrow
+  ru: Священная стрела
+  kind: item
+  first_seen: vol04
+- en: Holy Arrows
+  ru: Священные стрелы
+  kind: item
+  first_seen: vol05
+- en: Holy Shield
+  ru: Священный щит
+  kind: item
+  first_seen: vol05
+- en: Holy Short Spear
+  ru: Священное короткое копьё
+  kind: item
+  first_seen: vol05
+- en: Holy Short Spears
+  ru: Священные короткие копья
+  kind: item
+  first_seen: vol05
+- en: Holy Spear
+  ru: Священное копьё
+  kind: item
+  first_seen: vol05
+- en: Holy Spear Longinus
+  ru: Священное копьё Лонгин
+  kind: item
+  first_seen: vol05
+- en: Holy Stone
+  ru: Священный камень
+  kind: item
+  note: магический источник энергии
+  first_seen: vol04
+- en: Holy Stones
+  ru: Священные камни
+  kind: item
+  first_seen: vol04
 - en: Holy Sword
   ru: Священный меч
   kind: item
   note: меч героя, светится синим
   first_seen: vol01
+- en: Holy Sword Arondight
+  ru: Священный меч Арондайт
+  kind: item
+  first_seen: vol06
 - en: Holy Sword Claidheamh Soluis
   ru: Священный меч Клаумх Солас
   kind: item
   note: меч, разделявшийся на тринадцать мечей
   first_seen: vol03
+- en: Holy Sword Durandal
+  ru: Священный меч Дюрандаль
+  kind: item
+  first_seen: vol05
+- en: Holy Sword Excalibur
+  ru: Священный меч Экскалибур
+  kind: item
+  note: меч Сато
+  first_seen: vol04
+- en: Holy Sword Gallatin
+  ru: Священный меч Галлатин
+  kind: item
+  first_seen: vol05
+- en: Holy Sword Gjallarhorn
+  ru: Священный меч Гьяллархорн
+  kind: item
+  note: меч Хауто
+  first_seen: vol04
 - en: Holy Swords
   ru: Священные мечи
   kind: item
   note: мн. число
   first_seen: vol01
+- en: Holy Weapons
+  ru: Священное оружие
+  kind: item
+  first_seen: vol05
 - en: HP Recovery Potions
   ru: Зелья восстановления HP
   kind: item
   note: подпапка Хранилища
   first_seen: vol03
+- en: Item Bag
+  ru: Сумка предметов
+  kind: item
+  first_seen: vol06
+- en: Item Bags
+  ru: Сумки предметов
+  kind: item
+  first_seen: vol06
+- en: Jules Verne
+  ru: «Жюль Верн»
+  kind: item
+  note: измерительная подводная лодка
+  first_seen: vol06
+- en: King Yamato’s Holy Sword
+  ru: Священный меч короля Ямато
+  kind: item
+  first_seen: vol05
+- en: Kite Shield
+  ru: Каплевидный щит
+  kind: item
+  first_seen: vol06
+- en: Lesser Garage Bag
+  ru: Малая сумка-гараж
+  kind: item
+  first_seen: vol04
 - en: Light Shower Chandelier
   ru: Люстра «Световой ливень»
   kind: item
   note: магический светильник
   first_seen: vol01
+- en: Magic Bag
+  ru: Магическая сумка
+  kind: item
+  first_seen: vol06
+- en: Magic Bags
+  ru: Магические сумки
+  kind: item
+  first_seen: vol06
+- en: Magic Bow
+  ru: Магический лук
+  kind: item
+  first_seen: vol04
+- en: Magic Bullet
+  ru: Магическая пуля
+  kind: item
+  first_seen: vol04
+- en: Magic Cannon
+  ru: Магическая пушка
+  kind: item
+  note: оружие массового поражения, наследие древней империи
+  first_seen: vol04
+- en: Magic Cannon Control Stick
+  ru: Рычаг управления магической пушкой
+  kind: item
+  first_seen: vol04
+- en: Magic Cannons
+  ru: Магические пушки
+  kind: item
+  note: Множественное число от Magic Cannon
+  first_seen: vol04
+- en: Magic Cricket Spear
+  ru: Магическое копьё сверчка
+  kind: item
+  first_seen: vol04
 - en: Magic Gun
   ru: Магический пистолет
   kind: item
@@ -141,6 +364,14 @@ entries:
   kind: item
   note: мн. число
   first_seen: vol01
+- en: Magic Key Apparatus
+  ru: Магический универсальный ключ
+  kind: item
+  first_seen: vol04
+- en: Magic Lamp
+  ru: Магическая лампа
+  kind: item
+  first_seen: vol04
 - en: Magic Scrolls
   ru: Магические свитки
   kind: item
@@ -151,11 +382,58 @@ entries:
   kind: item
   note: меч рыцарей, светится красным
   first_seen: vol01
+- en: Magic Sword Balmung
+  ru: Магический меч Бальмунг
+  kind: item
+  first_seen: vol05
+- en: Magic Sword Nothung
+  ru: Магический меч Нотунг
+  kind: item
+  first_seen: vol05
+- en: Magic Swords
+  ru: Магические мечи
+  kind: item
+  first_seen: vol04
 - en: Mana Potion
   ru: Зелье маны
   kind: item
   note: зелье
   first_seen: vol02
+- en: Mantis Sword
+  ru: Меч богомола
+  kind: item
+  first_seen: vol05
+- en: Muno Barony Army First-Class Medal
+  ru: Медаль первого класса армии баронства Муно
+  kind: item
+  first_seen: vol04
+- en: Muno Barony Radiant Cobalt Medal
+  ru: Медаль «Сияющий кобальт» баронства Муно
+  kind: item
+  first_seen: vol04
+- en: Muno City Civic Honor Medal
+  ru: Медаль гражданской чести города Муно
+  kind: item
+  first_seen: vol04
+- en: Noble Blood
+  ru: Благородная кровь
+  kind: item
+  note: имя модели Магической пушки
+  first_seen: vol04
+- en: Ougoch Duchy Sapphire Medal
+  ru: Сапфировая медаль герцогства Огоч
+  kind: item
+  first_seen: vol06
+- en: Pegasus
+  ru: Пегас
+  kind: item
+  note: деревянное летательное приспособление
+  first_seen: vol06
+- en: Raka
+  ru: Рака
+  kind: item
+  note: легендарный артефакт с разумом, защищает Карину
+  first_seen: vol04
 - en: Reagent One
   ru: Реагент один
   kind: item
@@ -191,6 +469,19 @@ entries:
   kind: item
   note: предмет, не разделяется на воду и соль
   first_seen: vol03
+- en: Sapphire Medal
+  ru: Сапфировая медаль
+  kind: item
+  first_seen: vol06
+- en: Screaming Shield
+  ru: Кричащий щит
+  kind: item
+  first_seen: vol04
+- en: Serpent’s Blood Stone
+  ru: Камень змеиной крови
+  kind: item
+  note: сырьё для алхимии
+  first_seen: vol04
 - en: Silent Bell
   ru: Безмолвный колокол
   kind: item
@@ -201,16 +492,35 @@ entries:
   kind: item
   note: эльфийский колокол из ветви Мирового древа
   first_seen: vol03
+- en: Spellblade
+  ru: Заклинательный клинок
+  kind: item
+  first_seen: vol04
+- en: SS Liberation
+  ru: «Освобождение»
+  kind: item
+  note: корабль
+  first_seen: vol06
 - en: The Basics of Magic Items
   ru: Основы магических предметов
   kind: item
   note: руководство для искателей приключений
   first_seen: vol02
+- en: Thunder Rods
+  ru: Громовые жезлы
+  kind: item
+  note: магический инструмент
+  first_seen: vol05
 - en: Tinder Rod
   ru: Жезл-огниво
   kind: item
   note: магический предмет для розжига
   first_seen: vol01
+- en: Tolma Memo
+  ru: Блокнот Тольмы
+  kind: item
+  note: драгоценный новый предмет Сато
+  first_seen: vol06
 - en: Transmutation Tablet
   ru: Табличка трансмутации
   kind: item
@@ -226,6 +536,10 @@ entries:
   kind: item
   note: сломанный магический предмет
   first_seen: vol03
+- en: Treasure of Resurrection
+  ru: Сокровище воскрешения
+  kind: item
+  first_seen: vol05
 - en: Ugi Leaf Powder
   ru: Порошок листьев уги
   kind: item
@@ -256,11 +570,56 @@ entries:
   kind: monster
   note: бог-дракон, убитый Сато
   first_seen: vol01
+- en: Ayaume
+  ru: Аяуме
+  kind: monster
+  note: враг, устраивающий засады
+  first_seen: vol06
+- en: Corpse King
+  ru: Король трупов
+  kind: monster
+  note: побеждён Ямато
+  first_seen: vol05
+- en: Cure Ball
+  ru: Лечебный шар
+  kind: monster
+  note: призываемый героем шар
+  first_seen: vol06
+- en: Doghead
+  ru: Псоглавец
+  kind: monster
+  note: порождение Бога-демона
+  first_seen: vol05
+- en: Dogheaded Demon
+  ru: Псоглавый демон
+  kind: monster
+  first_seen: vol05
+- en: Dogheaded Demon Lord
+  ru: Псоглавый владыка демонов
+  kind: monster
+  first_seen: vol05
+- en: Dogheaded Evil God
+  ru: Псоглавый злой бог
+  kind: monster
+  first_seen: vol05
 - en: Elite Lizardmen
   ru: Элитные ящеролюды
   kind: monster
   note: враги в начале
   first_seen: vol01
+- en: Goblin Demon Lord
+  ru: Владыка демонов гоблинов
+  kind: monster
+  first_seen: vol05
+- en: Golden Boar Lord
+  ru: Владыка Золотой Кабан
+  kind: monster
+  note: владыка демонов
+  first_seen: vol05
+- en: Hydra
+  ru: Гидра
+  kind: monster
+  first_seen: vol04
 - en: Large Fanged Ant Corpse
   ru: Труп крупного клыкастого муравья
   kind: monster
@@ -282,6 +641,14 @@ entries:
   kind: monster
   note: монстр 10-го уровня
   first_seen: vol02
+- en: Ogre King
+  ru: Король огров
+  kind: monster
+  first_seen: vol05
+- en: Origin Vampire
+  ru: Первый вампир
+  kind: monster
+  first_seen: vol05
 - en: Primitive Demon
   ru: Примитивный демон
   kind: monster
@@ -302,16 +669,59 @@ entries:
   kind: monster
   note: разновидность гоблина
   first_seen: vol02
+- en: Yellow Demon
+  ru: Жёлтый демон
+  kind: monster
+  gender: m
+  note: демон, напавший на арену; «мистер Жёлтый демон»
+  first_seen: vol06
+- en: Achaean Empire
+  ru: Империя ахейцев
+  kind: org
+  note: сторона в игре, смоделированной по Троянской войне
+  first_seen: vol05
+- en: Bolenan Senate
+  ru: Сенат Боленана
+  kind: org
+  first_seen: vol05
+- en: Dragon Comics Age
+  ru: Dragon Comics Age
+  kind: org
+  note: Издание, в котором выходит манга-адаптация
+  first_seen: vol04
+- en: Eight Swordsmen
+  ru: Восемь мечников
+  kind: org
+  note: сокращённо от Eight Swordsmen of Shiga
+  first_seen: vol06
+- en: Eight Swordsmen of Shiga
+  ru: Восемь мечников Сиги
+  kind: org
+  first_seen: vol06
 - en: Fujimi Shobo
   ru: Фудзими Собо
   kind: org
   note: издательство, заинтересовавшееся историей автора
   first_seen: vol01
+- en: Fujimi Shobo’s TRPG Online
+  ru: TRPG Online от Фудзими Собо
+  kind: org
+  note: Сайт о настольных ролевых играх
+  first_seen: vol04
 - en: Garleon Temple
   ru: храм Гарлеона
   kind: org
   note: храм, где лечат раненых
   first_seen: vol01
+- en: Hog’s Hoof
+  ru: «Свиное копыто»
+  kind: org
+  note: гильдия убийц
+  first_seen: vol06
+- en: Holy Knights
+  ru: Святые рыцари
+  kind: org
+  first_seen: vol06
 - en: Parion Temple
   ru: храм Париона
   kind: org
@@ -322,6 +732,16 @@ entries:
   kind: org
   note: гильдия городских низов
   first_seen: vol01
+- en: Tenion Temple
+  ru: храм Тениона
+  kind: org
+  note: Храм, во главе которого стоит верховная жрица
+  first_seen: vol04
+- en: Wings of Freedom
+  ru: Крылья свободы
+  kind: org
+  note: Группа поклонников владыки демонов
+  first_seen: vol04
 - en: Zaicuon Temple
   ru: храм Зайкуона
   kind: org
@@ -338,11 +758,27 @@ entries:
   gender: f
   note: одиннадцатилетняя девочка, «Ведьма погибшего королевства»
   first_seen: vol01
+- en: Arisa Pendragon
+  ru: Ариса Пендрагон
+  kind: person
+  gender: f
+  first_seen: vol04
 - en: Arisa Tachibana
   ru: Ариса Татибана
   kind: person
   note: прежнее японское имя Арисы
   first_seen: vol02
+- en: Arthur
+  ru: Артур
+  kind: person
+  gender: m
+  first_seen: vol04
+- en: Arthur Pendragon
+  ru: Артур Пендрагон
+  kind: person
+  gender: m
+  note: Вариант имени для Сато
+  first_seen: vol04
 - en: Assistant Secretary Hatess
   ru: помощник секретаря Хатесс
   kind: person
@@ -354,49 +790,239 @@ entries:
   gender: m
   note: здоровяк, подручный Урса
   first_seen: vol01
+- en: Bobino
+  ru: Бобино
+  kind: person
+  note: дворянский род
+  first_seen: vol06
+- en: Braidbeard
+  ru: Брейдберд
+  kind: person
+  gender: m
+  note: лесной великан
+  first_seen: vol04
+- en: Brother Zajuul
+  ru: брат Зажуул
+  kind: person
+  gender: m
+  note: гном-кузнец
+  first_seen: vol05
 - en: Captain Kigouri
   ru: капитан Кигури
   kind: person
   gender: m
   note: командир солдат на поле боя
   first_seen: vol01
+- en: Chef Gert
+  ru: шеф-повар Герт
+  kind: person
+  gender: m
+  note: повар замка Муно
+  first_seen: vol05
+- en: Count Hohen
+  ru: граф Хоэн
+  kind: person
+  gender: m
+  note: мастер архитектурной магии в старой столице
+  first_seen: vol06
+- en: Count Worgoch
+  ru: граф Воргоч
+  kind: person
+  gender: m
+  note: наместник города Гурурьян
+  first_seen: vol06
+- en: Cyriltoa
+  ru: Сирилтоа
+  kind: person
+  gender: f
+  note: эльфийка-певица
+  first_seen: vol06
+- en: Cyriltoa the Songstress
+  ru: Сирилтоа Певица
+  kind: person
+  gender: f
+  note: эльфийка
+  first_seen: vol05
 - en: Deschamps
   ru: Дешам
   kind: person
   gender: m
   note: дворецкий дома Бельтон
   first_seen: vol01
+- en: Djang
+  ru: Джанг
+  kind: person
+  gender: m
+  note: мистер Джанг, торговец/деловой человек
+  first_seen: vol06
+- en: Doctor Mia
+  ru: доктор Миа
+  kind: person
+  gender: f
+  first_seen: vol06
+- en: Dohal
+  ru: Дохал
+  kind: person
+  gender: m
+  note: старейшина гномов
+  first_seen: vol05
+- en: Dorial
+  ru: Дориал
+  kind: person
+  gender: m
+  note: мэр гномьего города
+  first_seen: vol05
 - en: Effie
   ru: Эффи
   kind: person
   note: персонаж, откликающийся в диалоге
   first_seen: vol03
+- en: Elder Dohal
+  ru: старейшина Дохал
+  kind: person
+  gender: m
+  note: старейшина гномов, кузнец мифрила
+  first_seen: vol05
+- en: Eral
+  ru: Эрал
+  kind: person
+  gender: m
+  note: рыцарь
+  first_seen: vol04
+- en: Erina
+  ru: Эрина
+  kind: person
+  gender: f
+  note: горничная-сопровождающая Карины
+  first_seen: vol06
+- en: Eucham
+  ru: Эухам
+  kind: person
+  gender: m
+  note: спригган, владелец лавки
+  first_seen: vol06
+- en: Eucham Bolesven
+  ru: Эухам Болесвен
+  kind: person
+  gender: m
+  first_seen: vol06
 - en: Eyeball
   ru: Глазное Яблоко
   kind: person
   note: прозвище, «господин Глазное Яблоко»
   first_seen: vol02
+- en: Fifi
+  ru: Фифи
+  kind: person
+  gender: f
+  note: волколюдка
+  first_seen: vol06
 - en: Gab
   ru: Габ
   kind: person
   note: помощник, снимающий ящик
   first_seen: vol03
+- en: Ganza
+  ru: Ганза
+  kind: person
+  gender: m
+  note: гном-составитель смесей
+  first_seen: vol05
+- en: Garohal
+  ru: Гарохал
+  kind: person
+  gender: m
+  note: гном, владелец магазина магии
+  first_seen: vol05
 - en: Gayana
   ru: Гаяна
   kind: person
   note: инженер группы надзора за лабиринтом вместе с Зенатти
   first_seen: vol03
+- en: Gert
+  ru: Герт
+  kind: person
+  gender: f
+  note: шеф-повар
+  first_seen: vol04
+- en: Goddess Parion
+  ru: богиня Парион
+  kind: person
+  gender: f
+  first_seen: vol05
+- en: Goddess Tenion
+  ru: богиня Тенион
+  kind: person
+  gender: f
+  first_seen: vol06
+- en: Golao
+  ru: Голао
+  kind: person
+  first_seen: vol06
+- en: Hauto
+  ru: Хауто
+  kind: person
+  gender: m
+  note: герой, владелец Священного меча Гьяллархорн
+  first_seen: vol04
+- en: Hayato
+  ru: Хаято
+  kind: person
+  gender: m
+  note: герой Хаято Масаки
+  first_seen: vol06
+- en: Hayato Masaki
+  ru: Хаято Масаки
+  kind: person
+  gender: m
+  note: герой
+  first_seen: vol04
+- en: Hayuna
+  ru: Хаюна
+  kind: person
+  gender: f
+  note: жена Тольмы
+  first_seen: vol05
+- en: Head Priestess Yu Tenion
+  ru: верховная жрица Ю Тенион
+  kind: person
+  gender: f
+  note: глава храма Тениона
+  first_seen: vol05
+- en: Heath
+  ru: Хит
+  kind: person
+  gender: m
+  note: храмовый рыцарь
+  first_seen: vol05
 - en: Hiro Ainana
   ru: Хиро Айнана
   kind: person
   gender: m
   note: автор ранобе
   first_seen: vol01
+- en: Horan
+  ru: Хоран
+  kind: person
+  gender: m
+  note: мастер копья
+  first_seen: vol05
 - en: Horn
   ru: Хорн
   kind: person
   note: бывший жрец, лечит в трущобах
   first_seen: vol02
+- en: Hosarris
+  ru: Хосарис
+  kind: person
+  gender: m
+  note: старший брат Тольмы
+  first_seen: vol06
+- en: Hosarris Siemmen
+  ru: Хосарис Симмен
+  kind: person
+  gender: m
+  first_seen: vol06
 - en: Hoze
   ru: Хозе
   kind: person
@@ -413,6 +1039,23 @@ entries:
   gender: m
   note: настоящее имя Сато
   first_seen: vol01
+- en: Imperial Knight Ipasa
+  ru: имперский рыцарь Ипаса
+  kind: person
+  gender: m
+  note: он же «молодой господин Ллойд»
+  first_seen: vol06
+- en: Imperial Knight Ipasa Lloyd
+  ru: имперский рыцарь Ипаса Ллойд
+  kind: person
+  gender: m
+  first_seen: vol05
+- en: Ina
+  ru: Ина
+  kind: person
+  gender: f
+  note: рыцарь
+  first_seen: vol05
 - en: Ine
   ru: Инэ
   kind: person
@@ -429,6 +1072,18 @@ entries:
   gender: f
   note: девушка, показавшая Сато дорогу в городе
   first_seen: vol01
+- en: Ipasa
+  ru: Ипаса
+  kind: person
+  gender: m
+  note: имперский рыцарь
+  first_seen: vol05
+- en: Jackass
+  ru: Джекасс
+  kind: person
+  gender: m
+  note: мысленное прозвище надменного человека
+  first_seen: vol05
 - en: Jean Belton
   ru: Жан Бельтон
   kind: person
@@ -440,28 +1095,118 @@ entries:
   kind: person
   note: крысолюд, в списке погибших героев
   first_seen: vol03
+- en: Jojorie
+  ru: Джоджори
+  kind: person
+  gender: f
+  note: гномка, дочь Дориала
+  first_seen: vol05
 - en: Junior
   ru: Младший
   kind: person
   note: прозвище второго программиста в компании Сато
   first_seen: vol01
+- en: Kajiro
+  ru: Кадзиро
+  kind: person
+  gender: m
+  note: самурай из Империи Сага, участник турнира
+  first_seen: vol06
+- en: Karina
+  ru: Карина
+  kind: person
+  gender: f
+  note: дочь барона Муно
+  first_seen: vol04
+- en: Karina Muno
+  ru: Карина Муно
+  kind: person
+  gender: f
+  note: дочь нынешнего барона Муно
+  first_seen: vol04
+- en: Karina Pendragon
+  ru: Карина Пендрагон
+  kind: person
+  gender: f
+  first_seen: vol04
+- en: Keon
+  ru: Кеон
+  kind: person
+  gender: m
+  note: храмовый рыцарь
+  first_seen: vol05
+- en: Keon Bobino
+  ru: Кеон Бобино
+  kind: person
+  gender: m
+  first_seen: vol06
+- en: Kikinu
+  ru: Кикину
+  kind: person
+  gender: m
+  note: владелец магической лавки
+  first_seen: vol06
+- en: King Arthur
+  ru: король Артур
+  kind: person
+  gender: m
+  note: легендарный король
+  first_seen: vol04
+- en: King Sharorik the Second
+  ru: король Шарорик Второй
+  kind: person
+  gender: m
+  first_seen: vol06
 - en: Kyuze
   ru: Кюзе
   kind: person
   note: крысолюд, в списке погибших героев
   first_seen: vol03
+- en: Lank
+  ru: Ланк
+  kind: person
+  gender: m
+  note: староста деревни
+  first_seen: vol04
+- en: Leon
+  ru: Леон
+  kind: person
+  gender: m
+  note: барон Муно
+  first_seen: vol06
+- en: Leon Muno
+  ru: Леон Муно
+  kind: person
+  gender: m
+  first_seen: vol04
 - en: Lilio
   ru: Лилио
   kind: person
   gender: f
   note: коллега Зены, арбалетчица
   first_seen: vol01
+- en: Linegrande
+  ru: Линегранде
+  kind: person
+  gender: f
+  note: старшая сестра
+  first_seen: vol05
 - en: Liza
   ru: Лиза
   kind: person
   gender: f
   note: девочка-ящерка, рабыня, которую Сато освободил
   first_seen: vol01
+- en: Lloyd
+  ru: Ллойд
+  kind: person
+  note: род Ипасы
+  first_seen: vol06
+- en: Loleiya
+  ru: Лолейя
+  kind: person
+  note: жрец в партии героя
+  first_seen: vol06
 - en: Lou
   ru: Лу
   kind: person
@@ -473,6 +1218,22 @@ entries:
   gender: f
   note: застенчивая девушка
   first_seen: vol01
+- en: Lulu Pendragon
+  ru: Лулу Пендрагон
+  kind: person
+  gender: f
+  first_seen: vol04
+- en: Magic Swordsman Ringrande
+  ru: магический мечник Рингранде
+  kind: person
+  gender: f
+  note: обращение к Рингранде
+  first_seen: vol06
+- en: Marquis Lloyd
+  ru: маркиз Ллойд
+  kind: person
+  gender: m
+  first_seen: vol06
 - en: Marquis Muno
   ru: маркиз Муно
   kind: person
@@ -484,6 +1245,34 @@ entries:
   gender: f
   note: дочь хозяев гостиницы «У ворот», девушка-подросток, работает в зале
   first_seen: vol01
+- en: Masaki Hayato
+  ru: Масаки Хаято
+  kind: person
+  gender: m
+  note: Настоящий герой; то же имя, что Hayato Masaki, в японском порядке
+  first_seen: vol04
+- en: Mayor Dorial
+  ru: мэр Дориал
+  kind: person
+  gender: m
+  first_seen: vol05
+- en: Mayuna
+  ru: Маюна
+  kind: person
+  gender: f
+  note: дочь Тольмы и Хаюны
+  first_seen: vol05
+- en: Meriest
+  ru: Мериэст
+  kind: person
+  note: член партии героя
+  first_seen: vol06
+- en: Meriest Saga
+  ru: Мериэст Сага
+  kind: person
+  gender: f
+  note: двадцать первая принцесса Империи Сага
+  first_seen: vol06
 - en: Mia
   ru: Миа
   kind: person
@@ -519,17 +1308,79 @@ entries:
   kind: person
   note: торговец-крысолюд, представляется как торговец товарами общего назначения
   first_seen: vol02
+- en: Nakaji Jouta
+  ru: Накадзи Дзёта
+  kind: person
+  gender: m
+  note: Сэйю, чей голос имитирует Сато
+  first_seen: vol04
 - en: Nana
   ru: Нана
   kind: person
   note: искусственная девушка, Номер 7, которой Сато дал имя
   first_seen: vol02
+- en: Nanashi
+  ru: Нанаси
+  kind: person
+  note: японское слово «безымянный»; возможное имя Сато
+  first_seen: vol05
+- en: Natalina
+  ru: Наталина
+  kind: person
+  gender: f
+  note: мастерица мастерской свитков
+  first_seen: vol06
 - en: Nidoren
   ru: Нидорен
   kind: person
   gender: m
   note: сорокалетний работорговец
   first_seen: vol01
+- en: Nina
+  ru: Нина
+  kind: person
+  gender: f
+  note: «Железнокровная Нина», бывший магистрат
+  first_seen: vol04
+- en: Nina the Iron-Blooded
+  ru: Нина Железнокровная
+  kind: person
+  gender: f
+  note: Прозвище Нины Лоттель
+  first_seen: vol04
+- en: Nono
+  ru: Ноно
+  kind: person
+  gender: f
+  note: секретарь
+  first_seen: vol06
+- en: Orion
+  ru: Орион
+  kind: person
+  gender: m
+  note: хозяин пансиона
+  first_seen: vol06
+- en: Orion Muno
+  ru: Орион Муно
+  kind: person
+  gender: m
+  note: представляется Сато
+  first_seen: vol06
+- en: Orion Pendragon
+  ru: Орион Пендрагон
+  kind: person
+  gender: m
+  note: Вариант имени для Сато
+  first_seen: vol04
+- en: Pendragon
+  ru: Пендрагон
+  kind: person
+  note: родовое имя героя
+  first_seen: vol04
+- en: Pina
+  ru: Пина
+  kind: person
+  first_seen: vol04
 - en: Pochi
   ru: Почи
   kind: person
@@ -537,21 +1388,60 @@ entries:
   note: девочка-зверолюдка, рабыня, которую Сато освободил
   first_seen: vol01
   locked: true
+- en: Pochi Pendragon
+  ru: Почи Пендрагон
+  kind: person
+  gender: f
+  first_seen: vol04
 - en: Poro
   ru: Поро
   kind: person
   note: крысолюд, в списке погибших героев
   first_seen: vol03
+- en: Priestess Sara
+  ru: жрица Сара
+  kind: person
+  gender: f
+  note: жрица храма Тениона
+  first_seen: vol05
+- en: Priestess Yu Tenion
+  ru: жрица Ю Тенион
+  kind: person
+  gender: f
+  note: глава храма Тениона
+  first_seen: vol05
+- en: Prince Sharorik
+  ru: принц Шарорик
+  kind: person
+  gender: m
+  note: третий принц Сиги
+  first_seen: vol06
 - en: Princess Liltiena
   ru: принцесса Лилтиена
   kind: person
   note: невеста маркиза Муно, персонаж пьесы
   first_seen: vol02
+- en: Princess Menea
+  ru: принцесса Менея
+  kind: person
+  gender: f
+  note: принцесса малого королевства Лумурк
+  first_seen: vol06
 - en: Princess Mia
   ru: принцесса Миа
   kind: person
   note: так называют Миа
   first_seen: vol02
+- en: Professor Jahado
+  ru: профессор Джахадо
+  kind: person
+  note: изобретатель
+  first_seen: vol06
+- en: Professor Mia
+  ru: профессор Миа
+  kind: person
+  gender: f
+  first_seen: vol06
 - en: Rada
   ru: Рада
   kind: person
@@ -562,28 +1452,144 @@ entries:
   kind: person
   note: прозвище Мизе в мыслях Сато
   first_seen: vol03
+- en: Reilus
+  ru: Рейлус
+  kind: person
+  gender: m
+  note: один из Восьми мечников Сиги
+  first_seen: vol06
+- en: Rin
+  ru: Рин
+  kind: person
+  gender: f
+  note: последовательница героя Хаято
+  first_seen: vol06
+- en: Ringrande
+  ru: Рингранде
+  kind: person
+  gender: f
+  note: последовательница героя Хаято, Ведьма небесного разрушения
+  first_seen: vol06
+- en: Ringrande Ougoch
+  ru: Рингранде Огоч
+  kind: person
+  gender: f
+  note: полное имя, дочь герцога Огоч
+  first_seen: vol06
 - en: Rob
   ru: Роб
   kind: person
   note: помощник, снимающий ящик
   first_seen: vol03
+- en: Rusus
+  ru: Русус
+  kind: person
+  note: тигролюд
+  first_seen: vol06
 - en: Rye
   ru: Рай
   kind: person
   note: персонаж, которого подбадривают
   first_seen: vol03
+- en: Sara
+  ru: Сара
+  kind: person
+  gender: f
+  note: жрица храма Тениона
+  first_seen: vol05
 - en: Satou
   ru: Сато
   kind: person
   gender: m
   note: главный герой, в прошлой жизни программист Итиро Судзуки; в этом мире торговец-коробейник
   first_seen: vol01
+- en: Satou Kishreshigarza
+  ru: Сато Кишрешигарза
+  kind: person
+  gender: m
+  note: Вариант фамилии для Сато
+  first_seen: vol04
+- en: Satou Nagasaki
+  ru: Сато Нагасаки
+  kind: person
+  gender: m
+  note: Вариант фамилии для Сато
+  first_seen: vol04
+- en: Satou Pendragon
+  ru: Сато Пендрагон
+  kind: person
+  gender: m
+  note: имя Сато в навыке «Приказ имени»
+  first_seen: vol04
+- en: Satou Watari
+  ru: Сато Ватари
+  kind: person
+  gender: m
+  note: Вариант фамилии для Сато
+  first_seen: vol04
+- en: Sebaf
+  ru: Себаф
+  kind: person
+  gender: m
+  note: управляющий дома
+  first_seen: vol06
+- en: Seina
+  ru: Сэина
+  kind: person
+  gender: f
+  note: шпионка в королевстве Йоворк
+  first_seen: vol06
+- en: Sharorik
+  ru: Шарорик
+  kind: person
+  gender: m
+  first_seen: vol06
+- en: Sharorik Shiga
+  ru: Шарорик Сига
+  kind: person
+  gender: m
+  first_seen: vol06
+- en: Shiga Yamato
+  ru: Сига Ямато
+  kind: person
+  gender: m
+  note: герой, основатель королевства Сига
+  first_seen: vol05
+- en: Siemmen
+  ru: Симмен
+  kind: person
+  gender: m
+  note: фамилия виконта
+  first_seen: vol05
 - en: Sister Ohna
   ru: сестра Она
   kind: person
   gender: f
   note: жрица
   first_seen: vol01
+- en: Sister Rin
+  ru: сестра Рин
+  kind: person
+  gender: f
+  first_seen: vol06
+- en: Soluna
+  ru: Солуна
+  kind: person
+  gender: f
+  note: сестра
+  first_seen: vol04
+- en: Spearman Jirau
+  ru: копейщик Дзирау
+  kind: person
+  gender: m
+  note: участник турнира
+  first_seen: vol06
+- en: Stonehammer
+  ru: Стоунхаммер
+  kind: person
+  gender: m
+  note: вождь великанов, сокращённое имя
+  first_seen: vol04
 - en: Suzuki
   ru: Судзуки
   kind: person
@@ -596,12 +1602,56 @@ entries:
   gender: f
   note: девочка-зверолюдка, рабыня, которую Сато освободил
   first_seen: vol01
+- en: Tama Pendragooon
+  ru: Тама Пендрагууун
+  kind: person
+  gender: f
+  note: Так Тама произносит фамилию
+  first_seen: vol04
+- en: Tan
+  ru: Тан
+  kind: person
+  gender: m
+  note: магический мечник, участник турнира
+  first_seen: vol06
+- en: Temple Knight Heath
+  ru: храмовый рыцарь Хит
+  kind: person
+  gender: m
+  first_seen: vol05
+- en: Temple Knight Keon Bobino
+  ru: храмовый рыцарь Кеон Бобино
+  kind: person
+  gender: m
+  first_seen: vol05
 - en: Thorne
   ru: Торн
   kind: person
   gender: m
   note: рыцарь (сэр Торн), вассал графства Сэйрю
   first_seen: vol01
+- en: Tisrado
+  ru: Тисрадо
+  kind: person
+  gender: m
+  note: внук герцога
+  first_seen: vol06
+- en: Tolma
+  ru: Тольма
+  kind: person
+  gender: m
+  note: муж Хаюны, отец Маюны
+  first_seen: vol05
+- en: Ton
+  ru: Тон
+  kind: person
+  gender: m
+  note: Волк деревни Валт
+  first_seen: vol05
+- en: Totona
+  ru: Тотона
+  kind: person
+  first_seen: vol04
 - en: Traya
   ru: Трая
   kind: person
@@ -617,6 +1667,12 @@ entries:
   kind: person
   note: полное имя Тразаюи
   first_seen: vol02
+- en: True Hero Nanashi
+  ru: Истинный герой Нанаси
+  kind: person
+  gender: m
+  note: Сато под вымышленным именем
+  first_seen: vol05
 - en: Tubs
   ru: Табс
   kind: person
@@ -624,6 +1680,12 @@ entries:
   note: прозвище директора и ведущего дизайнера игровой компании; с «Mr.» — «мистер Табс»
   first_seen: vol01
   locked: true
+- en: Uncle Tolma
+  ru: дядя Тольма
+  kind: person
+  gender: m
+  note: так к нему обращается Ариса
+  first_seen: vol06
 - en: Undead King Zen
   ru: Король нежити Зен
   kind: person
@@ -652,6 +1714,39 @@ entries:
   gender: m
   note: полное имя и титул
   first_seen: vol01
+- en: Viscount Nina
+  ru: виконт Нина
+  kind: person
+  gender: f
+  note: виконт Нина Лоттель
+  first_seen: vol06
+- en: Viscount Nina Lottel
+  ru: виконт Нина Лоттель
+  kind: person
+  gender: f
+  first_seen: vol04
+- en: Wagner
+  ru: Вагнер
+  kind: person
+  gender: m
+  first_seen: vol05
+- en: Weeyari
+  ru: Виияри
+  kind: person
+  gender: f
+  note: длинноухая связистка
+  first_seen: vol06
+- en: Whitefinger
+  ru: Уайтфингер
+  kind: person
+  gender: f
+  note: жена старосты Ланка
+  first_seen: vol04
+- en: Worgoch
+  ru: Воргоч
+  kind: person
+  gender: m
+  first_seen: vol05
 - en: Yamato
   ru: Ямато
   kind: person
@@ -675,6 +1770,18 @@ entries:
   gender: m
   note: самопредставление эльфа Тразаюи/Юсаратои в просьбе к Сато
   first_seen: vol02
+- en: Yuyurina
+  ru: Ююрина
+  kind: person
+  gender: f
+  note: гражданский чиновник
+  first_seen: vol04
+- en: Zajuul
+  ru: Зажуул
+  kind: person
+  gender: m
+  note: гном-кузнец
+  first_seen: vol05
 - en: Zen
   ru: Зен
   kind: person
@@ -702,6 +1809,33 @@ entries:
   kind: person
   note: крысолюд, в списке погибших героев
   first_seen: vol03
+- en: Zotol
+  ru: Зотол
+  kind: person
+  gender: m
+  note: рыцарь
+  first_seen: vol04
+- en: Black Dragon Mountains
+  ru: Горы Чёрного дракона
+  kind: place
+  first_seen: vol06
+- en: Boar Lord’s Labyrinth
+  ru: Лабиринт Владыки-кабана
+  kind: place
+  first_seen: vol05
+- en: Bolehart
+  ru: Болехарт
+  kind: place
+  note: город и владение
+  first_seen: vol05
+- en: Bolehart City
+  ru: город Болехарт
+  kind: place
+  first_seen: vol05
+- en: Boleheim
+  ru: Болехейм
+  kind: place
+  first_seen: vol05
 - en: Bolenan Forest
   ru: лес Боленан
   kind: place
@@ -742,6 +1876,21 @@ entries:
   kind: place
   note: метка AR у границы владений ведьмы
   first_seen: vol03
+- en: Don & Khan
+  ru: «Дон и Хан»
+  kind: place
+  note: магазин магии
+  first_seen: vol05
+- en: Dreamglow Cavern
+  ru: Пещера сияющих грёз
+  kind: place
+  note: пещера орков
+  first_seen: vol06
+- en: Dreamglow Caverns
+  ru: Пещеры сияющих грёз
+  kind: place
+  note: то же, мн. число
+  first_seen: vol06
 - en: East Street
   ru: Восточная улица
   kind: place
@@ -752,6 +1901,10 @@ entries:
   kind: place
   note: тропа эльфов
   first_seen: vol02
+- en: Eluette Marquisate
+  ru: маркизат Элюэт
+  kind: place
+  first_seen: vol06
 - en: FIRST GRAND STAIRCASE
   ru: ПЕРВАЯ ВЕЛИКАЯ ЛЕСТНИЦА
   kind: place
@@ -762,26 +1915,72 @@ entries:
   kind: place
   note: откуда родом золотые монеты из запасов Сато
   first_seen: vol01
+- en: Forest of Giants
+  ru: Лес великанов
+  kind: place
+  note: название главы/места
+  first_seen: vol04
 - en: Forest of Illusions
   ru: Лес иллюзий
   kind: place
   note: лес, где живёт ведьма
   first_seen: vol03
+- en: Garohal’s Magic Shop
+  ru: Магазин магии Гарохала
+  kind: place
+  first_seen: vol05
 - en: Gatefront Inn
   ru: Гостиница «У ворот»
   kind: place
   note: гостиница у главных ворот города
   first_seen: vol01
+- en: Grapevine Mountains
+  ru: Виноградные горы
+  kind: place
+  first_seen: vol06
 - en: Gray Rat Emirate
   ru: Эмират Серых крыс
   kind: place
   note: соседний с графством Сэйрю регион
   first_seen: vol02
+- en: Gray Ratfolk Emirate
+  ru: Эмират Серых крысолюдей
+  kind: place
+  first_seen: vol06
+- en: Gray Ratman Emirate
+  ru: Эмират Серых крысолюдей
+  kind: place
+  note: то же, что Эмират Серых крыс
+  first_seen: vol05
+- en: Green Shop
+  ru: «Зелёная лавка»
+  kind: place
+  note: магазин хозтоваров
+  first_seen: vol05
 - en: Guardian Knight's Area
   ru: Область рыцаря-стража
   kind: place
   note: сотый этаж Колыбели
   first_seen: vol02
+- en: Gururian
+  ru: Гурурьян
+  kind: place
+  note: речной город
+  first_seen: vol05
+- en: Gururian Castle
+  ru: замок Гурурьян
+  kind: place
+  first_seen: vol05
+- en: Gururian City
+  ru: город Гурурьян
+  kind: place
+  note: речной город
+  first_seen: vol05
+- en: Illusion Labyrinth
+  ru: Иллюзорный лабиринт
+  kind: place
+  note: лабиринт в Империи ласколюдей
+  first_seen: vol06
 - en: Kainona
   ru: Кайнона
   kind: place
@@ -817,6 +2016,11 @@ entries:
   kind: place
   note: город рядом с лабиринтом
   first_seen: vol02
+- en: Living Labyrinth
+  ru: Живой лабиринт
+  kind: place
+  note: лабиринт в городе-лабиринте Селивера
+  first_seen: vol06
 - en: Longhaired Rat Emirate
   ru: Эмират Длинношёрстных крыс
   kind: place
@@ -827,6 +2031,11 @@ entries:
   kind: place
   note: королевство Арисы из её титула
   first_seen: vol01
+- en: Mountain-Tree Village
+  ru: деревня Горное Древо
+  kind: place
+  note: деревня лесных великанов
+  first_seen: vol04
 - en: Muno
   ru: Муно
   kind: place
@@ -837,21 +2046,54 @@ entries:
   kind: place
   note: небезопасная область
   first_seen: vol03
+- en: Muno Castle
+  ru: замок Муно
+  kind: place
+  note: замок на холме в городе Муно
+  first_seen: vol04
+- en: Muno City
+  ru: город Муно
+  kind: place
+  note: столица баронства Муно
+  first_seen: vol04
 - en: Muno Marquisate
   ru: маркизат Муно
   kind: place
   note: бывшее владение, у его северо-запада в горах была крепость
   first_seen: vol03
+- en: Nippon Budokan
+  ru: Ниппон Бутокан
+  kind: place
+  note: арена в Токио, для сравнения
+  first_seen: vol06
 - en: Noukee
   ru: Ноуки
   kind: place
   note: город у южной границы баронства Муно
   first_seen: vol03
+- en: Old Capital
+  ru: Старая столица
+  kind: place
+  note: бывшая столица Сиги
+  first_seen: vol06
+- en: Orc Empire
+  ru: Империя орков
+  kind: place
+  note: государство под властью Повелителя демонов
+  first_seen: vol04
+- en: Ougoch Castle
+  ru: замок Огоч
+  kind: place
+  first_seen: vol06
 - en: Ougoch Duchy
   ru: герцогство Огоч
   kind: place
   note: известно ночными видами каналов
   first_seen: vol03
+- en: Parion Province
+  ru: провинция Парион
+  kind: place
+  first_seen: vol05
 - en: Saga Empire
   ru: Империя Сага
   kind: place
@@ -897,6 +2139,10 @@ entries:
   kind: place
   note: название местности на карте
   first_seen: vol01
+- en: Shigan Kingdom
+  ru: Сигайское королевство
+  kind: place
+  first_seen: vol05
 - en: Skeleton Room
   ru: Комната скелетов
   kind: place
@@ -917,11 +2163,30 @@ entries:
   kind: place
   note: улица города Сэйрю
   first_seen: vol01
+- en: Sutoandell
+  ru: Сутоандел
+  kind: place
+  note: город
+  first_seen: vol06
 - en: Teputa Avenue
   ru: проспект Тепута
   kind: place
   note: улица города Сэйрю
   first_seen: vol01
+- en: Tokyo Bay
+  ru: Токийский залив
+  kind: place
+  note: место в Японии, земной мир
+  first_seen: vol06
+- en: Tonza Village
+  ru: деревня Тонза
+  kind: place
+  first_seen: vol04
+- en: Tovkezerra
+  ru: Товкезерра
+  kind: place
+  note: небесная крепость владыки демонов
+  first_seen: vol06
 - en: TRAZAYUYA'S AREA
   ru: ОБЛАСТЬ ТРАЗАЮИ
   kind: place
@@ -942,16 +2207,52 @@ entries:
   kind: place
   note: метка AR у невидимой стены
   first_seen: vol01
+- en: Weaselman Empire
+  ru: Империя ласколюдей
+  kind: place
+  first_seen: vol05
 - en: West Street
   ru: Западная улица
   kind: place
   note: улица города Сэйрю
   first_seen: vol02
+- en: Wilde Labyrinth
+  ru: Лабиринт Вильде
+  kind: place
+  note: лабиринт в Эмирате Серых крысолюдей
+  first_seen: vol06
 - en: Withered Labyrinth
   ru: Увядший лабиринт
   kind: place
   note: лабиринт под замком
   first_seen: vol02
+- en: Yorschka
+  ru: Йоршка
+  kind: place
+  first_seen: vol05
+- en: Yowork Kingdom
+  ru: Королевство Йоворк
+  kind: place
+  note: захватило родину Арисы
+  first_seen: vol05
+- en: Zetts County
+  ru: графство Зетц
+  kind: place
+  first_seen: vol06
+- en: Zurute City
+  ru: город Зурут
+  kind: place
+  note: речной порт
+  first_seen: vol05
+- en: Dwarves
+  ru: гномы
+  kind: race
+  first_seen: vol05
+- en: Scalefolk
+  ru: чешуйчатые
+  kind: race
+  note: раса Лизы
+  first_seen: vol04
 - en: Abduction
   ru: Похищение
   kind: skill
@@ -962,11 +2263,35 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Ad Lib
+  ru: Импровизация
+  kind: skill
+  first_seen: vol04
 - en: Aim
   ru: Прицеливание
   kind: skill
   note: навык
   first_seen: vol01
+- en: Air Cannon
+  ru: Воздушная пушка
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Air Cleaner
+  ru: Очиститель воздуха
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Air Control
+  ru: Управление воздухом
+  kind: skill
+  note: заклинание для создания магических предметов
+  first_seen: vol06
+- en: Air Curtain
+  ru: Воздушная завеса
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Air Cushion
   ru: Воздушная подушка
   kind: skill
@@ -992,6 +2317,10 @@ entries:
   kind: skill
   note: навык оценки других
   first_seen: vol02
+- en: Analyze Person
+  ru: Анализ человека
+  kind: skill
+  first_seen: vol04
 - en: Ancient Scalefolk Language
   ru: Древний язык чешуйчатых
   kind: skill
@@ -1007,11 +2336,25 @@ entries:
   kind: skill
   note: навык
   first_seen: vol03
+- en: Anti-Arrow Defense
+  ru: Защита от стрел
+  kind: skill
+  first_seen: vol06
+- en: Anti-Itch
+  ru: Против зуда
+  kind: skill
+  note: заклинание бытовой магии
+  first_seen: vol05
 - en: Anxiety Field
   ru: Поле тревоги
   kind: skill
   note: заклинание психической магии
   first_seen: vol03
+- en: Aqua Heal
+  ru: Аква-исцеление
+  kind: skill
+  note: заклинание лечения
+  first_seen: vol06
 - en: Archery
   ru: Стрельба из лука
   kind: skill
@@ -1032,6 +2375,26 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Balance Jamming
+  ru: Нарушение равновесия
+  kind: skill
+  note: заклинание
+  first_seen: vol04
+- en: Balloon Kyuubouchou
+  ru: Воздушный шар «Кюбо-тё»
+  kind: skill
+  note: заклинание
+  first_seen: vol04
+- en: Bestow Pain Resistance
+  ru: Дарование сопротивления боли
+  kind: skill
+  note: функция Раки
+  first_seen: vol04
+- en: Bestow Strength Enhancement
+  ru: Дарование усиления силы
+  kind: skill
+  note: функция Раки
+  first_seen: vol04
 - en: Bind Air
   ru: Воздушные путы
   kind: skill
@@ -1047,21 +2410,46 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Blow
+  ru: Дуновение
+  kind: skill
+  note: заклинание магии ветра
+  first_seen: vol05
 - en: Body Strengthening
   ru: Усиление тела
   kind: skill
   note: навык
   first_seen: vol02
+- en: Brave Heart Field
+  ru: Поле храброго сердца
+  kind: skill
+  note: Психическая магия Рисы
+  first_seen: vol04
+- en: Break Magic
+  ru: Разрушение магии
+  kind: skill
+  note: заклинание помех магии
+  first_seen: vol06
 - en: Bribery
   ru: Подкуп
   kind: skill
   note: навык
   first_seen: vol01
+- en: Bubble Light Hotaru Awa
+  ru: Пузырьковый свет «Хотару ава»
+  kind: skill
+  note: заклинание
+  first_seen: vol04
 - en: Bubble Wash Awa Senjou
   ru: Пенная стирка «Ава сэндзё»
   kind: skill
   note: заклинание в произношении
   first_seen: vol03
+- en: Bug Wiper
+  ru: Стирание насекомых
+  kind: skill
+  note: заклинание бытовой магии
+  first_seen: vol05
 - en: Calculation
   ru: Вычисления
   kind: skill
@@ -1072,6 +2460,15 @@ entries:
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Change Voice
+  ru: Смена голоса
+  kind: skill
+  first_seen: vol05
+- en: Chant Reduction
+  ru: Сокращение заклинания
+  kind: skill
+  note: навык Сато
+  first_seen: vol06
 - en: Charm Person
   ru: Очарование
   kind: skill
@@ -1087,6 +2484,16 @@ entries:
   kind: skill
   note: заклинание, в произношении Fuuma no Enjin
   first_seen: vol01
+- en: Clairaudience
+  ru: Яснослышание
+  kind: skill
+  note: заклинание пространственной магии
+  first_seen: vol06
+- en: Clairvoyance
+  ru: Ясновидение
+  kind: skill
+  note: заклинание пространственной магии
+  first_seen: vol06
 - en: Clay Dry Nendo Kansou
   ru: Сушка глины «Нэндо кансо»
   kind: skill
@@ -1107,16 +2514,68 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Comet Shot
+  ru: Кометный выстрел
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Concealment
   ru: Маскировка
   kind: skill
   note: навык
   first_seen: vol03
+- en: Condense
+  ru: Конденсация
+  kind: skill
+  note: заклинание магии света
+  first_seen: vol05
+- en: Confer Peerage
+  ru: Пожалование дворянства
+  kind: skill
+  note: Ритуальная магия Ядра города
+  first_seen: vol04
+- en: Confer Peerage Jojaku
+  ru: Пожалование дворянства «Дзёяку»
+  kind: skill
+  note: Произносимая формула заклинания
+  first_seen: vol04
+- en: Consecutive Attacks
+  ru: Серия атак
+  kind: skill
+  first_seen: vol04
+- en: Create Servant
+  ru: Создание слуг
+  kind: skill
+  note: Расовая способность призраков
+  first_seen: vol04
 - en: Crimson Javelin
   ru: Алое копьё
   kind: skill
   note: высшее заклинание
   first_seen: vol01
+- en: Cube
+  ru: Куб
+  kind: skill
+  note: заклинание прикладной магии
+  first_seen: vol05
+- en: Cure Disease
+  ru: Лечение болезней
+  kind: skill
+  note: заклинание
+  first_seen: vol06
+- en: Curse Resistance
+  ru: Сопротивление проклятиям
+  kind: skill
+  first_seen: vol04
+- en: D Maneuverability
+  ru: Трёхмерные манёвры
+  kind: skill
+  note: в оригинале «3-D Maneuverability»
+  first_seen: vol04
+- en: Dance Performance
+  ru: Танцевальное выступление
+  kind: skill
+  first_seen: vol04
 - en: Dancing
   ru: Танцы
   kind: skill
@@ -1142,11 +2601,33 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Defense Wall
+  ru: Защитная стена
+  kind: skill
+  note: расовая способность
+  first_seen: vol06
 - en: Demonology
   ru: Демонология
   kind: skill
   note: навык
   first_seen: vol01
+- en: Deodorant
+  ru: Дезодорант
+  kind: skill
+  note: заклинание бытовой магии
+  first_seen: vol05
+- en: Destruction Magic
+  ru: Магия разрушения
+  kind: skill
+  first_seen: vol05
+- en: Destruction of Evidence
+  ru: Уничтожение улик
+  kind: skill
+  first_seen: vol04
+- en: Destruction Resistance
+  ru: Сопротивление разрушению
+  kind: skill
+  first_seen: vol05
 - en: Direction
   ru: Руководство
   kind: skill
@@ -1172,11 +2653,19 @@ entries:
   kind: skill
   note: навык
   first_seen: vol03
+- en: Doppelgänger
+  ru: Двойник
+  kind: skill
+  first_seen: vol04
 - en: Drain Magic
   ru: Похищение магии
   kind: skill
   note: способность дриады
   first_seen: vol02
+- en: Drain Resistance
+  ru: Сопротивление похищению
+  kind: skill
+  first_seen: vol04
 - en: Drain Spirit
   ru: Похищение духа
   kind: skill
@@ -1207,11 +2696,21 @@ entries:
   kind: skill
   note: навык
   first_seen: vol03
+- en: Electronic Control
+  ru: Управление электроникой
+  kind: skill
+  note: заклинание для создания магических предметов
+  first_seen: vol06
 - en: Elvish Language
   ru: Эльфийский язык
   kind: skill
   note: навык
   first_seen: vol02
+- en: Enchant
+  ru: Зачарование
+  kind: skill
+  note: заклинание поддержки
+  first_seen: vol06
 - en: Enemy Detection
   ru: Обнаружение врагов
   kind: skill
@@ -1242,6 +2741,19 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Explosion
+  ru: Взрыв
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Explosion Magic
+  ru: Магия взрыва
+  kind: skill
+  first_seen: vol05
+- en: Explosion Resistance
+  ru: Сопротивление взрыву
+  kind: skill
+  first_seen: vol05
 - en: Eye of Judgment
   ru: Око правосудия
   kind: skill
@@ -1252,6 +2764,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Fake Patch
+  ru: Фальшивая заплатка
+  kind: skill
+  note: заклинание, пригодное для преступлений
+  first_seen: vol06
 - en: Fallen Hammer
   ru: Падающий молот
   kind: skill
@@ -1262,26 +2779,73 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Fear
+  ru: Страх
+  kind: skill
+  first_seen: vol04
+- en: Fear Magic
+  ru: Магия страха
+  kind: skill
+  first_seen: vol04
 - en: Fear Resistance
   ru: Сопротивление страху
   kind: skill
   note: навык
   first_seen: vol01
+- en: Fence
+  ru: Ограда
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Fire Hand
+  ru: Огненная рука
+  kind: skill
+  note: способность демона
+  first_seen: vol05
 - en: Fire Magic
   ru: Магия огня
   kind: skill
   note: навык
   first_seen: vol01
+- en: Fire Resistance
+  ru: Сопротивление огню
+  kind: skill
+  first_seen: vol05
 - en: Fire Shot
   ru: Огненный выстрел
   kind: skill
   note: атакующее заклинание магии огня
   first_seen: vol01
+- en: Fire Storm
+  ru: Огненный шторм
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Fireworks
+  ru: Фейерверк
+  kind: skill
+  note: заклинание огненной магии
+  first_seen: vol06
+- en: Fireworks Illusion
+  ru: Иллюзия фейерверка
+  kind: skill
+  note: заклинание магии света
+  first_seen: vol06
 - en: First Aid
   ru: Первая помощь
   kind: skill
   note: навык
   first_seen: vol02
+- en: Flame Hand
+  ru: Пламенная рука
+  kind: skill
+  note: расовая способность демона
+  first_seen: vol05
+- en: Flame Shots
+  ru: Пламенные выстрелы
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Flame Spear
   ru: Огненное копьё
   kind: skill
@@ -1292,16 +2856,36 @@ entries:
   kind: skill
   note: заклинание магии пламени виконта
   first_seen: vol01
+- en: Flexible Shield
+  ru: Гибкий щит
+  kind: skill
+  note: защитное заклинание
+  first_seen: vol06
+- en: Float Walk
+  ru: Парящая походка
+  kind: skill
+  note: заклинание управления
+  first_seen: vol06
 - en: Forest Magic
   ru: Лесная магия
   kind: skill
   note: навык
   first_seen: vol02
+- en: Forge
+  ru: Ковка
+  kind: skill
+  note: заклинание магии огня
+  first_seen: vol05
 - en: Formulation
   ru: Составление смесей
   kind: skill
   note: навык алхимии
   first_seen: vol03
+- en: Foundation
+  ru: Основы
+  kind: skill
+  note: особая способность гомункулов
+  first_seen: vol05
 - en: Foundation Magic
   ru: Магия основ
   kind: skill
@@ -1312,6 +2896,11 @@ entries:
   kind: skill
   note: дальнобойное заклинание
   first_seen: vol03
+- en: Freeze Water
+  ru: Замораживание воды
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Games
   ru: Игры
   kind: skill
@@ -1322,11 +2911,41 @@ entries:
   kind: skill
   note: дар, проклятие рабства
   first_seen: vol02
+- en: Ghost Magic
+  ru: Магия призраков
+  kind: skill
+  first_seen: vol04
+- en: Giant Language
+  ru: Язык великанов
+  kind: skill
+  first_seen: vol04
 - en: Glaze Dry
   ru: Сушка глазури
   kind: skill
   note: заклинание
   first_seen: vol03
+- en: Gold Scale Barrier
+  ru: Барьер золотой чешуи
+  kind: skill
+  note: способность Владыки Золотого Кабана из легенд о Ямато
+  first_seen: vol06
+- en: Graphic View
+  ru: Графический вид
+  kind: skill
+  note: экспериментальное заклинание
+  first_seen: vol06
+- en: Gravity Magic
+  ru: Гравитационная магия
+  kind: skill
+  first_seen: vol05
+- en: 'Gravity Magic: Demon'
+  ru: 'Гравитационная магия: демон'
+  kind: skill
+  first_seen: vol05
+- en: Gravity Resistance
+  ru: Сопротивление гравитации
+  kind: skill
+  first_seen: vol05
 - en: Gray-Ratman Language
   ru: Язык серых крысолюдов
   kind: skill
@@ -1347,6 +2966,15 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Hard Body
+  ru: Твёрдое тело
+  kind: skill
+  first_seen: vol05
+- en: Hard Clay
+  ru: Твёрдая глина
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Hard Dry
   ru: Жёсткая сушка
   kind: skill
@@ -1357,6 +2985,10 @@ entries:
   kind: skill
   note: заклинание, в произношении Kanetsu
   first_seen: vol01
+- en: Helmet Splitter
+  ru: Раскалыватель шлемов
+  kind: skill
+  first_seen: vol05
 - en: Hero Summoning
   ru: Призыв героя
   kind: skill
@@ -1377,11 +3009,42 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: 'Holy Magic: Tenion Faith'
+  ru: 'Священная магия: вера Тениона'
+  kind: skill
+  first_seen: vol05
+- en: Homing Arrows
+  ru: Самонаводящиеся стрелы
+  kind: skill
+  note: заклинание
+  first_seen: vol05
 - en: Horseback Riding
   ru: Верховая езда
   kind: skill
   note: навык
   first_seen: vol03
+- en: Ice Magic
+  ru: Магия льда
+  kind: skill
+  first_seen: vol04
+- en: Ice Resistance
+  ru: Сопротивление льду
+  kind: skill
+  first_seen: vol05
+- en: Ice Storm
+  ru: Ледяной шторм
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Illusion
+  ru: Иллюзия
+  kind: skill
+  note: заклинание магии света
+  first_seen: vol06
+- en: Imbue Magic
+  ru: Наделение магией
+  kind: skill
+  first_seen: vol04
 - en: Immortality
   ru: Бессмертие
   kind: skill
@@ -1392,11 +3055,34 @@ entries:
   kind: skill
   note: заклинание Арисы
   first_seen: vol03
+- en: Implosion
+  ru: Имплозия
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Impossible Jail
+  ru: Непреодолимая тюрьма
+  kind: skill
+  note: заклинание
+  first_seen: vol04
+- en: Infinite Regeneration
+  ru: Бесконечная регенерация
+  kind: skill
+  note: уникальный навык
+  first_seen: vol06
 - en: Insect Repellent
   ru: Отпугиватель насекомых
   kind: skill
   note: оригинальное заклинание Сато
   first_seen: vol03
+- en: Instant Death Resistance
+  ru: Сопротивление мгновенной смерти
+  kind: skill
+  first_seen: vol05
+- en: Instant Shield Hirameki Tate
+  ru: Мгновенный щит «Хирамэки тате»
+  kind: skill
+  first_seen: vol06
 - en: Instrument Crafting
   ru: Изготовление музыкальных инструментов
   kind: skill
@@ -1407,11 +3093,21 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Invincible Shield
+  ru: Непробиваемый щит
+  kind: skill
+  note: уникальный навык
+  first_seen: vol06
 - en: Invisibility
   ru: Невидимость
   kind: skill
   note: навык
   first_seen: vol03
+- en: Irritation Mist
+  ru: Раздражающий туман
+  kind: skill
+  note: заклинание магии воды
+  first_seen: vol05
 - en: Item Box
   ru: Ящик предметов
   kind: skill
@@ -1442,16 +3138,54 @@ entries:
   kind: skill
   note: уникальный навык реактивных волков
   first_seen: vol03
+- en: Laser
+  ru: Лазер
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
 - en: Leather Crafting
   ru: Выделка кожи
   kind: skill
   note: навык
   first_seen: vol01
+- en: Lesser Magic Nullification
+  ru: Малое подавление магии
+  kind: skill
+  first_seen: vol05
+- en: Lesser Magic Resistance
+  ru: Малое сопротивление магии
+  kind: skill
+  first_seen: vol04
+- en: Life Drain
+  ru: Похищение жизни
+  kind: skill
+  first_seen: vol04
+- en: Light Defense Hikari Bougyo
+  ru: Световая защита «Хикари бо:гё»
+  kind: skill
+  first_seen: vol06
+- en: Light Intensity Adjustment
+  ru: Регулировка яркости света
+  kind: skill
+  first_seen: vol05
 - en: Light Magic
   ru: Магия света
   kind: skill
   note: навык
   first_seen: vol02
+- en: Light Resistance
+  ru: Сопротивление свету
+  kind: skill
+  first_seen: vol05
+- en: Light Stun
+  ru: Лёгкое оглушение
+  kind: skill
+  note: оригинальное боевое заклинание Сато
+  first_seen: vol06
+- en: Light-Speed Attack
+  ru: Атака со скоростью света
+  kind: skill
+  first_seen: vol05
 - en: Lightning Bolt
   ru: Удар молнии
   kind: skill
@@ -1482,6 +3216,16 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Liquid Control
+  ru: Управление жидкостью
+  kind: skill
+  note: заклинание для создания магических предметов
+  first_seen: vol06
+- en: Lock
+  ru: Запирание
+  kind: skill
+  note: заклинание
+  first_seen: vol06
 - en: Long-Distance Vision
   ru: Дальнее зрение
   kind: skill
@@ -1502,16 +3246,53 @@ entries:
   kind: skill
   note: заклинание
   first_seen: vol02
+- en: Magic Blast
+  ru: Магический удар
+  kind: skill
+  note: заклинание
+  first_seen: vol06
+- en: Magic Hand
+  ru: Магическая рука
+  kind: skill
+  note: заклинание управления
+  first_seen: vol06
+- en: Magic Hands
+  ru: Магические руки
+  kind: skill
+  note: множественное число заклинания
+  first_seen: vol06
 - en: Magic Manipulation
   ru: Управление магией
   kind: skill
   note: навык
   first_seen: vol02
+- en: Magic Mold
+  ru: Магическая форма
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Magic Pulse Connection Mamyaku Setsuzoku
+  ru: Соединение магических импульсов «Мамяку сэцудзоку»
+  kind: skill
+  first_seen: vol05
+- en: Magic String
+  ru: Магическая нить
+  kind: skill
+  note: заклинание управления
+  first_seen: vol06
+- en: Magic Vision
+  ru: Магическое зрение
+  kind: skill
+  first_seen: vol05
 - en: Magic-Tool Crafting
   ru: Изготовление магических инструментов
   kind: skill
   note: навык
   first_seen: vol03
+- en: Magic-Tool Tuning
+  ru: Настройка магических инструментов
+  kind: skill
+  first_seen: vol04
 - en: Magicology
   ru: Магиология
   kind: skill
@@ -1522,16 +3303,31 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Mana Drain
+  ru: Похищение маны
+  kind: skill
+  note: заклинание
+  first_seen: vol06
 - en: Mana Light
   ru: Свет маны
   kind: skill
   note: заклинание, в произношении Matou
   first_seen: vol02
+- en: Mana Section
+  ru: Разделение маны
+  kind: skill
+  note: защитное заклинание
+  first_seen: vol06
 - en: Mana Transfer
   ru: Передача маны
   kind: skill
   note: заклинание магии основ
   first_seen: vol02
+- en: Map Search
+  ru: Поиск по карте
+  kind: skill
+  note: игровая подсказка-фора в настольной игре
+  first_seen: vol05
 - en: Meal Preparation
   ru: Приготовление еды
   kind: skill
@@ -1542,6 +3338,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Melt Metal
+  ru: Плавка металла
+  kind: skill
+  note: плавильное заклинание
+  first_seen: vol06
 - en: Metalworking
   ru: Обработка металла
   kind: skill
@@ -1552,6 +3353,15 @@ entries:
   kind: skill
   note: аварийное заклинание для новичков, созданное героем
   first_seen: vol01
+- en: Midair Maneuvers
+  ru: Манёвры в воздухе
+  kind: skill
+  first_seen: vol05
+- en: Mighty Warrior
+  ru: Могучий воин
+  kind: skill
+  note: уникальный навык владыки демонов
+  first_seen: vol05
 - en: Mind Blow
   ru: Удар по разуму
   kind: skill
@@ -1572,6 +3382,16 @@ entries:
   kind: skill
   note: навык
   first_seen: vol03
+- en: Name Order
+  ru: Приказ имени
+  kind: skill
+  note: навык, задающий имя
+  first_seen: vol04
+- en: Name Order Meimei
+  ru: Приказ имени «Мэймэй»
+  kind: skill
+  note: Произносимая формула заклинания
+  first_seen: vol04
 - en: Negotiation
   ru: Переговоры
   kind: skill
@@ -1602,6 +3422,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Oracle Priestess
+  ru: Жрица-оракул
+  kind: skill
+  note: навык Сары и других девушек
+  first_seen: vol05
 - en: Organization
   ru: Организация
   kind: skill
@@ -1627,6 +3452,10 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Paralysis
+  ru: Паралич
+  kind: skill
+  first_seen: vol04
 - en: Paralysis Resistance
   ru: Сопротивление параличу
   kind: skill
@@ -1642,6 +3471,21 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Perceive Demon
+  ru: Чувство демона
+  kind: skill
+  note: функция Раки
+  first_seen: vol04
+- en: Perceive Malice
+  ru: Чувство злобы
+  kind: skill
+  note: функция Раки
+  first_seen: vol04
+- en: Perceive Mightiness
+  ru: Чувство могущества
+  kind: skill
+  note: функция Раки
+  first_seen: vol04
 - en: Persuasion
   ru: Убеждение
   kind: skill
@@ -1662,6 +3506,16 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Pit
+  ru: Углубление
+  kind: skill
+  note: заклинание магии земли
+  first_seen: vol05
+- en: Pitfall
+  ru: Яма
+  kind: skill
+  note: заклинание магии земли
+  first_seen: vol04
 - en: Poison Resistance
   ru: Сопротивление яду
   kind: skill
@@ -1672,6 +3526,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Polish
+  ru: Полировка
+  kind: skill
+  note: заклинание магии земли
+  first_seen: vol05
 - en: Practical Magic
   ru: Прикладная магия
   kind: skill
@@ -1682,6 +3541,10 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Precise Magic Manipulation
+  ru: Точное управление магией
+  kind: skill
+  first_seen: vol04
 - en: Presence Perception
   ru: Ощущение присутствия
   kind: skill
@@ -1697,6 +3560,16 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Pure Water
+  ru: Чистая вода
+  kind: skill
+  note: заклинание бытовой магии
+  first_seen: vol05
+- en: Quick Burst
+  ru: Быстрый взрыв
+  kind: skill
+  note: заклинание магии взрыва
+  first_seen: vol06
 - en: Quick Change
   ru: Быстрая смена одежды
   kind: skill
@@ -1707,26 +3580,90 @@ entries:
   kind: skill
   note: навык нежити-зверя
   first_seen: vol01
+- en: Reflection Defense
+  ru: Защита отражением
+  kind: skill
+  note: навык демона
+  first_seen: vol05
+- en: Remote Arrow
+  ru: Дальняя стрела
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Remote Arrows
+  ru: Дальние стрелы
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Remote Stun
+  ru: Дистанционное оглушение
+  kind: skill
+  note: оригинальное заклинание
+  first_seen: vol06
 - en: Remove Fear
   ru: Снятие страха
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Remove Poison
+  ru: Снятие яда
+  kind: skill
+  note: заклинание
+  first_seen: vol06
+- en: Repellent Field
+  ru: Поле отторжения
+  kind: skill
+  note: заклинание психической магии Арисы
+  first_seen: vol05
+- en: Repellent Field Kihi Kuukan
+  ru: Поле отторжения «Кихи кукан»
+  kind: skill
+  note: Заклинание Рисы
+  first_seen: vol04
 - en: Resist Fall
   ru: Смягчение падения
   kind: skill
   note: заклинание, в произношении Rakkasokudo Keigen
   first_seen: vol01
+- en: Resurrection Magic
+  ru: Магия воскрешения
+  kind: skill
+  first_seen: vol05
+- en: Return
+  ru: Возвращение
+  kind: skill
+  note: заклинание телепортации
+  first_seen: vol06
 - en: Ritual Magic
   ru: Ритуальная магия
   kind: skill
   note: 'магия Ядра города: защита от монстров, обогащение почвы'
   first_seen: vol03
+- en: Rock Smasher
+  ru: Дробитель камня
+  kind: skill
+  note: заклинание
+  first_seen: vol05
+- en: Saber III
+  ru: Сабля III
+  kind: skill
+  note: атака владыки демонов
+  first_seen: vol05
 - en: Sacred Javelin
   ru: Священное копьё
   kind: skill
   note: заклинание, в произношении Seinaru Yari
   first_seen: vol01
+- en: Sacredblade
+  ru: Священный клинок
+  kind: skill
+  note: святой аналог Заклинательного клинка
+  first_seen: vol05
+- en: Sampling Metal
+  ru: Взятие образца металла
+  kind: skill
+  note: плавильное заклинание
+  first_seen: vol06
 - en: Scent Distinguishing
   ru: Распознавание запахов
   kind: skill
@@ -1742,6 +3679,11 @@ entries:
   kind: skill
   note: аварийный навык
   first_seen: vol01
+- en: Secret Field
+  ru: Тайное поле
+  kind: skill
+  note: заклинание против шпионажа
+  first_seen: vol06
 - en: Secret Maneuvers
   ru: Тайные манёвры
   kind: skill
@@ -1752,6 +3694,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: See Through
+  ru: Просвечивание
+  kind: skill
+  note: запрещённое заклинание прикладной магии
+  first_seen: vol06
 - en: Self-Status Check
   ru: Самопроверка статуса
   kind: skill
@@ -1777,6 +3724,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Shelter
+  ru: Укрытие
+  kind: skill
+  note: заклинание
+  first_seen: vol04
 - en: Shield
   ru: Щит
   kind: skill
@@ -1792,11 +3744,24 @@ entries:
   kind: skill
   note: навык языка королевства Сига
   first_seen: vol01
+- en: Shining Blade
+  ru: Сияющий клинок
+  kind: skill
+  first_seen: vol06
+- en: Shock Absorption
+  ru: Амортизация
+  kind: skill
+  first_seen: vol04
 - en: Shock Wave
   ru: Ударная волна
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Shooter
+  ru: Стрелок
+  kind: skill
+  note: экспериментальное заклинание
+  first_seen: vol06
 - en: Shooting
   ru: Стрельба
   kind: skill
@@ -1807,11 +3772,23 @@ entries:
   kind: skill
   note: свиток
   first_seen: vol03
+- en: Short-Range Teleportation
+  ru: Телепортация на малую дальность
+  kind: skill
+  first_seen: vol04
 - en: Signal
   ru: Сигнал
   kind: skill
   note: свиток
   first_seen: vol03
+- en: Skyrunning
+  ru: Бег по небу
+  kind: skill
+  first_seen: vol05
+- en: Smithing Magic
+  ru: Кузнечная магия
+  kind: skill
+  first_seen: vol05
 - en: Sniping
   ru: Снайперская стрельба
   kind: skill
@@ -1827,11 +3804,25 @@ entries:
   kind: skill
   note: свиток
   first_seen: vol03
+- en: Sound Recorder
+  ru: Звукозапись
+  kind: skill
+  note: планируемое заклинание Сато
+  first_seen: vol06
 - en: Space Magic
   ru: Пространственная магия
   kind: skill
   note: навык
   first_seen: vol02
+- en: Space Resistance
+  ru: Сопротивление пространству
+  kind: skill
+  first_seen: vol05
+- en: Sparking Blade
+  ru: Искрящийся клинок
+  kind: skill
+  note: 'заклинание Enchant: Sparking Blade'
+  first_seen: vol06
 - en: Spatial Mobility
   ru: Пространственная мобильность
   kind: skill
@@ -1857,6 +3848,10 @@ entries:
   kind: skill
   note: навык, которого нет у Сато
   first_seen: vol03
+- en: Spirit Magic
+  ru: Магия духов
+  kind: skill
+  first_seen: vol06
 - en: Spirit Vision
   ru: Зрение духов
   kind: skill
@@ -1867,11 +3862,29 @@ entries:
   kind: skill
   note: заклинание лесной магии
   first_seen: vol02
+- en: Standard Out
+  ru: Стандартный вывод
+  kind: skill
+  note: экспериментальное заклинание
+  first_seen: vol06
 - en: Status Check
   ru: Проверка статуса
   kind: skill
   note: дар Арисы, позволяет смотреть статус других
   first_seen: vol02
+- en: Steam Loop
+  ru: Паровой цикл
+  kind: skill
+  first_seen: vol06
+- en: Steel Body
+  ru: Стальное тело
+  kind: skill
+  note: расовая способность демона
+  first_seen: vol06
+- en: Strength Enhancement
+  ru: Усиление силы
+  kind: skill
+  first_seen: vol04
 - en: Summoning Magic
   ru: Магия призыва
   kind: skill
@@ -1882,11 +3895,28 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Super Strength
+  ru: Сверхсила
+  kind: skill
+  first_seen: vol05
 - en: Sword Catching
   ru: Перехват меча
   kind: skill
   note: навык
   first_seen: vol02
+- en: Taunt
+  ru: Провокация
+  kind: skill
+  first_seen: vol05
+- en: Telephone
+  ru: Телефон
+  kind: skill
+  note: заклинание связи
+  first_seen: vol06
+- en: Teleportation Magic
+  ru: Магия телепортации
+  kind: skill
+  first_seen: vol05
 - en: Telescopic Sight
   ru: Телескопическое зрение
   kind: skill
@@ -1897,6 +3927,19 @@ entries:
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Tenion Faith
+  ru: Вера Тениона
+  kind: skill
+  first_seen: vol05
+- en: Thunder Storm
+  ru: Грозовой шторм
+  kind: skill
+  note: заклинание атаки
+  first_seen: vol06
+- en: Time Magic
+  ru: Магия времени
+  kind: skill
+  first_seen: vol05
 - en: Tiptoe
   ru: Бесшумная походка
   kind: skill
@@ -1952,11 +3995,34 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Triple Helix Spear
+  ru: Тройное спиральное копьё
+  kind: skill
+  note: сокращённое название навыка
+  first_seen: vol05
+- en: Triple Helix Spear Attack
+  ru: Тройная спиральная атака копьём
+  kind: skill
+  first_seen: vol05
 - en: Turn Undead
   ru: Изгнание нежити
   kind: skill
   note: приём из игр, очищающий зло
   first_seen: vol01
+- en: Two-Sword Style
+  ru: Стиль двух мечей
+  kind: skill
+  first_seen: vol05
+- en: Ultimate Spear
+  ru: Абсолютное копьё
+  kind: skill
+  note: уникальный навык Сато
+  first_seen: vol06
+- en: Unbeatable Strength
+  ru: Непобедимая сила
+  kind: skill
+  note: уникальный навык Короля нежити
+  first_seen: vol05
 - en: Unit Creation
   ru: Создание отряда
   kind: skill
@@ -1967,16 +4033,41 @@ entries:
   kind: skill
   note: способность героя
   first_seen: vol02
+- en: Unlock
+  ru: Отпирание
+  kind: skill
+  note: заклинание
+  first_seen: vol06
 - en: Unlocking
   ru: Взлом замков
   kind: skill
   note: навык
   first_seen: vol02
+- en: Unstoppable Spear
+  ru: Неудержимое копьё
+  kind: skill
+  note: уникальный навык
+  first_seen: vol06
 - en: Wake Up
   ru: Пробуждение
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Wall
+  ru: Стена
+  kind: skill
+  note: заклинание магии земли
+  first_seen: vol05
+- en: Wandering Forest
+  ru: Блуждающий лес
+  kind: skill
+  note: заклинание магии духов
+  first_seen: vol06
+- en: Water Heal
+  ru: Водное исцеление
+  kind: skill
+  note: заклинание лечения
+  first_seen: vol06
 - en: Water Magic
   ru: Магия воды
   kind: skill
@@ -1997,11 +4088,20 @@ entries:
   kind: skill
   note: навык
   first_seen: vol02
+- en: Weapon Enhancement
+  ru: Усиление оружия
+  kind: skill
+  first_seen: vol04
 - en: Weariness Field
   ru: Поле усталости
   kind: skill
   note: заклинание психической магии
   first_seen: vol02
+- en: Whirling Thunder Blade
+  ru: Вращающийся громовой клинок
+  kind: skill
+  note: возглас-название атаки
+  first_seen: vol06
 - en: Whisper Wind
   ru: Шёпот ветра
   kind: skill
@@ -2052,6 +4152,11 @@ entries:
   kind: term
   note: статус
   first_seen: vol02
+- en: Ancestral King Yamato
+  ru: Король-предок Ямато
+  kind: term
+  note: название выставки
+  first_seen: vol06
 - en: AR
   ru: AR
   kind: term
@@ -2067,11 +4172,21 @@ entries:
   kind: term
   note: категория наград за поимку
   first_seen: vol03
+- en: Awards and Bounties
+  ru: Награды и премии
+  kind: term
+  note: Раздел окна статуса
+  first_seen: vol04
 - en: Belton
   ru: Бельтон
   kind: term
   note: знатный род виконта
   first_seen: vol01
+- en: Blood Loss
+  ru: Кровопотеря
+  kind: term
+  note: параметр в описании предмета
+  first_seen: vol05
 - en: Bolenan
   ru: Боленан
   kind: term
@@ -2097,6 +4212,11 @@ entries:
   kind: term
   note: статус предмета
   first_seen: vol02
+- en: Captain Tsubasa
+  ru: Капитан Цубаса
+  kind: term
+  note: японское аниме о футболе, отсылка
+  first_seen: vol06
 - en: Charmed
   ru: Очарован
   kind: term
@@ -2122,6 +4242,11 @@ entries:
   kind: term
   note: аналог ядра лабиринта
   first_seen: vol02
+- en: Dance
+  ru: Танцуй
+  kind: term
+  note: ключевое слово священного меча
+  first_seen: vol06
 - en: Death March to the Parallel World Rhapsody
   ru: 'Марш смерти в параллельный мир: рапсодия'
   kind: term
@@ -2137,6 +4262,16 @@ entries:
   kind: term
   note: Девятый бог, прибывший из другого мира
   first_seen: vol03
+- en: Depths of Celivera
+  ru: Глубины Селиверы
+  kind: term
+  note: название легенды
+  first_seen: vol05
+- en: Donano
+  ru: Донано
+  kind: term
+  note: фамилия
+  first_seen: vol04
 - en: Dragon God
   ru: Бог-дракон
   kind: term
@@ -2227,11 +4362,25 @@ entries:
   kind: term
   note: характеристика «интеллект»
   first_seen: vol02
+- en: Intelligent Item
+  ru: Разумный предмет
+  kind: term
+  first_seen: vol04
+- en: Internal Injuries
+  ru: Внутренние травмы
+  kind: term
+  note: статусное состояние
+  first_seen: vol05
 - en: Internal Organ Damage
   ru: повреждение внутренних органов
   kind: term
   note: уточнение статуса
   first_seen: vol02
+- en: Kuvork
+  ru: Куворк
+  kind: term
+  note: фамилия
+  first_seen: vol04
 - en: Labyrinth Core
   ru: Ядро лабиринта
   kind: term
@@ -2262,6 +4411,16 @@ entries:
   kind: term
   note: элемент интерфейса в поле зрения героя
   first_seen: vol01
+- en: MND
+  ru: MND
+  kind: term
+  note: характеристика, сила духа
+  first_seen: vol05
+- en: Mountain-Tree
+  ru: Горное Древо
+  kind: term
+  note: барьер и деревня великанов
+  first_seen: vol04
 - en: MP
   ru: MP
   kind: term
@@ -2299,6 +4458,10 @@ entries:
   kind: term
   note: пародия на западную RPG про подземелья
   first_seen: vol01
+- en: Ougoch Castle Barrier Wall
+  ru: Барьерная стена замка Огоч
+  kind: term
+  first_seen: vol06
 - en: Parion
   ru: Парион
   kind: term
@@ -2314,11 +4477,26 @@ entries:
   kind: term
   note: системное всплывающее окно при использовании магии
   first_seen: vol01
+- en: Purple Three
+  ru: Фиолетовый-три
+  kind: term
+  note: условное обозначение молодого дворянина
+  first_seen: vol05
+- en: Reset
+  ru: Сброс
+  kind: term
+  note: функция списка навыков
+  first_seen: vol06
 - en: Reward
   ru: Награждение
   kind: term
   note: функция Ядра города
   first_seen: vol03
+- en: Second Coming
+  ru: Второе пришествие
+  kind: term
+  note: часть Обряда Второго пришествия
+  first_seen: vol05
 - en: Serious Injury
   ru: Тяжёлое ранение
   kind: term
@@ -2334,6 +4512,11 @@ entries:
   kind: term
   note: 'прилагательное от Сига: сигайская монета, язык'
   first_seen: vol01
+- en: Sing
+  ru: Пой
+  kind: term
+  note: ключевое слово священного меча
+  first_seen: vol06
 - en: Skill Acquired
   ru: Получен навык
   kind: term
@@ -2344,11 +4527,21 @@ entries:
   kind: term
   note: статус в AR
   first_seen: vol02
+- en: Spell of Restoration
+  ru: Заклинание восстановления
+  kind: term
+  note: код продолжения игры вместо сохранения
+  first_seen: vol05
 - en: Spirit of Sedum City
   ru: Дух города Седум
   kind: term
   note: дух-покровитель, к которому взывают в бою
   first_seen: vol03
+- en: Starving
+  ru: Голод
+  kind: term
+  note: статус-состояние
+  first_seen: vol04
 - en: Status Ailment
   ru: Недуг
   kind: term
@@ -2369,6 +4562,16 @@ entries:
   kind: term
   note: отдельный член гильдии «Уличные крысы»
   first_seen: vol01
+- en: Tachibana
+  ru: Татибана
+  kind: term
+  note: фамилия
+  first_seen: vol04
+- en: the Graveyard
+  ru: Кладбище
+  kind: term
+  note: папка в Хранилище
+  first_seen: vol05
 - en: Theft
   ru: Кража
   kind: term
@@ -2389,6 +4592,16 @@ entries:
   kind: term
   note: категория наград за поимку
   first_seen: vol03
+- en: Tree of Healing Rest
+  ru: Древо целебного покоя
+  kind: term
+  note: дерево, посаженное эльфами
+  first_seen: vol06
+- en: Trojan Horse
+  ru: Троянский конь
+  kind: term
+  note: стратегия в игре по мотивам Троянской войны
+  first_seen: vol05
 - en: Unique Skill
   ru: Уникальный навык
   kind: term
@@ -2465,11 +4678,27 @@ entries:
   kind: title
   note: титул
   first_seen: vol03
+- en: Baron Muno
+  ru: барон Муно
+  kind: title
+  gender: m
+  note: нынешний правитель баронства Муно
+  first_seen: vol04
+- en: Baronet Donano
+  ru: баронет Донано
+  kind: title
+  note: Дополнительный титул барона Муно
+  first_seen: vol04
 - en: Beginner Merchant
   ru: Начинающий торговец
   kind: title
   note: титул
   first_seen: vol02
+- en: Bloodiron Explorer
+  ru: Исследователь Кровавого железа
+  kind: title
+  note: титул Тана
+  first_seen: vol06
 - en: Bow Expert
   ru: Мастер лука
   kind: title
@@ -2485,6 +4714,11 @@ entries:
   kind: title
   note: титул Почи и Тамы
   first_seen: vol02
+- en: Child of Bolenan
+  ru: Дитя Боленана
+  kind: title
+  note: титул Мии
+  first_seen: vol04
 - en: Child of Bolenan Forest
   ru: Дитя леса Боленан
   kind: title
@@ -2505,6 +4739,11 @@ entries:
   kind: title
   note: титул
   first_seen: vol03
+- en: Count Bobino
+  ru: граф Бобино
+  kind: title
+  gender: m
+  first_seen: vol05
 - en: Count Kuhanou
   ru: граф Куханоу
   kind: title
@@ -2531,16 +4770,37 @@ entries:
   kind: title
   note: титул
   first_seen: vol01
+- en: Daughter of Leon
+  ru: Дочь Леона
+  kind: title
+  gender: f
+  note: обращение к Карине
+  first_seen: vol06
+- en: Daughter of Muno
+  ru: Дочь Муно
+  kind: title
+  gender: f
+  note: обращение к Карине
+  first_seen: vol05
 - en: Demolition Worker
   ru: Разборщик построек
   kind: title
   note: титул за кулинарию, звучит как снос зданий
   first_seen: vol03
+- en: Demon Lord Slayer
+  ru: Убийца владык демонов
+  kind: title
+  first_seen: vol05
 - en: Demon Slayer
   ru: Убийца демонов
   kind: title
   note: 'серия титулов с уточнением в скобках: [Greater] — великих'
   first_seen: vol01
+- en: Doctor
+  ru: Доктор
+  kind: title
+  note: титул
+  first_seen: vol05
 - en: Dragon Slayer
   ru: Убийца драконов
   kind: title
@@ -2558,11 +4818,20 @@ entries:
   gender: m
   note: правитель юга; его столица была первой столицей королевства Сига
   first_seen: vol01
+- en: Fairy Sword Smith
+  ru: Кузнец фейского меча
+  kind: title
+  first_seen: vol05
 - en: Forest Seeker
   ru: Искатель леса
   kind: title
   note: титул
   first_seen: vol03
+- en: Free Floater
+  ru: Свободный летун
+  kind: title
+  note: Титул Сато
+  first_seen: vol04
 - en: Friend of the Elves
   ru: Друг эльфов
   kind: title
@@ -2578,26 +4847,89 @@ entries:
   kind: title
   note: титул
   first_seen: vol03
+- en: Full-Time Hero
+  ru: Штатный герой
+  kind: title
+  first_seen: vol05
+- en: Giant Monster Fish Slayer
+  ru: Убийца гигантских рыб-монстров
+  kind: title
+  note: полученный титул
+  first_seen: vol06
 - en: Godkiller
   ru: Убийца богов
   kind: title
   note: титул за убийство бога-дракона
   first_seen: vol01
+- en: Grave Robber
+  ru: Расхититель гробниц
+  kind: title
+  first_seen: vol04
 - en: Gray Merchant
   ru: Серый торговец
   kind: title
   note: титул
   first_seen: vol02
+- en: Hayato Masaki the Hero
+  ru: Герой Хаято Масаки
+  kind: title
+  gender: m
+  first_seen: vol06
+- en: Hayato the Hero
+  ru: Герой Хаято
+  kind: title
+  gender: m
+  first_seen: vol06
+- en: Head Priestess
+  ru: верховная жрица
+  kind: title
+  gender: f
+  first_seen: vol06
+- en: Heavenly Witch of Destruction
+  ru: Небесная ведьма разрушения
+  kind: title
+  gender: f
+  note: вариант титула Рингранде
+  first_seen: vol06
+- en: Heavy Drinker
+  ru: Заядлый выпивоха
+  kind: title
+  first_seen: vol05
+- en: Hereditary Knight
+  ru: Потомственный рыцарь
+  kind: title
+  first_seen: vol04
 - en: Hero
   ru: Герой
   kind: title
   note: призванный воин, способный владеть священными мечами
   first_seen: vol01
+- en: Hero Hayato Masaki
+  ru: Герой Хаято Масаки
+  kind: title
+  gender: m
+  first_seen: vol06
+- en: Hero King
+  ru: Король героев
+  kind: title
+  first_seen: vol04
 - en: Holy Knight
   ru: Святой рыцарь
   kind: title
   note: рыцарь, персонаж пьесы
   first_seen: vol02
+- en: Holy Swordsman
+  ru: Святой мечник
+  kind: title
+  gender: m
+  note: титул принца Шарорика
+  first_seen: vol06
+- en: Holy Woman
+  ru: Праведница
+  kind: title
+  gender: f
+  note: титул, пополняющий священный предмет вместе со Святой
+  first_seen: vol05
 - en: Instrumentalist of Nature
   ru: Музыкант природы
   kind: title
@@ -2634,12 +4966,30 @@ entries:
   kind: title
   note: титул
   first_seen: vol02
+- en: Lousy Actor
+  ru: Бездарный актёр
+  kind: title
+  first_seen: vol04
 - en: Mad Princess
   ru: Безумная принцесса
   kind: title
   gender: f
   note: прозвище Арисы
   first_seen: vol01
+- en: Magic Archer
+  ru: Магический лучник
+  kind: title
+  note: Титул Сато
+  first_seen: vol04
+- en: Magic Swordsman Tan
+  ru: Магический мечник Тан
+  kind: title
+  gender: m
+  first_seen: vol06
+- en: Magic-Spear Smith
+  ru: Кузнец магических копий
+  kind: title
+  first_seen: vol04
 - en: Magic-Tool Designer
   ru: Конструктор магических инструментов
   kind: title
@@ -2650,6 +5000,12 @@ entries:
   kind: title
   note: титул
   first_seen: vol03
+- en: Marquis Eluette
+  ru: маркиз Элюэт
+  kind: title
+  gender: m
+  note: правитель маркизата Элюэт
+  first_seen: vol06
 - en: Master of Hellfire
   ru: Повелитель адского пламени
   kind: title
@@ -2670,16 +5026,41 @@ entries:
   kind: title
   note: титул
   first_seen: vol01
+- en: Mining Engineer
+  ru: Горный инженер
+  kind: title
+  note: Титул Сато
+  first_seen: vol04
 - en: Moneybags
   ru: Богач
   kind: title
   note: титул
   first_seen: vol03
+- en: Nameless Hero
+  ru: Безымянный герой
+  kind: title
+  note: прозвище Сато
+  first_seen: vol05
+- en: Nameless King
+  ru: Безымянный король
+  kind: title
+  first_seen: vol04
+- en: Nanashi the Hero
+  ru: Герой Нанаси
+  kind: title
+  gender: m
+  note: маска Сато
+  first_seen: vol06
 - en: Natural Enemy
   ru: Естественный враг
   kind: title
   note: серия титулов вида «Естественный враг …»
   first_seen: vol01
+- en: Noble
+  ru: Дворянин
+  kind: title
+  note: поле ранга в статусе
+  first_seen: vol04
 - en: Oracle
   ru: Оракул
   kind: title
@@ -2697,6 +5078,27 @@ entries:
   gender: f
   note: жрица, служащая божеству Парион
   first_seen: vol01
+- en: Powerful Bowman
+  ru: Могучий лучник
+  kind: title
+  note: Титул, полученный Сато после натяжения тетивы великанского лука
+  first_seen: vol04
+- en: Private Pochi
+  ru: рядовая Почи
+  kind: title
+  gender: f
+  first_seen: vol04
+- en: Private Tama
+  ru: рядовая Тама
+  kind: title
+  gender: f
+  first_seen: vol04
+- en: Professor Arisa
+  ru: профессор Ариса
+  kind: title
+  gender: f
+  note: шутливое обращение к Арисе
+  first_seen: vol06
 - en: Proud Dog-Tamer
   ru: Гордый укротитель собак
   kind: title
@@ -2712,6 +5114,11 @@ entries:
   kind: title
   note: титул
   first_seen: vol02
+- en: Saint
+  ru: Святая
+  kind: title
+  note: титул
+  first_seen: vol05
 - en: Satou's Slave
   ru: Раб Сато
   kind: title
@@ -2722,21 +5129,60 @@ entries:
   kind: title
   note: титул, сменивший «Марионетка Зена» после наречения именем; у женщин — «Служанка Сато»
   first_seen: vol02
+- en: Scholar of the Written Word
+  ru: Знаток письменного слова
+  kind: title
+  note: полученный титул
+  first_seen: vol06
 - en: Seeker
   ru: Искатель
   kind: title
   note: титул
   first_seen: vol03
+- en: Silver-Masked Hero
+  ru: Герой в серебряной маске
+  kind: title
+  note: Псевдоним, под которым Сато передаёт дары баронству
+  first_seen: vol04
+- en: Sky Chef
+  ru: Небесный повар
+  kind: title
+  note: полученный титул
+  first_seen: vol06
+- en: Sky Strider
+  ru: Небесный ходок
+  kind: title
+  first_seen: vol05
 - en: Sorcerer of the Dining Table
   ru: Чародей обеденного стола
   kind: title
   note: титул
   first_seen: vol03
+- en: Street Performer
+  ru: Уличный артист
+  kind: title
+  first_seen: vol04
 - en: Survivor
   ru: Выживший
   kind: title
   note: титул
   first_seen: vol02
+- en: Swordsman of Shiga
+  ru: Мечник Сиги
+  kind: title
+  first_seen: vol06
+- en: Temple Knight
+  ru: храмовый рыцарь
+  kind: title
+  first_seen: vol05
+- en: Treasure Hunter
+  ru: Охотник за сокровищами
+  kind: title
+  first_seen: vol04
+- en: True Hero
+  ru: Истинный герой
+  kind: title
+  first_seen: vol05
 - en: Undead King
   ru: Король нежити
   kind: title
@@ -2752,6 +5198,32 @@ entries:
   kind: title
   note: титул
   first_seen: vol03
+- en: Unseen Supporter
+  ru: Невидимый помощник
+  kind: title
+  note: полученный титул
+  first_seen: vol06
+- en: Viscount Lottel
+  ru: виконт Лоттель
+  kind: title
+  gender: m
+  first_seen: vol05
+- en: Viscount Siemmen
+  ru: виконт Симмен
+  kind: title
+  gender: m
+  note: дворянин старой столицы
+  first_seen: vol05
+- en: Wingless Flier
+  ru: Бескрылый летун
+  kind: title
+  first_seen: vol05
+- en: Witch of Heavenly Destruction
+  ru: Небесная ведьма разрушения
+  kind: title
+  gender: f
+  note: титул Рингранде
+  first_seen: vol06
 - en: Witch of the Forest of Illusions
   ru: Ведьма Леса иллюзий
   kind: title
@@ -2763,6 +5235,16 @@ entries:
   gender: f
   note: титул Арисы
   first_seen: vol01
+- en: Wolf of Walt Village
+  ru: Волк деревни Валт
+  kind: title
+  gender: m
+  first_seen: vol05
+- en: Yamato the Hero
+  ru: Герой Ямато
+  kind: title
+  gender: m
+  first_seen: vol05
 - en: Zen's Familiar
   ru: Фамильяр Зена
   kind: title

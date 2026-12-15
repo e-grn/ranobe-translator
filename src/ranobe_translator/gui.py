@@ -1,0 +1,461 @@
+"""Окно ranobe-translator: папка → серии и тома → стоимость → перевод в фоне с журналом.
+
+Запуск: uv run ranobe-gui   (или uv run python -m ranobe_translator.gui)
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from PySide6.QtCore import QObject, QSettings, Qt, QThread, Signal
+from PySide6.QtGui import QFont
+from PySide6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QFileDialog,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QPushButton,
+    QSplitter,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .book import read_book
+from .config import Config, api_key_present, load_config
+from .cost import estimate
+from .library import Series, Volume, find_series
+from .pipeline import Pipeline, series_busy, series_paths, series_pending_warning
+from .store import Store
+
+STATUS_RU = {"todo": "не переведён", "done": "готов", "convert": "нужна конвертация", "pilot": "только пилот"}
+SELECTABLE = ("todo", "pilot")
+
+
+@dataclass
+class VolInfo:
+    series: Series
+    volume: Volume
+    words: int
+
+
+# ---------- фоновые задачи ----------
+class ScanWorker(QObject):
+    """Сканирует папку и считает слова томов (чтение EPUB — секунды на том, поэтому в фоне)."""
+    progress = Signal(str)
+    done = Signal(list)
+    failed = Signal(str)
+
+    def __init__(self, cfg: Config, folder: Path, word_cache: dict):
+        super().__init__()
+        self.cfg, self.folder, self.word_cache = cfg, folder, word_cache
+
+    def run(self) -> None:
+        try:
+            out = []
+            supported = set(self.cfg["languages"].get("supported_sources", ["en"]))
+            for s in find_series(self.folder, self.cfg):
+                if s.source_lang not in supported:  # видны в списке, но не читаются и не считаются
+                    out.extend(VolInfo(s, v, 0) for v in s.volumes)
+                    continue
+                for v in s.volumes:
+                    key = (str(v.source), v.source.stat().st_mtime)
+                    if key not in self.word_cache:
+                        self.progress.emit(f"читаю {v.source.name}")
+                        self.word_cache[key] = read_book(v.source).words
+                    out.append(VolInfo(s, v, self.word_cache[key]))
+            self.done.emit(out)
+        except Exception as e:  # noqa: BLE001 — показать пользователю любую ошибку сканирования
+            self.failed.emit(str(e))
+
+
+class TranslateWorker(QObject):
+    log = Signal(str)
+    finished = Signal()
+
+    def __init__(self, cfg: Config, jobs: list[tuple[Series, list[Volume]]], mode: str):
+        super().__init__()
+        self.cfg, self.jobs, self.mode = cfg, jobs, mode
+        self.current: Pipeline | None = None
+        self.stopped = False
+
+    def run(self) -> None:
+        try:
+            for series, vols in self.jobs:
+                if self.stopped:
+                    break
+                self.log.emit(f"== {series.name}: томов {len(vols)}, режим {self.mode}")
+                self.current = Pipeline(self.cfg, series, log=self.log.emit)
+                self.current.run(vols, self.mode)
+        except Exception as e:  # noqa: BLE001
+            self.log.emit(f"ОШИБКА: {e}")
+        finally:
+            self.finished.emit()
+
+    def stop(self) -> None:
+        self.stopped = True
+        if self.current:
+            self.current.stop.set()
+
+
+# ---------- окно ----------
+class MainWindow(QMainWindow):
+    def __init__(self, cfg: Config):
+        super().__init__()
+        self.cfg = cfg
+        self.settings = QSettings("ranobe-translator", "gui")
+        self.word_cache: dict = {}
+        self._stores: dict[str, Store] = {}
+        self._rescan_after = False
+        self.infos: list[VolInfo] = []
+        self.thread: QThread | None = None
+        self.worker: QObject | None = None
+        self.setWindowTitle("Ranobe Translator — перевод ранобе EN → RU")
+        self.resize(1150, 760)
+        self._build_ui()
+        last = self.settings.value("folder", "")
+        if last and Path(last).is_dir():
+            self.folder_edit.setText(last)
+            self.rescan()
+
+    def _build_ui(self) -> None:
+        root = QWidget()
+        lay = QVBoxLayout(root)
+
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Папка:"))
+        self.folder_edit = QLineEdit()
+        self.folder_edit.setPlaceholderText("папка с сериями или папка одной серии … [ENG]")
+        self.folder_edit.returnPressed.connect(self.rescan)
+        row.addWidget(self.folder_edit, 1)
+        b = QPushButton("Выбрать…")
+        b.clicked.connect(self.pick_folder)
+        row.addWidget(b)
+        self.rescan_btn = QPushButton("Обновить")
+        self.rescan_btn.clicked.connect(self.rescan)
+        row.addWidget(self.rescan_btn)
+        lay.addLayout(row)
+
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Модель:"))
+        self.model_box = QComboBox()
+        models = list(self.cfg.raw.get("pricing", {}).keys())
+        self.model_box.addItems(models)
+        saved = self.settings.value("model", self.cfg["models"]["translate"])
+        self.model_box.setCurrentText(saved if saved in models else self.cfg["models"]["translate"])
+        self.model_box.currentTextChanged.connect(self.on_model_changed)
+        row.addWidget(self.model_box)
+        row.addSpacing(16)
+        row.addWidget(QLabel("Режим:"))
+        self.mode_box = QComboBox()
+        self.mode_box.addItem("Batch API — дешевле вдвое, дольше", "batch")
+        self.mode_box.addItem("Обычный — быстрее", "sync")
+        self.mode_box.setCurrentIndex(0 if self.settings.value("mode", "batch") == "batch" else 1)
+        self.mode_box.currentIndexChanged.connect(self.update_summary)
+        row.addWidget(self.mode_box)
+        row.addStretch(1)
+        self.key_label = QLabel()
+        row.addWidget(self.key_label)
+        lay.addLayout(row)
+
+        split = QSplitter(Qt.Orientation.Vertical)
+        self.tree = QTreeWidget()
+        self.tree.setHeaderLabels(["Серия / том", "Статус", "Слов", "≈ обычный, $", "≈ Batch, $", "В папке перевода"])
+        self.tree.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.tree.itemChanged.connect(self.on_item_changed)
+        self.tree.itemDoubleClicked.connect(self.open_item)
+        split.addWidget(self.tree)
+        self.log = QPlainTextEdit()
+        self.log.setReadOnly(True)
+        self.log.setFont(QFont("Consolas", 9))
+        split.addWidget(self.log)
+        split.setSizes([480, 220])
+        lay.addWidget(split, 1)
+
+        self.summary = QLabel()
+        self.summary.setTextFormat(Qt.TextFormat.RichText)
+        lay.addWidget(self.summary)
+
+        row = QHBoxLayout()
+        self.run_btn = QPushButton("Перевести выбранные")
+        self.run_btn.clicked.connect(self.start_translate)
+        row.addWidget(self.run_btn)
+        self.stop_btn = QPushButton("Стоп")
+        self.stop_btn.setEnabled(False)
+        self.stop_btn.clicked.connect(self.stop_translate)
+        row.addWidget(self.stop_btn)
+        row.addStretch(1)
+        for title, key in (("Папка перевода", "target"), ("Глоссарий", "glossary"),
+                           ("Обращения", "addressing"), ("Стиль", "style"), ("Отчёты", "reports")):
+            btn = QPushButton(title)
+            btn.clicked.connect(lambda _=False, k=key: self.open_series_file(k))
+            row.addWidget(btn)
+        lay.addLayout(row)
+        self.setCentralWidget(root)
+        self.statusBar()
+        self.refresh_key_label()
+
+    # ---------- папка и сканирование ----------
+    def refresh_key_label(self) -> None:
+        self.key_label.setText("ключ API: есть" if api_key_present() else
+                               "<b style='color:#b00'>ключ API не найден — .env</b>")
+
+    def pick_folder(self) -> None:
+        d = QFileDialog.getExistingDirectory(self, "Папка с ранобе", self.folder_edit.text() or str(Path.home()))
+        if d:
+            self.folder_edit.setText(d)
+            self.rescan()
+
+    def rescan(self) -> None:
+        folder = Path(self.folder_edit.text().strip())
+        if not folder.is_dir():
+            self.statusBar().showMessage("папка не найдена")
+            return
+        if self.thread is not None:
+            return
+        self.settings.setValue("folder", str(folder))
+        self.rescan_btn.setEnabled(False)
+        self.run_btn.setEnabled(False)
+        self._start(ScanWorker(self.cfg, folder, self.word_cache), self.on_scanned)
+        self.worker.progress.connect(self.statusBar().showMessage)
+        self.worker.failed.connect(lambda m: QMessageBox.warning(self, "Сканирование", m))
+
+    def on_scanned(self, infos: list) -> None:
+        self.infos = infos
+        self.rescan_btn.setEnabled(True)
+        self.run_btn.setEnabled(True)
+        self.statusBar().showMessage(f"томов: {len(infos)}", 5000)
+        self.fill_tree()
+
+    def fill_tree(self) -> None:
+        model = self.model_box.currentText()
+        self.tree.blockSignals(True)
+        self.tree.clear()
+        by_series: dict[str, list[VolInfo]] = {}
+        for i in self.infos:
+            by_series.setdefault(str(i.series.source_dir), []).append(i)
+        supported = set(self.cfg["languages"].get("supported_sources", ["en"]))
+        for infos in by_series.values():
+            s = infos[0].series
+            ok = s.source_lang in supported
+            store = self._store(s)
+            done = sum(1 for i in infos if i.volume.status == "done")
+            top = QTreeWidgetItem([f"{s.name}  [{s.source_lang}→{self.cfg['languages']['target_lang']}]",
+                                   f"готово {done} из {len(infos)}" if ok else "язык пока не поддерживается",
+                                   str(sum(i.words for i in infos)) if ok else ""])
+            if not ok:
+                top.setFlags(top.flags() & ~Qt.ItemFlag.ItemIsEnabled)
+                top.setData(0, Qt.ItemDataRole.UserRole, ("series", s))
+                for i in infos:
+                    child = QTreeWidgetItem([i.volume.source.name, "", "", "", "", ""])
+                    child.setFlags(child.flags() & ~Qt.ItemFlag.ItemIsEnabled)
+                    top.addChild(child)
+                self.tree.addTopLevelItem(top)
+                continue
+            top.setFlags(top.flags() | Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsAutoTristate)
+            top.setData(0, Qt.ItemDataRole.UserRole, ("series", s))
+            f = top.font(0)
+            f.setBold(True)
+            top.setFont(0, f)
+            self.tree.addTopLevelItem(top)
+            for i in infos:
+                est = estimate(i.words, self.cfg, model, store)
+                existing = ", ".join(p.name for p in i.volume.existing) or "—"
+                it = QTreeWidgetItem([i.volume.source.name, STATUS_RU.get(i.volume.status, i.volume.status),
+                                      f"{i.words:,}".replace(",", " "), f"{est.usd:.2f}", f"{est.usd_batch:.2f}", existing])
+                it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+                it.setCheckState(0, Qt.CheckState.Checked if i.volume.status in SELECTABLE else Qt.CheckState.Unchecked)
+                it.setData(0, Qt.ItemDataRole.UserRole, ("volume", i))
+                for c in (2, 3, 4):
+                    it.setTextAlignment(c, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                top.addChild(it)
+            top.setExpanded(True)
+        self.tree.blockSignals(False)
+        for c in range(1, 6):
+            self.tree.resizeColumnToContents(c)
+        self.update_summary()
+
+    def _store(self, s: Series) -> Store | None:
+        """Кэш серии (замеры токенов для прогноза) — одно соединение на серию за сеанс."""
+        path = series_paths(self.cfg, s)["cache"]
+        if str(path) not in self._stores and path.exists():
+            self._stores[str(path)] = Store(path)
+        return self._stores.get(str(path))
+
+    # ---------- выбор и стоимость ----------
+    def selected(self) -> list[VolInfo]:
+        out = []
+        for t in range(self.tree.topLevelItemCount()):
+            top = self.tree.topLevelItem(t)
+            for c in range(top.childCount()):
+                it = top.child(c)
+                data = it.data(0, Qt.ItemDataRole.UserRole)
+                if data and it.checkState(0) == Qt.CheckState.Checked:
+                    out.append(data[1])
+        return out
+
+    def on_item_changed(self, _item, _col) -> None:
+        self.update_summary()
+
+    def on_model_changed(self, model: str) -> None:
+        self.settings.setValue("model", model)
+        self.fill_tree()
+
+    def update_summary(self) -> None:
+        self.settings.setValue("mode", self.mode_box.currentData())
+        sel = self.selected()
+        model = self.model_box.currentText()
+        if not sel:
+            self.summary.setText("Отметьте тома для перевода (по умолчанию отмечены непереведённые).")
+            return
+        total_usd = total_batch = 0.0
+        for i in sel:
+            est = estimate(i.words, self.cfg, model, self._store(i.series))
+            total_usd += est.usd
+            total_batch += est.usd_batch
+        words = sum(i.words for i in sel)
+        n = len(sel)
+        batch_mode = self.mode_box.currentData() == "batch"
+        price = total_batch if batch_mode else total_usd
+        words_s = f"{words:,}".replace(",", " ")
+        self.summary.setText(
+            f"Выбрано томов: <b>{n}</b>, слов: <b>{words_s}</b>. "
+            + f"В среднем за том: обычный ≈ ${total_usd / n:.2f}, Batch ≈ ${total_batch / n:.2f}. "
+            + f"За выбранное: обычный ≈ ${total_usd:.2f}, Batch ≈ ${total_batch:.2f}. "
+            + f"<b>К запуску ({'Batch' if batch_mode else 'обычный'}): ≈ ${price:.2f}</b>")
+
+    # ---------- перевод ----------
+    def start_translate(self) -> None:
+        sel = self.selected()
+        if not sel:
+            return
+        if not api_key_present():
+            QMessageBox.warning(self, "Ключ API", "Нет ANTHROPIC_API_KEY. Положите его в .env в папке приложения.")
+            return
+        done = [i for i in sel if i.volume.status == "done"]
+        mode = self.mode_box.currentData()
+        text = self.summary.text().split("<b>К запуску")[-1].replace("</b>", "")
+        msg = f"Перевести томов: {len(sel)}?\nК запуску{text}"
+        if done:
+            msg += f"\n\nУже переведены и будут пересобраны: {len(done)}."
+        if QMessageBox.question(self, "Запуск перевода", msg) != QMessageBox.StandardButton.Yes:
+            return
+        cfg = self.cfg
+        cfg.raw["models"]["translate"] = self.model_box.currentText()
+        groups: dict[str, tuple[Series, list[Volume]]] = {}
+        for i in sel:
+            groups.setdefault(str(i.series.source_dir), (i.series, []))[1].append(i.volume)
+        for key, (s, _vols) in list(groups.items()):
+            busy = series_busy(cfg, s)
+            if busy:
+                QMessageBox.warning(self, "Серия занята", f"{s.name}: {busy}.\nЭта серия пропущена.")
+                del groups[key]
+                continue
+            warn = series_pending_warning(cfg, s)
+            if warn and QMessageBox.question(
+                    self, "Возможно, идёт другой запуск",
+                    f"{s.name}: {warn}.\nЕсли перевод этой серии сейчас идёт в командной строке — нажмите «Нет».\n"
+                    "Если прогон был остановлен — «Да»: новый запуск заберёт результаты батча.") \
+                    != QMessageBox.StandardButton.Yes:
+                del groups[key]
+        if not groups:
+            return
+        self.run_btn.setEnabled(False)
+        self.rescan_btn.setEnabled(False)
+        self.stop_btn.setEnabled(True)
+        self._start(TranslateWorker(cfg, list(groups.values()), mode), self.on_translated)
+        self.worker.log.connect(self.append_log)
+
+    def stop_translate(self) -> None:
+        if isinstance(self.worker, TranslateWorker):
+            self.worker.stop()
+            self.append_log("Стоп: дожидаюсь конца текущего куска (Batch — батч доработает на сервере)…")
+            self.stop_btn.setEnabled(False)
+
+    def on_translated(self) -> None:
+        self.stop_btn.setEnabled(False)
+        self.append_log("— готово —")
+        self._rescan_after = True  # пересканировать, когда фоновый поток закроется
+
+    def append_log(self, line: str) -> None:
+        self.log.appendPlainText(line)
+        self.statusBar().showMessage(line, 8000)
+
+    # ---------- открыть файлы ----------
+    def _current_series(self) -> Series | None:
+        it = self.tree.currentItem()
+        if it is None:
+            return self.infos[0].series if self.infos else None
+        kind, obj = it.data(0, Qt.ItemDataRole.UserRole)
+        return obj if kind == "series" else obj.series
+
+    def open_series_file(self, key: str) -> None:
+        s = self._current_series()
+        if s is None:
+            return
+        path = s.target_dir if key == "target" else series_paths(self.cfg, s)[key]
+        if not path.exists():
+            QMessageBox.information(self, "Нет файла", f"Пока нет: {path}")
+            return
+        os.startfile(path)  # noqa: S606 — Windows: открыть в программе по умолчанию
+
+    def open_item(self, item, _col) -> None:
+        kind, obj = item.data(0, Qt.ItemDataRole.UserRole)
+        if kind == "volume" and obj.volume.existing:
+            os.startfile(obj.volume.existing[0])  # noqa: S606
+
+    # ---------- служебное ----------
+    def _start(self, worker: QObject, on_done) -> None:
+        self.thread = QThread()
+        self.worker = worker
+        worker.moveToThread(self.thread)
+        self.thread.started.connect(worker.run)
+        sig = worker.done if hasattr(worker, "done") else worker.finished
+        sig.connect(on_done)
+        sig.connect(self.thread.quit)
+        if hasattr(worker, "failed"):
+            worker.failed.connect(self.thread.quit)
+            worker.failed.connect(lambda _m: (self.rescan_btn.setEnabled(True), self.run_btn.setEnabled(True)))
+        self.thread.finished.connect(self._cleanup)
+        self.thread.start()
+
+    def _cleanup(self) -> None:
+        self.thread = None
+        self.worker = None
+        if self._rescan_after:
+            self._rescan_after = False
+            self.rescan()
+
+    def closeEvent(self, event) -> None:  # noqa: N802 — имя метода задаёт Qt
+        if isinstance(self.worker, TranslateWorker):
+            if QMessageBox.question(self, "Идёт перевод", "Остановить перевод и закрыть?\n"
+                                    "Следующий запуск продолжит с того же места.") != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+            self.worker.stop()
+            if self.thread:
+                self.thread.quit()
+                self.thread.wait(5000)
+        event.accept()
+
+
+def main() -> None:
+    app = QApplication(sys.argv)
+    app.setApplicationName("Ranobe Translator")
+    w = MainWindow(load_config())
+    w.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
