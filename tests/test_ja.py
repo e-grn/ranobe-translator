@@ -78,3 +78,10 @@ def test_lang_pack_ja():
     assert "Сецу" in lp.translate_rules or "ши" in lp.translate_rules
     assert chunking_for(cfg, "ja")["target_words"] != cfg["chunking"]["target_words"]
     assert load_lang(cfg, "en").glossary_label.startswith("английский")
+
+
+def test_single_kanji_name_not_inside_compound():
+    g = Glossary(path=None)
+    g.entries["要"] = Entry(en="要", ru="Канаме", kind="person")
+    assert g.slice_for("それは必要だ") == []
+    assert [e.en for e in g.slice_for("要は手を払いのける。")] == ["要"]

@@ -166,6 +166,8 @@ def cmd_pilot(args, cfg) -> None:
     ru = tr.translate_blocks(label, blocks, ch["target_words"], ch["max_words"],
                              progress=lambda i, n: print(f"  кусок {i}/{n}", flush=True))
     _write_events(p, f"{label}-pilot", tr.events)
+    if tr.redos:
+        print("переведены заново (с обдумыванием):", "; ".join(tr.redos))
     s.target_dir.mkdir(parents=True, exist_ok=True)
     out = s.target_dir / f"{v.stem} {cfg['formats']['pilot_marker']}.md"
     out.write_text(to_markdown(book, blocks, ru, f"{book.title} — пилот ({words} {unit_name(cfg, s.source_lang)}"

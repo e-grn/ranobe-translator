@@ -139,7 +139,7 @@ class Pipeline:
                              style=style_text(self.p["style"], self.lang.default_style),
                              context_paragraphs=ch["context_paragraphs"], register=self.register,
                              rules=self.lang.translate_rules, glossary_label=self.lang.glossary_label,
-                             task_line=self.lang.task_line,
+                             task_line=self.lang.task_line, shift_redo=int(ch.get("shift_redo", 0)),
                              llm_retry=LLM(m["translate"], m["max_output_tokens"], m.get("retry_thinking", "default")))
         self._log_lock = threading.Lock()
         self._built: set[str] = set()
@@ -424,6 +424,8 @@ class Pipeline:
         (self.translate_batch if mode == "batch" else self.translate_sync)(jobs)
         if self.stop.is_set():
             self.log("остановлено; следующий запуск продолжит с того же места")
+        if self.tr.redos:
+            self.log(f"переведены заново с обдумыванием: {len(self.tr.redos)} кусков — " + "; ".join(self.tr.redos[:20]))
         if self.tr.events:
             rep = self.p["reports"] / "addressing-events.json"
             rep.parent.mkdir(parents=True, exist_ok=True)

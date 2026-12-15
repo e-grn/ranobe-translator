@@ -1,0 +1,540 @@
+# Глоссарий серии. Правьте ru свободно; поставьте locked: true, чтобы модель
+# никогда не меняла запись. Новые термины дописываются при обработке новых томов.
+entries:
+- en: アンサル
+  ru: Ансар
+  kind: item
+  note: дорогая трава Ансаливана; ароматизатор и лакомство драконов
+  first_seen: vol01
+- en: アンサル・クレープ
+  ru: Блин с ансаром
+  kind: item
+  note: дорогой блин с травой ансар
+  first_seen: vol01
+- en: アンサル・ティー
+  ru: Чай с ансаром
+  kind: item
+  note: чай из травы ансар
+  first_seen: vol01
+- en: エクス＝レ＝バン
+  ru: Экс-ле-Бан
+  kind: item
+  note: священный меч
+  first_seen: vol01
+- en: ゲイ・ボルグ
+  ru: Гэ-Болг
+  kind: item
+  note: имя копья
+  first_seen: vol01
+- en: ロサ・マリア
+  ru: Роза Мария
+  kind: item
+  note: имя (оружия/брони), встречается в сцене боя
+  first_seen: vol01
+- en: 上膊当
+  ru: Верхний наруч
+  kind: item
+  note: Часть Арка; чтение «ブラサール»
+  first_seen: vol01
+- en: 冠板
+  ru: Наплечный венец
+  kind: item
+  note: Часть Арка; чтение «ブフェータ»
+  first_seen: vol01
+- en: 前膊当
+  ru: Предплечный наруч
+  kind: item
+  note: Часть Арка; чтение «アンテブラーソ»
+  first_seen: vol01
+- en: 尻当
+  ru: Тыльная пластина
+  kind: item
+  note: Часть Арка; чтение «ファルダーヘ»
+  first_seen: vol01
+- en: 手甲
+  ru: Латная перчатка
+  kind: item
+  note: Часть Арка; чтение «マノーポラ»
+  first_seen: vol01
+- en: 拍車
+  ru: Шпоры
+  kind: item
+  note: Последняя часть при призыве Арка; чтение «エスポラーソ»
+  first_seen: vol01
+- en: 竜綺華晶
+  ru: Драконий цветочный кристалл
+  kind: item
+  note: りゅうきかしょう, минерал для светильников и охранных камней
+  first_seen: vol01
+- en: 竜華灯
+  ru: Драконья лампа
+  kind: item
+  note: りゅうがとう, светильник с кристаллами
+  first_seen: vol01
+- en: 聖騎甲
+  ru: Арк
+  kind: item
+  note: アーク, священная рыцарская броня, создаваемая драконом
+  first_seen: vol01
+- en: 肘当
+  ru: Налокотник
+  kind: item
+  note: Часть Арка; чтение «コダル»
+  first_seen: vol01
+- en: 股当
+  ru: Набедренник
+  kind: item
+  note: Часть Арка; чтение «キホーテ»
+  first_seen: vol01
+- en: 肩当
+  ru: Наплечник
+  kind: item
+  note: Часть Арка; чтение «オンブレーラ»
+  first_seen: vol01
+- en: 背当
+  ru: Наспинник
+  kind: item
+  note: Часть Арка; чтение «エスパルダール»
+  first_seen: vol01
+- en: 胸当
+  ru: Нагрудник
+  kind: item
+  note: Часть Арка; чтение «ペート»
+  first_seen: vol01
+- en: 脛当
+  ru: Поножи
+  kind: item
+  note: Часть Арка; чтение «グレーバ»
+  first_seen: vol01
+- en: 腰当
+  ru: Поясная пластина
+  kind: item
+  note: Часть Арка; чтение «ブラフォネーラ»
+  first_seen: vol01
+- en: 膝当
+  ru: Наколенник
+  kind: item
+  note: Часть Арка; чтение «グアルダ»
+  first_seen: vol01
+- en: 草摺
+  ru: Тассеты
+  kind: item
+  note: Часть Арка; чтение «エスカルセーラ»
+  first_seen: vol01
+- en: 鉄靴
+  ru: Сабатоны
+  kind: item
+  note: Часть Арка; чтение «エスカルペ»
+  first_seen: vol01
+- en: 首鎧
+  ru: Горжет
+  kind: item
+  note: Часть Арка; испанское чтение «ゴルハール»
+  first_seen: vol01
+- en: 騎竜服
+  ru: Драгкостюм
+  kind: item
+  note: ドラグスーツ, форма для езды на драконе
+  first_seen: vol01
+- en: アリアンロッド
+  ru: Арианрод
+  kind: monster
+  note: пал Макса
+  first_seen: vol01
+- en: クー・フリン
+  ru: Кухулин
+  kind: monster
+  note: священный дракон Ребекки; в тексте читается как «あの子»
+  first_seen: vol01
+- en: ネクロマンシア
+  ru: Некромансия
+  kind: monster
+  note: 屍灰竜, дракон-нежить
+  first_seen: vol01
+- en: ブリギット
+  ru: Бриджит
+  kind: monster
+  note: земной дракон Реймона, детёныш; Эш берёт его на гонку
+  first_seen: vol01
+- en: マザー・ドラゴン
+  ru: Мать-Драконица
+  kind: monster
+  note: дракон в глубине леса, даёт Звёздную метку
+  first_seen: vol01
+- en: ランスロット
+  ru: Ланселот
+  kind: monster
+  note: священный дракон (маэстро), пал Сильвии
+  first_seen: vol01
+- en: 夢魔
+  ru: Суккуб
+  kind: monster
+  note: Чтение «サキュバス». Так Аш сравнивает Нави с героиней мистической литературы
+  first_seen: vol01
+- en: 屍灰竜
+  ru: Некромансия
+  kind: monster
+  note: ネクロマンシア, «пепельный дракон-мертвец», противник; в тексте читается Некромансия
+  first_seen: vol01
+- en: 上級課程
+  ru: Старший курс
+  kind: org
+  note: シニオス (Синиос), старшие классы Академии
+  first_seen: vol01
+- en: 基礎課程
+  ru: Базовый курс
+  kind: org
+  note: ユニオス (Юниос), первые три года Академии
+  first_seen: vol01
+- en: アッシュ
+  ru: Эш
+  kind: person
+  gender: m
+  note: главный герой, ученик Академии, «проблемный» драконовод без пала
+  first_seen: vol01
+- en: アッシュ・ブレイク
+  ru: Эш Блейк
+  kind: person
+  gender: m
+  note: полное имя Эша, первокурсник старшего курса
+  first_seen: vol01
+- en: アンジェラ
+  ru: Анджела
+  kind: person
+  gender: f
+  note: доктор Анджела Корнуэлл, исследовательница
+  first_seen: vol01
+- en: アンジェラ・コーンウェル
+  ru: Анджела Корнуэлл
+  kind: person
+  gender: f
+  note: полное имя, доктор
+  first_seen: vol01
+- en: アーニャ
+  ru: Аня
+  kind: person
+  gender: f
+  note: девушка, переодетая цветочницей
+  first_seen: vol01
+- en: エーコ
+  ru: Эко
+  kind: person
+  gender: f
+  note: девочка-дракон, ночами забирается к Эшу в постель; имя японской транскрипцией
+  first_seen: vol01
+- en: コゼット
+  ru: Козетта
+  kind: person
+  gender: f
+  note: служанка Сильвии
+  first_seen: vol01
+- en: コゼット・シェリー
+  ru: Козетта Шелли
+  kind: person
+  gender: f
+  note: полное имя
+  first_seen: vol01
+- en: コーンウェル
+  ru: Корнуэлл
+  kind: person
+  gender: f
+  note: фамилия Анджелы, «доктор Корнуэлл»
+  first_seen: vol01
+- en: シルバーストン
+  ru: Сильверстоун
+  kind: person
+  note: Прежний учитель, ушедший на пенсию; его заменила Анджела Корнуэлл (Silverstone)
+  first_seen: vol01
+- en: シルヴィア
+  ru: Сильвия
+  kind: person
+  gender: f
+  note: принцесса Лотреамона, прозвище «Ледяная принцесса», пал — Ланселот
+  first_seen: vol01
+- en: シルヴィア・ロートレアモン
+  ru: Сильвия Лотреамон
+  kind: person
+  gender: f
+  note: полное имя принцессы
+  first_seen: vol01
+- en: ジュリアス
+  ru: Юлиус
+  kind: person
+  gender: m
+  note: принц, «драконоубийца Юлиус», нарушитель главного табу королевского рода; брат Сильвии
+  first_seen: vol01
+- en: ダーラム・ロートレアモン
+  ru: Дарем Лотреамон
+  kind: person
+  gender: m
+  note: Первый Паладин (騎士王), жил около 500 лет назад
+  first_seen: vol01
+- en: ナヴィー
+  ru: Нави
+  kind: person
+  gender: f
+  note: загадочная девочка, рассыпающаяся серебристыми частицами
+  first_seen: vol01
+- en: マクシミリアン・ラッセル
+  ru: Максимилиан Расселл
+  kind: person
+  gender: m
+  note: полное имя Макса
+  first_seen: vol01
+- en: マックス
+  ru: Макс
+  kind: person
+  gender: m
+  note: Максимилиан Расселл, однокурсник Эша, казначей студсовета, драгунар
+  first_seen: vol01
+- en: ミルガウス
+  ru: Мильгаус
+  kind: person
+  gender: m
+  note: таинственный человек в плаще, предводитель противников
+  first_seen: vol01
+- en: モリガン
+  ru: Морриган
+  kind: person
+  gender: f
+  note: Богиня-ведьма (魔女神), кельтская богиня войны
+  first_seen: vol01
+- en: レイモン
+  ru: Реймон
+  kind: person
+  gender: m
+  note: друг Эша, хозяин Бриджит
+  first_seen: vol01
+- en: レベッカ
+  ru: Ребекка
+  kind: person
+  gender: f
+  note: председатель студсовета, сильнейшая ученица Академии, пал — Кухулин
+  first_seen: vol01
+- en: レベッカ・ランドール
+  ru: Ребекка Рэндалл
+  kind: person
+  gender: f
+  note: полное имя, титул Арк-Драгунар
+  first_seen: vol01
+- en: アポロ
+  ru: Аполло
+  kind: place
+  note: общежитие (舎) для старшего курса, где живёт Эш
+  first_seen: vol01
+- en: アルビオン
+  ru: Альбион
+  kind: place
+  note: лес, где Эш прошёл обряд Орфана
+  first_seen: vol01
+- en: アンサリヴァン
+  ru: Ансаливан
+  kind: place
+  note: город, где находится Академия; славится травой ансар
+  first_seen: vol01
+- en: カフェ・エサロワ
+  ru: Кафе «Эсарова»
+  kind: place
+  note: кафе с травяным чаем, популярное у девушек
+  first_seen: vol01
+- en: シェブロン
+  ru: Шеврон
+  kind: place
+  note: Королевство Шеврон, юг; сюзерен Лотреамона
+  first_seen: vol01
+- en: ゼファロス
+  ru: Зефарос
+  kind: place
+  note: Империя Зефарос, север
+  first_seen: vol01
+- en: ダーラム
+  ru: Дарем
+  kind: place
+  note: площадь Святого Дарема в Ансаливане
+  first_seen: vol01
+- en: フィアナ
+  ru: Фианна
+  kind: place
+  note: лес к северу от Ансаливана
+  first_seen: vol01
+- en: ロートレアモン
+  ru: Лотреамон
+  kind: place
+  note: Рыцарское государство Лотреамон — «страна, где разводят драконов»
+  first_seen: vol01
+- en: 竜牙亭
+  ru: «Драконий клык»
+  kind: place
+  note: рюгатэй, харчевня в переулке; читается «Рюгатей»
+  first_seen: vol01
+- en: 遣竜工房
+  ru: Мастерская Кенрю
+  kind: place
+  note: Читается «кэнрю кобо». Общее пространство, которое создали древние маэстро; там живёт Нави
+  first_seen: vol01
+- en: マエストロ
+  ru: Маэстро
+  kind: race
+  note: священный дракон (聖竜)
+  first_seen: vol01
+- en: 地竜
+  ru: Арсия
+  kind: race
+  note: アーシア, земной дракон без крыльев
+  first_seen: vol01
+- en: 山岳民族
+  ru: Тантал
+  kind: race
+  note: Чтение «タンタロス» (Tantalos). Горное племя; из него происходит Аня; их оружие — кнут
+  first_seen: vol01
+- en: 水竜
+  ru: Гидра
+  kind: race
+  note: Чтение «ハイドラ». Тип драконов, как Страда (翼竜) и Арсия (地竜)
+  first_seen: vol01
+- en: 翼竜
+  ru: Страда
+  kind: race
+  note: ストラーダ, крылатый дракон
+  first_seen: vol01
+- en: 聖竜
+  ru: Маэстро
+  kind: race
+  note: マエストロ, священный дракон; высшая стадия роста дракона
+  first_seen: vol01
+- en: 竜媒魔法
+  ru: Оракульная магия
+  kind: skill
+  note: オラクル, магия через дракона-посредника (например, фейерверки)
+  first_seen: vol01
+- en: 竜種の記憶
+  ru: Память драконьего рода
+  kind: skill
+  note: ドラグワース, доступ к знаниям драконов
+  first_seen: vol01
+- en: 紅の炎竜吐息
+  ru: Багровое пламенное дыхание
+  kind: skill
+  note: クリムゾン・エクス・ブレス
+  first_seen: vol01
+- en: 闇の幻竜魔歌
+  ru: Тёмная колыбельная Матери-Драконицы
+  kind: skill
+  note: Чтение «ダーク・マザーズ・ララバイ» (Dark Mother's Lullaby). Усыпляющая драконья магия Анджелы
+  first_seen: vol01
+- en: 騎竜格闘術
+  ru: Боевое искусство наездников
+  kind: skill
+  note: 'Чтение «ドラグ・アーツ» (Drag Arts). Предмет на занятиях: рукопашный бой верхом на драконе'
+  first_seen: vol01
+- en: エクル
+  ru: экл
+  kind: term
+  note: денежная единица (Эш получил 2000 экл)
+  first_seen: vol01
+- en: オーファン
+  ru: Орфан
+  kind: term
+  note: 幼生, дракон-личинка, подселяемая в тело ребёнка
+  first_seen: vol01
+- en: オーファンの儀
+  ru: Обряд Орфана
+  kind: term
+  note: 〈オーファンの儀〉, обряд в лесу Альбион
+  first_seen: vol01
+- en: グローリン
+  ru: глорин
+  kind: term
+  note: денежная единица (блин с ансаром — 100 глоринов)
+  first_seen: vol01
+- en: ゼノグラヴィア戦争
+  ru: Ксеногравийская война
+  kind: term
+  note: Война, начавшаяся 52 года назад
+  first_seen: vol01
+- en: パル
+  ru: Пал
+  kind: term
+  note: 相棒, дракон-партнёр драконовода; у Эша пала пока нет
+  first_seen: vol01
+- en: 制作者
+  ru: Творец
+  kind: term
+  note: Чтение «クラフト・ワーカー» (Craft Worker). Так называли священных драконов, создателей доспехов
+  first_seen: vol01
+- en: 天秤宮
+  ru: Весы
+  kind: term
+  note: Чтение «ライブラ». Месяц календаря; встречается в дате изготовления
+  first_seen: vol01
+- en: 星刻
+  ru: Звёздная метка
+  kind: term
+  note: せいこく, узор на левой руке Эша и других драконоводов; 〈星刻〉
+  first_seen: vol01
+- en: 星精路
+  ru: Путь звёздных духов
+  kind: term
+  note: アストラル・フロウ, астральный поток, о котором говорит Эко
+  first_seen: vol01
+- en: 白羊宮
+  ru: Овен
+  kind: term
+  note: アリエス; «Фестиваль драконьих всадников Овна» — весенние гонки
+  first_seen: vol01
+- en: 金牛宮
+  ru: Телец
+  kind: term
+  note: Чтение «タウルス». Месяц календаря, следующий за Овном (白羊宮)
+  first_seen: vol01
+- en: 魔導工学
+  ru: Магическая инженерия
+  kind: term
+  note: Чтение «マギカテクニカ» (Magica Technica). Наука, на которой основаны воскрешённые драконы
+  first_seen: vol01
+- en: 真紅の女帝
+  ru: Алая императрица
+  kind: title
+  note: スカーレット・エンプレス, второе прозвище Сильвии
+  first_seen: vol01
+- en: 竜丁
+  ru: Грум
+  kind: title
+  note: グルーム, работник драконьих конюшен
+  first_seen: vol01
+- en: 竜殺し
+  ru: Драконоубийца
+  kind: title
+  note: ドラゴン・スレイヤー, прозвище принца Юлиуса
+  first_seen: vol01
+- en: 竜飼い人
+  ru: Бридер
+  kind: title
+  note: ブリーダー, «драконовод», заключивший контракт с драконом
+  first_seen: vol01
+- en: 竜騎士
+  ru: Драгунар
+  kind: title
+  note: ドラグナー, дракон-рыцарь; звание от Короля-рыцаря
+  first_seen: vol01
+- en: 聖天竜騎士
+  ru: Арк-Драгунар
+  kind: title
+  note: アーク・ドラグナー, титул Ребекки Рэндалл
+  first_seen: vol01
+- en: 蒼氷の姫君
+  ru: Ледяная принцесса
+  kind: title
+  note: アイスブルー・プリンセス, прозвище Сильвии (от цвета глаз «ледяной голубой»)
+  first_seen: vol01
+- en: 騎士王
+  ru: Паладин
+  kind: title
+  note: パラデイン, король-рыцарь; даёт звание драгунара
+  first_seen: vol01
+- en: 魔女神
+  ru: Богиня-ведьма
+  kind: title
+  gender: f
+  note: Эпитет Морриган, о которой говорит Сильвия
+  first_seen: vol01

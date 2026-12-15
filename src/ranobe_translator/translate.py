@@ -20,6 +20,22 @@ CYR = re.compile(r"[а-яё]", re.IGNORECASE)
 JA_CHARS = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 
 
+def shift_signals(blocks: list[Block], got: dict[int, str], glossary: Glossary) -> int:
+    """Признаки сдвига меток: имя персонажа есть в оригинале абзаца N+1, но в переводе N+1 его нет,
+    а в переводе N оно есть, хотя в оригинале N его нет, — модель «съехала» на абзац."""
+    names = []
+    for i, b in enumerate(blocks, 1):
+        names.append({_ru_stem(e.ru) for e in glossary.slice_for(b.text) if e.kind == "person"} - {""})
+    n, k = len(blocks), 0
+    for j in range(1, n):
+        cur, nxt = got.get(j, "").lower(), got.get(j + 1, "").lower()
+        for stem in names[j] - names[j - 1]:  # имя есть в оригинале j+1 и нет в оригинале j
+            if stem in cur and stem not in nxt:
+                k += 1
+                break
+    return k
+
+
 def untranslated(src: Block, ru: str) -> bool:
     """Абзац вернулся без перевода: нет кириллицы или (японский) японских знаков больше трети ответа.
     Без обдумывания модель иногда «переписывает» японский текст, заменив только имена из глоссария."""
@@ -136,6 +152,8 @@ class Translator:
     task_line: str = "Переведи {n} абзацев:"     # строка задания перед абзацами
     llm_retry: LLM | None = None                 # для повторов: модель с обдумыванием (надёжнее)
     redo_share: float = 0.3                      # доля непереведённых абзацев, при которой кусок — заново
+    shift_redo: int = 0                          # столько признаков сдвига меток — кусок заново (0 — не проверять)
+    redos: list[str] = field(default_factory=list)  # куски, переведённые заново: «том#кусок: причина»
     events: list[dict] = field(default_factory=list)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -226,14 +244,21 @@ class Translator:
                 del got[i]
         missing = [i for i in range(1, n + 1) if i not in got]
         retry_llm = self.llm_retry or self.llm
-        if len(missing) > max(2, n * self.redo_share) and usage.get("stop") != "max_tokens":
-            # Кусок в целом не переведён — заново целиком, моделью для повторов.
+        shifted = shift_signals(chunk.blocks, got, self.glossary) if self.shift_redo else 0
+        if usage.get("stop") != "max_tokens" and (len(missing) > max(2, n * self.redo_share)
+                                                   or shifted >= self.shift_redo > 0):
+            # Кусок в целом не переведён или съехали метки — заново целиком, моделью для повторов.
+            with self._lock:
+                self.redos.append(f"{volume}#{chunk.no + 1}: " + (f"сдвиг меток ({shifted})" if shifted
+                                                                  else f"без перевода {len(missing)} из {n}"))
             p = self.params(volume, chunk, prev)
             text2, usage2 = retry_llm.call(p["system"][0]["text"], p["system"][1]["text"], p["messages"][0]["content"])
             got2 = parse_marked(split_addr_block(text2)[0], n)
             for i in list(got2):
                 if untranslated(chunk.blocks[i - 1], got2[i]):
                     del got2[i]
+            if shifted:  # при сдвиге первый ответ негоден целиком — берём второй, дыры заполнит дозапрос
+                got = {}
             got.update(got2)
             usage = {**{k: usage.get(k, 0) + usage2.get(k, 0) for k in ("in", "out", "cache_read")},
                      "stop": usage2.get("stop"), "batch": usage.get("batch")}

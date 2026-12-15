@@ -83,7 +83,14 @@ class Glossary:
             # Сначала дешёвая проверка подстроки, регулярка — только для совпавших
             # (глоссарий в тысячи записей × тысячи абзацев иначе съедает минуты CPU). Результат тот же.
             # В японском границ слов нет — достаточно подстроки.
-            if e.en in plain and (CJK.search(e.en) or re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", plain)):
+            if e.en not in plain:
+                continue
+            if CJK.search(e.en):
+                # однознаковый термин (要 — имя) не считаем внутри составного слова (必要, 要求)
+                if len(e.en) == 1 and not re.search(rf"(?<![{KANJI}]){re.escape(e.en)}(?![{KANJI}])", plain):
+                    continue
+                out.append(e)
+            elif re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", plain):
                 out.append(e)
         return out
 
@@ -144,6 +151,7 @@ def find_candidates(book: Book, min_count: int, context_chars: int, known: set[s
     return out
 
 
+KANJI = "\u3400-\u9fff\uf900-\ufaff々"
 KATA_RUN = re.compile(r"[\u30a1-\u30fa][\u30a1-\u30fa\u30fc・＝]*[\u30a1-\u30fa\u30fc]")
 JA_BRACKETS = re.compile(r"[〈【《〔]([^〈〉【】《》〔〕\n]{1,24})[〉】》〕]")
 KATA_READING = re.compile(r"^[\u30a0-\u30ff・＝ー]+$")
