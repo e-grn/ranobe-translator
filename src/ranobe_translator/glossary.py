@@ -79,7 +79,9 @@ class Glossary:
         """Записи, чей английский вариант встречается в тексте (по границе слова)."""
         out = []
         for e in self.entries.values():
-            if re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", text):
+            # Сначала дешёвая проверка подстроки, регулярка — только для совпавших
+            # (глоссарий в тысячи записей × тысячи абзацев иначе съедает минуты CPU). Результат тот же.
+            if e.en in text and re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", text):
                 out.append(e)
         return out
 

@@ -108,6 +108,14 @@ class Store(metaclass=_LockedMeta):
         )
         self.db.commit()
 
+    def latest_chunk(self, volume: str, chunk_no: int) -> str | None:
+        """Последний сохранённый перевод куска, независимо от ключа (для пересборки без перевода)."""
+        row = self.db.execute(
+            "SELECT result FROM chunks WHERE volume=? AND chunk_no=? ORDER BY created DESC, rowid DESC LIMIT 1",
+            (volume, chunk_no),
+        ).fetchone()
+        return row[0] if row else None
+
     # --- сырые ответы (Batch API или прерванный разбор) и сами батчи ---
     def put_raw(self, src_hash: str, text: str, usage: dict, batch: bool) -> None:
         self.db.execute(
@@ -162,11 +170,13 @@ class Store(metaclass=_LockedMeta):
         )
         self.db.commit()
 
-    def measured_ratios(self) -> dict | None:
-        """Фактические токены на английское слово по переведённым кускам этой серии."""
+    def measured_ratios(self, batch: bool | None = None) -> dict | None:
+        """Фактические токены на английское слово по переведённым кускам этой серии
+        (batch=True/False — только куски этого режима: в батче модель обдумывает дольше)."""
+        where = "" if batch is None else f" WHERE batch={int(batch)}"
         row = self.db.execute(
             "SELECT SUM(src_words), SUM(in_tokens), SUM(cache_read_tokens), SUM(out_tokens), COUNT(*)"
-            " FROM chunks"
+            " FROM chunks" + where
         ).fetchone()
         if not row or not row[0]:
             return None

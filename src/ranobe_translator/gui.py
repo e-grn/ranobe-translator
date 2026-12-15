@@ -94,9 +94,15 @@ class TranslateWorker(QObject):
             for series, vols in self.jobs:
                 if self.stopped:
                     break
-                self.log.emit(f"== {series.name}: томов {len(vols)}, режим {self.mode}")
                 self.current = Pipeline(self.cfg, series, log=self.log.emit)
-                self.current.run(vols, self.mode)
+                done = [v for v in vols if v.status == "done"]
+                todo = [v for v in vols if v.status != "done"]
+                if done:  # готовые тома — только пересборка из переведённого текста, без API
+                    self.log.emit(f"== {series.name}: пересборка готовых томов ({len(done)}), без перевода")
+                    self.current.rebuild(done)
+                if todo and not self.stopped:
+                    self.log.emit(f"== {series.name}: перевод томов {len(todo)}, режим {self.mode}")
+                    self.current.run(todo, self.mode)
         except Exception as e:  # noqa: BLE001
             self.log.emit(f"ОШИБКА: {e}")
         finally:
@@ -320,16 +326,21 @@ class MainWindow(QMainWindow):
             return
         total_usd = total_batch = 0.0
         for i in sel:
+            if i.volume.status == "done":
+                continue  # готовые тома только пересобираются — бесплатно
             est = estimate(i.words, self.cfg, model, self._store(i.series))
             total_usd += est.usd
             total_batch += est.usd_batch
-        words = sum(i.words for i in sel)
-        n = len(sel)
+        paid = [i for i in sel if i.volume.status != "done"]
+        words = sum(i.words for i in paid)
+        n = max(1, len(paid))
         batch_mode = self.mode_box.currentData() == "batch"
         price = total_batch if batch_mode else total_usd
         words_s = f"{words:,}".replace(",", " ")
+        rebuild = len(sel) - len(paid)
         self.summary.setText(
-            f"Выбрано томов: <b>{n}</b>, слов: <b>{words_s}</b>. "
+            f"К переводу томов: <b>{len(paid)}</b>, слов: <b>{words_s}</b>"
+            + (f" (+{rebuild} готовых — только пересборка, бесплатно)" if rebuild else "") + ". "
             + f"В среднем за том: обычный ≈ ${total_usd / n:.2f}, Batch ≈ ${total_batch / n:.2f}. "
             + f"За выбранное: обычный ≈ ${total_usd:.2f}, Batch ≈ ${total_batch:.2f}. "
             + f"<b>К запуску ({'Batch' if batch_mode else 'обычный'}): ≈ ${price:.2f}</b>")
@@ -347,7 +358,8 @@ class MainWindow(QMainWindow):
         text = self.summary.text().split("<b>К запуску")[-1].replace("</b>", "")
         msg = f"Перевести томов: {len(sel)}?\nК запуску{text}"
         if done:
-            msg += f"\n\nУже переведены и будут пересобраны: {len(done)}."
+            msg += (f"\n\nУже переведены: {len(done)} — их книги будут пересобраны из готового текста, "
+                    "без перевода и без затрат на API (в сумму не входят).")
         if QMessageBox.question(self, "Запуск перевода", msg) != QMessageBox.StandardButton.Yes:
             return
         cfg = self.cfg

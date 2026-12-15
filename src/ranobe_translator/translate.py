@@ -16,6 +16,7 @@ from .llm import LLM
 from .store import Store, text_hash
 
 MARK_RE = re.compile(r"^<<(\d+)>>[ \t]*", re.MULTILINE)
+CYR = re.compile(r"[а-яё]", re.IGNORECASE)
 
 RULES = """Ты — литературный переводчик японского ранобе с английского на русский. Переводишь книгу
 для русскоязычного читателя: живой, естественный русский язык художественной прозы, без кальки
@@ -202,6 +203,10 @@ class Translator:
                 self.events.extend(self.register.apply_observed(observed, vol_label(volume), where))
                 self.register.save()
         got = parse_marked(text, n)
+        # Абзац, который модель вернула без перевода (длинный и без кириллицы), — как пропущенный.
+        for i in range(1, n + 1):
+            if i in got and chunk.blocks[i - 1].words > 8 and not CYR.search(got[i]):
+                del got[i]
         missing = [i for i in range(1, n + 1) if i not in got]
         if missing and usage.get("stop") != "max_tokens":
             retry = (f"В прошлом ответе пропущены метки {missing}. Переведи ТОЛЬКО эти абзацы, с теми же метками:\n\n"

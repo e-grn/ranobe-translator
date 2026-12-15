@@ -57,6 +57,19 @@ def cmd_translate(args, cfg) -> None:
         raise SystemExit(str(e)) from e
 
 
+def cmd_build(args, cfg) -> None:
+    s = scan_series(Path(args.path), cfg)
+    wanted = {int(x) for x in args.volumes.split(",")} if args.volumes else None
+    kind = "side" if args.side else "main"
+    vols = [v for v in s.volumes if v.key and v.key[0] == kind and (wanted is None or v.key[1] in wanted)]
+    if wanted is None:
+        vols = [v for v in vols if v.status == "done"]
+    try:
+        Pipeline(cfg, s, log=lambda m: print(m, flush=True)).rebuild(vols)
+    except RuntimeError as e:
+        raise SystemExit(str(e)) from e
+
+
 def _draft_register(reg: Register, book, g: Glossary, label: str, cfg, store: Store) -> None:
     llm = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"])
     n = update_register(reg, book, g, label, llm,
@@ -193,6 +206,10 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--mode", choices=["sync", "batch"], default="batch")
     a.add_argument("--max-chunks", type=int, default=0, help="для проверки: только первые N кусков, без сборки")
     a.add_argument("--yes", action="store_true", help="не спрашивать подтверждение стоимости")
+    a = sub.add_parser("build", help="пересобрать книги из уже переведённого текста, без API")
+    a.add_argument("path")
+    a.add_argument("--volumes", default="", help="номера томов; по умолчанию — все готовые")
+    a.add_argument("--side", action="store_true")
     a = sub.add_parser("pilot")
     a.add_argument("path")
     a.add_argument("--volume", type=int, default=1)
@@ -200,7 +217,7 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     cfg = load_config()
     {"scan": cmd_scan, "glossary": cmd_glossary, "pilot": cmd_pilot,
-     "translate": cmd_translate}[args.cmd](args, cfg)
+     "translate": cmd_translate, "build": cmd_build}[args.cmd](args, cfg)
 
 
 if __name__ == "__main__":

@@ -10,22 +10,24 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
+import tomllib
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .addressing import Register, update_register
-from .book import Book, read_book
-from .build import build_epub, build_fb2, verify
+from .book import META_FILE, Book, read_book
+from .build import build_epub, build_fb2, plain, verify
 from .config import Config
 from .glossary import Glossary, update_glossary
 from .library import Series, Volume
 from .llm import LLM, message_text_usage
 from .store import Store
-from .translate import Chunk, Translator, check_terms, make_chunks, style_text
+from .translate import Chunk, Translator, check_terms, make_chunks, parse_marked, style_text
 
 Log = Callable[[str], None]
 
@@ -123,7 +125,7 @@ class Pipeline:
         self.glossary = Glossary.load(self.p["glossary"])
         self.register = Register.load(self.p["addressing"])
         m = cfg["models"]
-        self.llm_tr = LLM(m["translate"], m["max_output_tokens"])
+        self.llm_tr = LLM(m["translate"], m["max_output_tokens"], m.get("translate_thinking", "default"))
         self.llm_aux = LLM(m["glossary"], m["max_output_tokens"])
         ch = cfg["chunking"]
         self.tr = Translator(llm=self.llm_tr, store=self.store, glossary=self.glossary,
@@ -289,9 +291,29 @@ class Pipeline:
         chunk = Chunk(no=0, blocks=job.book.extra)
         return self.tr.translate_chunk(job.label + "/meta", chunk, [])
 
+    def series_title(self, translated_title: str) -> str:
+        """Русское название серии из series.toml; при первой сборке — из перевода заголовка тома."""
+        path = self.p["dir"] / "series.toml"
+        if path.exists():
+            with open(path, "rb") as f:
+                title = tomllib.load(f).get("title", "")
+            if title:
+                return title
+        title = re.sub(r"\s*\([^)]*\)", "", plain(translated_title))
+        title = re.sub(r"\s*[,—–:-]\s*[Тт]ом\s*\d+.*$", "", title).strip(" ,—-")
+        path.write_text("# Русское название серии для метаданных книг (см. [output] title_template в config.toml)\n"
+                        f'title = "{title}"\n', encoding="utf-8")
+        return title
+
     def build(self, job: Job, extra_ru: list[str]) -> Path:
         tr = {b.uid: ru for b, ru in zip(job.book.blocks, job.out, strict=False)}
         tr.update({b.uid: ru for b, ru in zip(job.book.extra, extra_ru, strict=False)})
+        out_cfg = self.cfg["output"]
+        kind, n = job.volume.key or ("main", 0)
+        template = out_cfg.get("side_title_template" if kind == "side" else "title_template", "")
+        meta = f"{META_FILE}#0"
+        if template and tr.get(meta):
+            tr[meta] = template.format(title=self.series_title(tr[meta]), n=n)
         fmt = job.book.fmt
         dst = self.s.target_dir / f"{job.volume.stem}.{fmt}"
         (build_epub if fmt == "epub" else build_fb2)(job.volume.source, dst, tr, self.cfg["languages"]["target_lang"])
@@ -318,6 +340,32 @@ class Pipeline:
             if job.done and job.label not in self._built:
                 self._built.add(job.label)
                 self.log(f"готово: {self.build(job, self.translate_extra(job))}")
+
+    def rebuild(self, volumes: list[Volume]) -> None:
+        """Пересборка книг из уже переведённого текста — без API и без пересчёта ключей кэша
+        (глоссарий растёт с томами, и ключи старых кусков меняются; принятый перевод это не трогает)."""
+        busy = series_busy(self.cfg, self.s)
+        if busy:
+            raise RuntimeError(f"{self.s.name}: {busy}")
+        for v in volumes:
+            job = self.make_job(v)
+            gaps = []
+            for s in job.streams:
+                s.out, s.pos = [], 0
+                for ch in s.chunks:
+                    res = self.store.latest_chunk(job.label, ch.no)
+                    got = parse_marked(res, len(ch.blocks)) if res else {}
+                    if len(got) < len(ch.blocks):
+                        gaps.append(ch.no + 1)
+                    s.out.extend(got.get(i + 1, "") for i in range(len(ch.blocks)))
+                    s.pos += 1
+            if gaps:
+                self.log(f"{job.label}: не пересобран — нет перевода кусков {gaps}; переведите том заново")
+                continue
+            extra_res = self.store.latest_chunk(job.label + "/meta", 0) if job.book.extra else None
+            extra = parse_marked(extra_res, len(job.book.extra)) if extra_res else {}
+            extra_ru = [extra.get(i + 1, "") for i in range(len(job.book.extra))]
+            self.log(f"готово: {self.build(job, extra_ru)}")
 
     def _touch(self) -> None:
         """Метка «серия занята»: обновляется на каждом шаге журнала и при ожидании батча."""

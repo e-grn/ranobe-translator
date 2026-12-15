@@ -10,10 +10,11 @@ import anthropic
 
 
 class LLM:
-    def __init__(self, model: str, max_tokens: int):
+    def __init__(self, model: str, max_tokens: int, thinking: str = "default"):
         self.client = anthropic.Anthropic()
         self.model = model
         self.max_tokens = max_tokens
+        self.thinking = thinking  # "default" — как решит модель; "off" — без обдумывания (дешевле)
 
     def params(self, system_static: str, system_dynamic: str, user: str) -> dict:
         """Параметры запроса — общие для обычного вызова и Batch API.
@@ -21,8 +22,13 @@ class LLM:
         system = [{"type": "text", "text": system_static, "cache_control": {"type": "ephemeral"}}]
         if system_dynamic:
             system.append({"type": "text", "text": system_dynamic})
-        return {"model": self.model, "max_tokens": self.max_tokens, "system": system,
-                "messages": [{"role": "user", "content": user}]}
+        p = {"model": self.model, "max_tokens": self.max_tokens, "system": system,
+             "messages": [{"role": "user", "content": user}]}
+        if self.thinking == "off":
+            # Для моделей 5.x «выключить» — это between_tools: без обдумывания перед ответом
+            # (так подсказывает сам API; {"type": "disabled"} им не принимается).
+            p["thinking"] = {"type": "between_tools"}
+        return p
 
     def call(self, system_static: str, system_dynamic: str, user: str, retries: int = 3) -> tuple[str, dict]:
         last_err = None
@@ -41,9 +47,11 @@ class LLM:
 def message_text_usage(msg) -> tuple[str, dict]:
     text = "".join(b.text for b in msg.content if b.type == "text")
     u = msg.usage
+    details = getattr(u, "output_tokens_details", None)
     usage = {
         "in": (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0),
         "out": u.output_tokens or 0,
+        "thinking": (getattr(details, "thinking_tokens", 0) or 0) if details else 0,
         "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
         "stop": msg.stop_reason,
     }
