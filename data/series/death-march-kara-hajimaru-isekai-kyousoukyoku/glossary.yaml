@@ -7082,6 +7082,13 @@ entries:
   kind: term
   note: очки магии
   first_seen: vol01
+- en: Mr. Eyesore
+  ru: мистер Айсор
+  kind: term
+  gender: m
+  note: насмешливое обращение Сато к демону (прозвища транслитерируем)
+  first_seen: vol01
+  locked: true
 - en: Mr. Tubs
   ru: мистер Табс
   kind: term
