@@ -1,0 +1,48 @@
+[project]
+name = "ranobe-translator"
+version = "0.1.0"
+description = "Пакетный перевод ранобе (EPUB/FB2) EN→RU с единым глоссарием серии через все тома."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "Eugene Green", email = "dev@grn.one" }
+]
+dependencies = [
+    "anthropic>=0.70",
+    "lxml>=5.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+ranobe = "ranobe_translator.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ranobe_translator*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,146 @@
+"""Командная строка (ядро для будущего GUI).
+
+  ranobe scan  <папка>                          — серии, тома, статусы, прогноз стоимости
+  ranobe glossary <папка серии> [--volumes 1,2] — собрать/дополнить глоссарий
+  ranobe pilot <папка серии> --volume 1 --words 12000 — пилот: начало тома → .md в папке [RU]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .book import read_book
+from .config import api_key_present, load_config
+from .cost import estimate
+from .glossary import Glossary, update_glossary
+from .library import Series, find_series, scan_series
+from .llm import LLM
+from .store import Store
+from .translate import Translator, check_terms, style_text, to_markdown
+
+
+def series_paths(cfg, s: Series) -> dict[str, Path]:
+    d = cfg.data_dir / s.slug
+    return {"dir": d, "glossary": d / "glossary.yaml", "style": d / "style.md",
+            "cache": d / "cache.sqlite", "reports": d / "reports"}
+
+
+def cmd_scan(args, cfg) -> None:
+    model = cfg["models"]["translate"]
+    for s in find_series(Path(args.path), cfg):
+        p = series_paths(cfg, s)
+        store = Store(p["cache"]) if p["cache"].exists() else None
+        print(f"\n== {s.name}  [{s.source_lang}→{cfg['languages']['target_lang']}]")
+        print(f"   перевод: {s.target_dir}  (папка {'есть' if s.target_dir.exists() else 'будет создана'})")
+        total_words = 0
+        todo_words = 0
+        for v in s.volumes:
+            w = read_book(v.source).words
+            total_words += w
+            if v.status in ("todo", "pilot"):
+                todo_words += w
+            print(f"   {v.status:8} {w:>7} слов  {v.source.name}")
+        todo = s.todo()
+        if todo:
+            est = estimate(todo_words, cfg, model, store)
+            per = estimate(todo_words // len(todo), cfg, model, store)
+            print(f"   к переводу: {len(todo)} томов, {todo_words} слов · {model} · коэффициенты: {est.source}")
+            print(f"   за том ≈ ${per.usd:.2f} (батч ${per.usd_batch:.2f}) · всего ≈ ${est.usd:.2f} (батч ${est.usd_batch:.2f})")
+
+
+def _volume(s: Series, number: int):
+    for v in s.volumes:
+        if v.key and v.key[1] == number and v.key[0] == "main":
+            return v
+    raise SystemExit(f"Том {number} не найден в {s.source_dir}")
+
+
+def _need_key() -> None:
+    if not api_key_present():
+        raise SystemExit("Нет ANTHROPIC_API_KEY: положите его в .env в корне репо (см. .env.example).")
+
+
+def cmd_glossary(args, cfg) -> None:
+    _need_key()
+    s = scan_series(Path(args.path), cfg)
+    p = series_paths(cfg, s)
+    g = Glossary.load(p["glossary"])
+    store = Store(p["cache"])
+    llm = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"], 0.0)
+    numbers = [int(x) for x in args.volumes.split(",")] if args.volumes else [v.key[1] for v in s.volumes if v.key]
+    for n in numbers:
+        v = _volume(s, n)
+        book = read_book(v.source)
+        added = update_glossary(g, book, f"vol{n:02d}", llm, cfg["glossary"],
+                                on_usage=lambda u, w=book.words: store.log_usage("glossary", llm.model, u, w))
+        g.save()
+        print(f"том {n}: +{len(added)} терминов (всего {len(g.entries)})")
+
+
+def cmd_pilot(args, cfg) -> None:
+    _need_key()
+    s = scan_series(Path(args.path), cfg)
+    p = series_paths(cfg, s)
+    v = _volume(s, args.volume)
+    book = read_book(v.source)
+    g = Glossary.load(p["glossary"])
+    store = Store(p["cache"])
+    if not g.entries:
+        llm_g = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"], 0.0)
+        added = update_glossary(g, book, f"vol{args.volume:02d}", llm_g, cfg["glossary"],
+                                on_usage=lambda u: store.log_usage("glossary", llm_g.model, u, book.words))
+        g.save()
+        print(f"глоссарий: {len(added)} терминов → {p['glossary']}")
+    # начало тома до заданного числа слов, по границе файла главы
+    blocks, words, last_file = [], 0, None
+    for b in book.blocks:
+        if words >= args.words and b.file != last_file:
+            break
+        blocks.append(b)
+        words += b.words
+        last_file = b.file
+    ch = cfg["chunking"]
+    tr = Translator(llm=LLM(cfg["models"]["translate"], cfg["models"]["max_output_tokens"],
+                            cfg["models"]["temperature"]),
+                    store=store, glossary=g, style=style_text(p["style"]),
+                    context_paragraphs=ch["context_paragraphs"])
+    ru = tr.translate_blocks(f"vol{args.volume:02d}", blocks, ch["target_words"], ch["max_words"],
+                             progress=lambda i, n: print(f"  кусок {i}/{n}", flush=True))
+    s.target_dir.mkdir(parents=True, exist_ok=True)
+    out = s.target_dir / f"{v.stem} {cfg['formats']['pilot_marker']}.md"
+    out.write_text(to_markdown(book, blocks, ru, f"{book.title} — пилот ({words} слов оригинала)"),
+                   encoding="utf-8")
+    issues = check_terms(blocks, ru, g)
+    p["reports"].mkdir(parents=True, exist_ok=True)
+    rep = p["reports"] / f"vol{args.volume:02d}-pilot-terms.json"
+    rep.write_text(json.dumps(issues, ensure_ascii=False, indent=1), encoding="utf-8")
+    m = store.measured_ratios()
+    print(f"готово: {out}")
+    print(f"проверка терминов: {len(issues)} подозрительных мест → {rep}")
+    if m:
+        print(f"токены на слово: вход {m['in_per_word']:.2f}, выход {m['out_per_word']:.2f} ({m['chunks']} кусков)")
+
+
+def main(argv: list[str] | None = None) -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(prog="ranobe")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("scan")
+    a.add_argument("path")
+    a = sub.add_parser("glossary")
+    a.add_argument("path")
+    a.add_argument("--volumes", default="")
+    a = sub.add_parser("pilot")
+    a.add_argument("path")
+    a.add_argument("--volume", type=int, default=1)
+    a.add_argument("--words", type=int, default=12000)
+    args = ap.parse_args(argv)
+    cfg = load_config()
+    {"scan": cmd_scan, "glossary": cmd_glossary, "pilot": cmd_pilot}[args.cmd](args, cfg)
+
+
+if __name__ == "__main__":
+    main()

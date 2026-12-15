@@ -1,0 +1,60 @@
+"""Тонкая обёртка над Anthropic SDK: один вызов, учёт токенов, кэш системного промпта."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+
+import anthropic
+
+
+class LLM:
+    def __init__(self, model: str, max_tokens: int, temperature: float):
+        self.client = anthropic.Anthropic()
+        self.model = model
+        self.max_tokens = max_tokens
+        self.temperature = temperature
+
+    def call(self, system_static: str, system_dynamic: str, user: str, retries: int = 3) -> tuple[str, dict]:
+        """system_static кэшируется между вызовами (правила, стиль), system_dynamic — нет."""
+        system = [{"type": "text", "text": system_static, "cache_control": {"type": "ephemeral"}}]
+        if system_dynamic:
+            system.append({"type": "text", "text": system_dynamic})
+        last_err = None
+        for attempt in range(retries):
+            try:
+                with self.client.messages.stream(
+                    model=self.model,
+                    max_tokens=self.max_tokens,
+                    temperature=self.temperature,
+                    system=system,
+                    messages=[{"role": "user", "content": user}],
+                ) as stream:
+                    msg = stream.get_final_message()
+                text = "".join(b.text for b in msg.content if b.type == "text")
+                u = msg.usage
+                usage = {
+                    "in": (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0),
+                    "out": u.output_tokens or 0,
+                    "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+                    "stop": msg.stop_reason,
+                }
+                return text, usage
+            except (anthropic.APIConnectionError, anthropic.RateLimitError,
+                    anthropic.InternalServerError) as e:
+                last_err = e
+                time.sleep(5 * (attempt + 1))
+        raise RuntimeError(f"Вызов модели не удался после {retries} попыток: {last_err}")
+
+
+def extract_json(text: str):
+    """JSON из ответа модели: берёт содержимое ```json ...``` или первый массив/объект."""
+    m = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
+    if m:
+        text = m.group(1)
+    start = min((i for i in (text.find("["), text.find("{")) if i >= 0), default=-1)
+    if start < 0:
+        raise ValueError("В ответе модели нет JSON")
+    obj, _ = json.JSONDecoder().raw_decode(text[start:])
+    return obj

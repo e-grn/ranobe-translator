@@ -1,0 +1,60 @@
+# Настройки ranobe-translator. Всё, что можно крутить, — здесь, а не в коде.
+# Файл читается при каждом запуске, пересборка не нужна.
+
+[paths]
+# Служебные данные серий (глоссарии, стиль, кэш переводов) — внутри репо.
+data_dir = "data/series"
+
+[languages]
+# Метка языка в конце имени папки оригинала → код исходного языка.
+source_tags = { "[ENG]" = "en", "[EN]" = "en", "[JP]" = "ja", "[JPN]" = "ja" }
+# Метка, которую получает папка перевода.
+target_tag = "[RU]"
+target_lang = "ru"
+
+[formats]
+source = ["epub", "fb2"]
+# Что в папке перевода считается уже переведённым томом.
+translated = ["epub", "fb2", "doc", "docx", "rtf", "pdf", "txt", "md"]
+# Пометка пилотных файлов: такие тома НЕ считаются переведёнными.
+pilot_marker = "[pilot]"
+
+[models]
+translate = "claude-sonnet-5-5"
+glossary = "claude-sonnet-5-5"
+max_output_tokens = 32000
+temperature = 0.3
+
+[chunking]
+# Размер куска в английских словах; кусок не пересекает границу файла главы.
+target_words = 2500
+max_words = 3500
+# Сколько последних абзацев перевода давать как контекст следующему куску.
+context_paragraphs = 6
+
+[glossary]
+min_count = 2           # кандидат должен встретиться хотя бы столько раз
+context_chars = 160     # длина примера употребления для модели
+max_candidates_per_call = 250
+
+# Цены USD за 1 млн токенов. Сверено 15.12.2026 по прайсу Anthropic — при изменении правится здесь.
+[pricing."claude-sonnet-5-5"]
+input = 2.0
+output = 10.0
+batch_discount = 0.5
+
+[pricing."claude-opus-5-5"]
+input = 4.0
+output = 20.0
+batch_discount = 0.5
+
+[pricing."claude-haiku-5-5"]
+input = 0.10
+output = 0.50
+batch_discount = 0.5
+
+[estimate]
+# Стартовые коэффициенты для прогноза; после пилота заменяются замерами из кэша серии.
+input_tokens_per_word = 1.35
+output_tokens_per_word = 2.6
+overhead_tokens_per_chunk = 2500

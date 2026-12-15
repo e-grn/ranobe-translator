@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# UV / Virtual environments
+.venv/
+.uv/
+# uv.lock коммитится.
+
+# Testing / lint
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Secrets
+*.pem
+*.key
+credentials*.json
+token.json
+*secrets*.json
+
+# AI agents / MCP state
+.claude/
+.cursor/
+.mcp.json
+claude_desktop_config.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Данные серий: глоссарий и стиль — в git; кэш переводов (там текст книг) — нет.
+data/series/*/cache.sqlite*
+data/series/*/work/
+# Отчёты проверки содержат фрагменты перевода — в публичный репо не идут.
+data/series/*/reports/
