@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from .book import Book
+from .book import CJK, RUBY_MD, Book
 from .llm import LLM, extract_json
 
 CAP_SEQ = re.compile(r"(?<![\w*])([A-Z][\w'’\-]*(?:\s+(?:of|the|de|von|van|no)?\s*[A-Z][\w'’\-]*)*)")
@@ -78,10 +78,12 @@ class Glossary:
     def slice_for(self, text: str) -> list[Entry]:
         """Записи, чей английский вариант встречается в тексте (по границе слова)."""
         out = []
+        plain = RUBY_MD.sub(r"\1", text) if "|" in text else text  # японский: термин без чтений фуриганы
         for e in self.entries.values():
             # Сначала дешёвая проверка подстроки, регулярка — только для совпавших
             # (глоссарий в тысячи записей × тысячи абзацев иначе съедает минуты CPU). Результат тот же.
-            if e.en in text and re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", text):
+            # В японском границ слов нет — достаточно подстроки.
+            if e.en in plain and (CJK.search(e.en) or re.search(rf"(?<!\w){re.escape(e.en)}(?!\w)", plain)):
                 out.append(e)
         return out
 
@@ -142,6 +144,57 @@ def find_candidates(book: Book, min_count: int, context_chars: int, known: set[s
     return out
 
 
+KATA_RUN = re.compile(r"[\u30a1-\u30fa][\u30a1-\u30fa\u30fc・＝]*[\u30a1-\u30fa\u30fc]")
+JA_BRACKETS = re.compile(r"[〈【《〔]([^〈〉【】《》〔〕\n]{1,24})[〉】》〕]")
+KATA_READING = re.compile(r"^[\u30a0-\u30ff・＝ー]+$")
+
+
+def find_candidates_ja(book: Book, min_count: int, context_chars: int, known: set[str]) -> list[dict]:
+    """Японские кандидаты: основы с фуриганой (имена, авторские термины), слова катаканой, термины в скобках."""
+    readings: dict[str, str] = {}
+    texts = []
+    for b in book.blocks:
+        for m in RUBY_MD.finditer(b.text):
+            base, rd = m.group(1).strip(), m.group(2).strip()
+            # одиночный иероглиф с обычным чтением — подсказка произношения, не термин
+            if base and (len(base) >= 2 or KATA_READING.match(rd)):
+                readings.setdefault(base, rd)
+        texts.append((b.text, RUBY_MD.sub(r"\1", b.text)))
+    total: Counter = Counter()
+    ctx: dict[str, str] = {}
+
+    def note(term: str, raw: str, plain: str, pos: int) -> None:
+        if term in known or len(term) < 2:
+            return
+        if term not in ctx:
+            s = max(0, pos - context_chars // 3)
+            ctx[term] = plain[s: s + context_chars // 2].replace("\n", " ")
+    for raw, plain in texts:
+        for m in KATA_RUN.finditer(plain):
+            t = m.group(0).strip("・＝")
+            total[t] += 1
+            note(t, raw, plain, m.start())
+        for m in JA_BRACKETS.finditer(plain):
+            t = m.group(1).strip()
+            total[t] += 1
+            note(t, raw, plain, m.start())
+        for base in readings:
+            n = plain.count(base)
+            if n:
+                total[base] += n
+                note(base, raw, plain, plain.find(base))
+    out = []
+    for term, n in total.items():
+        if term in known or term not in ctx:
+            continue
+        if n < min_count and term not in readings:
+            continue
+        rd = readings.get(term, "")
+        out.append({"term": term + (f" {{{rd}}}" if rd else ""), "key": term, "count": n, "context": ctx[term]})
+    out.sort(key=lambda x: -x["count"])
+    return out
+
+
 GLOSSARY_RULES = """Ты составляешь глоссарий для художественного перевода японского ранобе с английского на русский.
 Тебе дают кандидатов (слова и сочетания с заглавной буквы) с примером употребления и уже готовый глоссарий серии.
 
@@ -167,9 +220,10 @@ kind ∈ person, place, org, skill, item, title, race, monster, term. note — �
 
 
 def update_glossary(g: Glossary, book: Book, volume_label: str, llm: LLM, cfg_glossary: dict,
-                    on_usage=None) -> list[Entry]:
+                    on_usage=None, rules: str = GLOSSARY_RULES, lang: str = "en") -> list[Entry]:
     known = set(g.entries)
-    cands = find_candidates(book, cfg_glossary["min_count"], cfg_glossary["context_chars"], known)
+    finder = find_candidates_ja if lang == "ja" else find_candidates
+    cands = finder(book, cfg_glossary["min_count"], cfg_glossary["context_chars"], known)
     added: list[Entry] = []
     step = cfg_glossary["max_candidates_per_call"]
     for i in range(0, len(cands), step):
@@ -177,11 +231,11 @@ def update_glossary(g: Glossary, book: Book, volume_label: str, llm: LLM, cfg_gl
         existing = render_compact(g.entries.values()) or "(пусто)"
         user = ("Готовый глоссарий серии:\n" + existing + "\n\nКандидаты (термин | сколько раз | пример):\n"
                 + "\n".join(f"{c['term']} | {c['count']} | {c['context']}" for c in batch))
-        text, usage = llm.call(GLOSSARY_RULES, "", user)
+        text, usage = llm.call(rules, "", user)
         if on_usage:
             on_usage(usage)
         for raw in extract_json(text):
-            en = (raw.get("en") or "").strip()
+            en = (raw.get("src") or raw.get("en") or "").strip()  # поле en — термин оригинала
             ru = (raw.get("ru") or "").strip()
             if not en or not ru or en in g.entries:
                 continue

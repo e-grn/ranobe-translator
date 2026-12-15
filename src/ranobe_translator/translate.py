@@ -17,6 +17,18 @@ from .store import Store, text_hash
 
 MARK_RE = re.compile(r"^<<(\d+)>>[ \t]*", re.MULTILINE)
 CYR = re.compile(r"[а-яё]", re.IGNORECASE)
+JA_CHARS = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+
+def untranslated(src: Block, ru: str) -> bool:
+    """Абзац вернулся без перевода: нет кириллицы или (японский) японских знаков больше трети ответа.
+    Без обдумывания модель иногда «переписывает» японский текст, заменив только имена из глоссария."""
+    if src.words <= 8:
+        return False
+    if not CYR.search(ru):
+        return True
+    ja = len(JA_CHARS.findall(ru))
+    return ja > 0 and ja > len(CYR.findall(ru)) / 2
 
 RULES = """Ты — литературный переводчик японского ранобе с английского на русский. Переводишь книгу
 для русскоязычного читателя: живой, естественный русский язык художественной прозы, без кальки
@@ -102,10 +114,10 @@ def parse_marked(text: str, n: int) -> dict[int, str]:
     return out
 
 
-def style_text(style_path: Path) -> str:
+def style_text(style_path: Path, default: str = DEFAULT_STYLE) -> str:
     if not style_path.exists():
         style_path.parent.mkdir(parents=True, exist_ok=True)
-        style_path.write_text("# Правила стиля серии (вставляются в промпт как есть)\n\n" + DEFAULT_STYLE + "\n",
+        style_path.write_text("# Правила стиля серии (вставляются в промпт как есть)\n\n" + default + "\n",
                               encoding="utf-8")
     lines = style_path.read_text(encoding="utf-8").splitlines()
     return "\n".join(line for line in lines if not line.startswith("# ")).strip()
@@ -119,17 +131,22 @@ class Translator:
     style: str
     context_paragraphs: int
     register: Register | None = None
+    rules: str = RULES                           # шаблон системного промпта языка ({style})
+    glossary_label: str = "английский → русский"
+    task_line: str = "Переведи {n} абзацев:"     # строка задания перед абзацами
+    llm_retry: LLM | None = None                 # для повторов: модель с обдумыванием (надёжнее)
+    redo_share: float = 0.3                      # доля непереведённых абзацев, при которой кусок — заново
     events: list[dict] = field(default_factory=list)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def system_static(self) -> str:
         """Правила и стиль — одинаковы для всех кусков серии, кэшируются."""
-        return RULES.format(style=self.style)
+        return self.rules.replace("{style}", self.style)
 
     def system_dynamic(self, volume: str, text: str = "") -> str:
         """Глоссарий и реестр обращений — только то, что встречается в тексте куска (и в хвосте контекста)."""
         entries = self.glossary.slice_for(text) if text else []
-        parts = ["Глоссарий (английский → русский):\n" + (Glossary.render(entries) or "(в этом фрагменте терминов нет)")]
+        parts = [f"Глоссарий ({self.glossary_label}):\n" + (Glossary.render(entries) or "(в этом фрагменте терминов нет)")]
         if self.register is not None:
             present = {e.ru.split()[0].lower() for e in entries if e.kind == "person"}
             pairs = [a for a in self.register.current(volume)
@@ -173,7 +190,7 @@ class Translator:
         elif lead:  # начало параллельного потока: перевода предыдущей части ещё нет — даём оригинал
             context = ("Конец предыдущего фрагмента в оригинале (переводится отдельно, только для связности,"
                        " не переводить):\n" + lead + "\n\n")
-        user = context + f"Переведи {len(chunk.blocks)} абзацев:\n\n" + chunk.source_text()
+        user = context + self.task_line.format(n=len(chunk.blocks)) + "\n\n" + chunk.source_text()
         return self.llm.params(self.system_static(), self.system_dynamic(volume, chunk.source_text()), user)
 
     def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str], lead: str = "") -> list[str]:
@@ -203,15 +220,29 @@ class Translator:
                 self.events.extend(self.register.apply_observed(observed, vol_label(volume), where))
                 self.register.save()
         got = parse_marked(text, n)
-        # Абзац, который модель вернула без перевода (длинный и без кириллицы), — как пропущенный.
+        # Абзац, который модель вернула без перевода, — как пропущенный.
         for i in range(1, n + 1):
-            if i in got and chunk.blocks[i - 1].words > 8 and not CYR.search(got[i]):
+            if i in got and untranslated(chunk.blocks[i - 1], got[i]):
                 del got[i]
         missing = [i for i in range(1, n + 1) if i not in got]
+        retry_llm = self.llm_retry or self.llm
+        if len(missing) > max(2, n * self.redo_share) and usage.get("stop") != "max_tokens":
+            # Кусок в целом не переведён — заново целиком, моделью для повторов.
+            p = self.params(volume, chunk, prev)
+            text2, usage2 = retry_llm.call(p["system"][0]["text"], p["system"][1]["text"], p["messages"][0]["content"])
+            got2 = parse_marked(split_addr_block(text2)[0], n)
+            for i in list(got2):
+                if untranslated(chunk.blocks[i - 1], got2[i]):
+                    del got2[i]
+            got.update(got2)
+            usage = {**{k: usage.get(k, 0) + usage2.get(k, 0) for k in ("in", "out", "cache_read")},
+                     "stop": usage2.get("stop"), "batch": usage.get("batch")}
+            text = "\n\n".join(f"<<{i}>> {got[i]}" for i in sorted(got))
+            missing = [i for i in range(1, n + 1) if i not in got]
         if missing and usage.get("stop") != "max_tokens":
             retry = (f"В прошлом ответе пропущены метки {missing}. Переведи ТОЛЬКО эти абзацы, с теми же метками:\n\n"
                      + "\n\n".join(f"<<{i}>> {chunk.blocks[i - 1].text}" for i in missing))
-            text2, usage2 = self.llm.call(self.system_static(), self.system_dynamic(volume, retry), retry)
+            text2, usage2 = retry_llm.call(self.system_static(), self.system_dynamic(volume, retry), retry)
             got.update(parse_marked(split_addr_block(text2)[0], n))
             usage = {**{k: usage.get(k, 0) + usage2.get(k, 0) for k in ("in", "out", "cache_read")},
                      "stop": usage.get("stop"), "batch": usage.get("batch")}

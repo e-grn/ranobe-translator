@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .config import Config
+from .lang import estimate_for
 from .store import Store
 
 # Сборка глоссария и реестра, если замеров ещё нет: токенов на слово тома (замер пилота DM т.1).
@@ -26,12 +27,13 @@ class Estimate:
     source: str  # "config" или "measured (…)"
 
 
-def _ratios(store: Store | None, batch: bool | None, cfg: Config) -> tuple[tuple[float, float, float], str]:
+def _ratios(store: Store | None, batch: bool | None, cfg: Config,
+            lang: str = "en") -> tuple[tuple[float, float, float], str]:
     thinking = cfg["models"].get("translate_thinking", "default")
     m = store.measured_ratios(batch, thinking) if store else None
     if m and m["chunks"] >= MIN_CHUNKS:
         return (m["in_per_word"], m["cache_read_per_word"], m["out_per_word"]), f"{m['chunks']} кусков"
-    e = cfg["estimate"]
+    e = estimate_for(cfg, lang)
     return (e["input_tokens_per_word"], e["cache_read_tokens_per_word"], e["output_tokens_per_word"]), "config"
 
 
@@ -41,12 +43,13 @@ def _usd(words: int, r: tuple[float, float, float], g: dict, p: dict) -> tuple[f
 
 
 def estimate(words: int, cfg: Config, model: str, store: Store | None = None,
-             with_glossary: bool = True) -> Estimate:
+             with_glossary: bool = True, lang: str = "en") -> Estimate:
+    """words — объём в единицах языка: слова (английский) или знаки (японский)."""
     p = cfg.price(model)
     g = ((store.glossary_usage() if store else None) or GLOSSARY_DEFAULT) if with_glossary else \
         {"in_per_word": 0.0, "out_per_word": 0.0}
-    r_sync, src_sync = _ratios(store, False, cfg)
-    r_batch, src_batch = _ratios(store, True, cfg)
+    r_sync, src_sync = _ratios(store, False, cfg, lang)
+    r_batch, src_batch = _ratios(store, True, cfg, lang)
     if src_batch == "config":  # батч ещё не замерен — берём обычный режим
         r_batch, src_batch = r_sync, src_sync
     usd, tin, tcr, tout = _usd(words, r_sync, g, p)

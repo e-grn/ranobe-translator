@@ -3,6 +3,9 @@
 Инлайн-разметка переводится в лёгкий markdown: курсив → *текст*, жирный → **текст**.
 Так модель видит и сохраняет выделение (мысли героя, окна статуса), а при сборке
 EPUB разметка восстанавливается.
+
+Фуригана (японский <ruby>) → {база|чтение}: соседние ruby по иероглифу сливаются
+({須|す}{崎|ざき} → {須崎|すざき}). Чтение нужно модели для имён и авторских терминов (竜騎士|ドラグナー).
 """
 
 from __future__ import annotations
@@ -22,6 +25,9 @@ BOLD = {"strong", "b"}
 HEAD = {"h1", "h2", "h3", "h4", "h5", "h6", "title", "subtitle"}
 SKIP_TAGS = {"script", "style", "rt", "rp"}
 META_FILE = "__meta__"  # псевдо-файл: заголовок книги в Book.extra
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]")
+RUBY_MD = re.compile(r"\{([^|{}]*)\|([^{}]*)\}")
+RUBY_PAIR = re.compile(r"\{([^|{}]+)\|([^{}]+)\}\{([^|{}]+)\|([^{}]+)\}")
 
 
 @dataclass
@@ -37,6 +43,9 @@ class Block:
 
     @property
     def words(self) -> int:
+        """Объём: слова, а для японского/китайского — знаки (без пробелов и чтений фуриганы)."""
+        if CJK.search(self.text):
+            return len(re.sub(r"\s", "", RUBY_MD.sub(r"\1", self.text)))
         return len(self.text.split())
 
 
@@ -65,22 +74,44 @@ def _local(el) -> str:
     return etree.QName(el).localname if isinstance(el.tag, str) else ""
 
 
+def _ruby_md(el) -> str:
+    """<ruby>база<rt>чтение</rt></ruby> (и вариант с <rb>, по иероглифу) → {база|чтение}."""
+    base, reading = [el.text or ""], []
+    for ch in el:
+        name = _local(ch)
+        if name == "rt":
+            reading.append("".join(ch.itertext()))
+        elif name != "rp" and name:
+            base.append("".join(ch.itertext()))
+        base.append(ch.tail or "")
+    b, r = "".join(base).strip(), "".join(reading).strip()
+    return f"{{{b}|{r}}}" if b and r else b
+
+
+def _merge_ruby(text: str) -> str:
+    while True:
+        new = RUBY_PAIR.sub(r"{\1\3|\2\4}", text)
+        if new == text:
+            return text
+        text = new
+
+
 def inline_md(el) -> str:
-    """Текст элемента с курсивом/жирным в виде markdown."""
+    """Текст элемента с курсивом/жирным в виде markdown, фуригана — {база|чтение}."""
     parts: list[str] = [el.text or ""]
     for ch in el:
         name = _local(ch)
         if name in SKIP_TAGS or not name:
             parts.append(ch.tail or "")
             continue
-        inner = "\n" if name == "br" else inline_md(ch)
+        inner = "\n" if name == "br" else _ruby_md(ch) if name == "ruby" else inline_md(ch)
         if name in ITALIC and inner.strip():
             inner = f"*{inner.strip()}*"
         elif name in BOLD and inner.strip():
             inner = f"**{inner.strip()}**"
         parts.append(inner)
         parts.append(ch.tail or "")
-    text = "".join(parts)
+    text = _merge_ruby("".join(parts))
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
     return re.sub(r" *\n *", "\n", text).strip()
 

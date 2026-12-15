@@ -19,11 +19,12 @@ from .book import read_book
 from .config import api_key_present, load_config
 from .cost import estimate
 from .glossary import Glossary, update_glossary
+from .lang import unit_name
 from .library import Series, find_series, scan_series
 from .llm import LLM
 from .pipeline import Pipeline, series_paths
 from .store import Store
-from .translate import Translator, check_terms, style_text, to_markdown
+from .translate import check_terms, to_markdown
 
 
 def cmd_translate(args, cfg) -> None:
@@ -43,7 +44,7 @@ def cmd_translate(args, cfg) -> None:
     store = Store(series_paths(cfg, s)["cache"])
     model = cfg["models"]["translate"]
     words = sum(read_book(v.source).words for v in vols)
-    est = estimate(words, cfg, model, store)
+    est = estimate(words, cfg, model, store, lang=s.source_lang)
     price = est.usd_batch if args.mode == "batch" else est.usd
     print(f"{s.name}: томов {len(vols)}, {words} слов · {model} · режим {args.mode}")
     print(f"прогноз ≈ ${price:.2f} (за том ≈ ${price / len(vols):.2f}); коэффициенты: {est.source}")
@@ -103,12 +104,13 @@ def cmd_scan(args, cfg) -> None:
             total_words += w
             if v.status in ("todo", "pilot"):
                 todo_words += w
-            print(f"   {v.status:8} {w:>7} слов  {v.source.name}")
+            print(f"   {v.status:8} {w:>7} {unit_name(cfg, s.source_lang)}  {v.source.name}")
         todo = s.todo()
         if todo:
-            est = estimate(todo_words, cfg, model, store)
-            per = estimate(todo_words // len(todo), cfg, model, store)
-            print(f"   к переводу: {len(todo)} томов, {todo_words} слов · {model} · коэффициенты: {est.source}")
+            est = estimate(todo_words, cfg, model, store, lang=s.source_lang)
+            per = estimate(todo_words // len(todo), cfg, model, store, lang=s.source_lang)
+            print(f"   к переводу: {len(todo)} томов, {todo_words} {unit_name(cfg, s.source_lang)}"
+                  f" · {model} · коэффициенты: {est.source}")
             print(f"   за том ≈ ${per.usd:.2f} (батч ${per.usd_batch:.2f}) · всего ≈ ${est.usd:.2f} (батч ${est.usd_batch:.2f})")
 
 
@@ -148,18 +150,11 @@ def cmd_pilot(args, cfg) -> None:
     p = series_paths(cfg, s)
     v = _volume(s, args.volume)
     book = read_book(v.source)
-    g = Glossary.load(p["glossary"])
-    store = Store(p["cache"])
-    if not g.entries:
-        llm_g = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"])
-        added = update_glossary(g, book, f"vol{args.volume:02d}", llm_g, cfg["glossary"],
-                                on_usage=lambda u: store.log_usage("glossary", llm_g.model, u, book.words))
-        g.save()
-        print(f"глоссарий: {len(added)} терминов → {p['glossary']}")
+    pipe = Pipeline(cfg, s, log=lambda m: print(m, flush=True))
+    pipe.prepass([v])  # глоссарий и реестр обращений тома (если ещё не собраны) — по правилам языка серии
+    g, store, tr, ch = pipe.glossary, pipe.store, pipe.tr, pipe.chunking
+    print(f"глоссарий: {len(g.entries)} терминов → {p['glossary']}")
     label = f"vol{args.volume:02d}"
-    reg = Register.load(p["addressing"])
-    if not reg.current(label):
-        _draft_register(reg, book, g, label, cfg, store)
     # начало тома до заданного числа слов, по границе файла главы
     blocks, words, last_file = [], 0, None
     for b in book.blocks:
@@ -168,16 +163,13 @@ def cmd_pilot(args, cfg) -> None:
         blocks.append(b)
         words += b.words
         last_file = b.file
-    ch = cfg["chunking"]
-    tr = Translator(llm=LLM(cfg["models"]["translate"], cfg["models"]["max_output_tokens"]),
-                    store=store, glossary=g, style=style_text(p["style"]),
-                    context_paragraphs=ch["context_paragraphs"], register=reg)
     ru = tr.translate_blocks(label, blocks, ch["target_words"], ch["max_words"],
                              progress=lambda i, n: print(f"  кусок {i}/{n}", flush=True))
     _write_events(p, f"{label}-pilot", tr.events)
     s.target_dir.mkdir(parents=True, exist_ok=True)
     out = s.target_dir / f"{v.stem} {cfg['formats']['pilot_marker']}.md"
-    out.write_text(to_markdown(book, blocks, ru, f"{book.title} — пилот ({words} слов оригинала)"),
+    out.write_text(to_markdown(book, blocks, ru, f"{book.title} — пилот ({words} {unit_name(cfg, s.source_lang)}"
+                                                 " оригинала)"),
                    encoding="utf-8")
     issues = check_terms(blocks, ru, g)
     p["reports"].mkdir(parents=True, exist_ok=True)
@@ -187,7 +179,8 @@ def cmd_pilot(args, cfg) -> None:
     print(f"готово: {out}")
     print(f"проверка терминов: {len(issues)} подозрительных мест → {rep}")
     if m:
-        print(f"токены на слово: вход {m['in_per_word']:.2f}, выход {m['out_per_word']:.2f} ({m['chunks']} кусков)")
+        print(f"токены на единицу объёма: вход {m['in_per_word']:.2f}, кэш {m['cache_read_per_word']:.2f},"
+              f" выход {m['out_per_word']:.2f} ({m['chunks']} кусков)")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -213,7 +206,7 @@ def main(argv: list[str] | None = None) -> None:
     a = sub.add_parser("pilot")
     a.add_argument("path")
     a.add_argument("--volume", type=int, default=1)
-    a.add_argument("--words", type=int, default=12000)
+    a.add_argument("--words", type=int, default=12000, help="объём пилота: слова (EN) или знаки (JA)")
     args = ap.parse_args(argv)
     cfg = load_config()
     {"scan": cmd_scan, "glossary": cmd_glossary, "pilot": cmd_pilot,

@@ -179,12 +179,12 @@ def dialogue_samples(book: Book, glossary: Glossary, limit_chars: int = 24000) -
 
 
 def update_register(reg: Register, book: Book, glossary: Glossary, volume: str, llm: LLM,
-                    on_usage=None) -> int:
+                    on_usage=None, rules: str = DRAFT_RULES) -> int:
     persons = Glossary.render([e for e in glossary.entries.values() if e.kind == "person"])
     user = ("Персонажи (глоссарий):\n" + persons + "\n\nТекущий реестр:\n" + reg.render(volume)
             + "\n\nРеплики из тома " + volume + " (предыдущий абзац / реплика):\n"
             + dialogue_samples(book, glossary))
-    text, usage = llm.call(DRAFT_RULES, "", user)
+    text, usage = llm.call(rules, "", user)
     if on_usage:
         on_usage(usage)
     added = 0

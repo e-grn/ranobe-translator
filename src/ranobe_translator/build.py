@@ -10,7 +10,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .book import META_FILE, _local, epub_spine, leaf_elements, parse_html, read_book
+from .book import META_FILE, RUBY_MD, _local, epub_spine, leaf_elements, parse_html, read_book
 
 MEDIA = {"img", "image", "svg"}
 TOKEN = re.compile(r"(\*\*\*.+?\*\*\*|\*\*.+?\*\*|\*.+?\*)", re.DOTALL)
@@ -99,7 +99,7 @@ def build_epub(src: Path, dst: Path, translations: dict[str, str], lang: str = "
     book = read_book(src)
     for b in book.blocks + book.extra:
         if b.uid in translations:
-            toc_map[_norm(b.text)] = plain(translations[b.uid])
+            toc_map[_norm(RUBY_MD.sub(r"\1", b.text))] = plain(translations[b.uid])
 
     with zipfile.ZipFile(src) as zin:
         opf_path, spine, _title, nav = epub_spine(zin)
@@ -128,9 +128,19 @@ def build_epub(src: Path, dst: Path, translations: dict[str, str], lang: str = "
         tmp.replace(dst)
 
 
+VERTICAL = {"vrtl", "vltr"}  # классы вертикального письма (шаблон 電書協); русский текст — горизонтально
+
+
+def _horizontal(root) -> None:
+    cls = (root.get("class") or "").split()
+    if VERTICAL & set(cls):
+        root.set("class", " ".join("hltr" if c in VERTICAL else c for c in cls))
+
+
 def _translate_xhtml(data: bytes, tr: dict[int, str], lang: str) -> bytes:
     root = parse_html(data)
     _set_lang(root, lang)
+    _horizontal(root)
     body = root.xpath("//*[local-name()='body']")
     if body and tr:
         for n, (el, _text, _kind) in enumerate(leaf_elements(body[0])):
@@ -143,6 +153,10 @@ def _translate_opf(data: bytes, title_ru: str, lang: str) -> bytes:
     root = etree.fromstring(data)
     for el in root.xpath("//*[local-name()='language']"):
         el.text = lang
+    for sp in root.xpath("//*[local-name()='spine'][@page-progression-direction='rtl']"):
+        sp.set("page-progression-direction", "ltr")  # японские книги листаются справа налево
+    for m in root.xpath("//*[local-name()='meta'][@name='primary-writing-mode']"):
+        m.getparent().remove(m)
     if title_ru:
         titles = root.xpath("//*[local-name()='metadata']/*[local-name()='title']")
         if titles:

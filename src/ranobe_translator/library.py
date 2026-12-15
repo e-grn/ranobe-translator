@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .config import Config
 
+TAIL_NO = re.compile(r"(?<![\d.])0*(\d{1,3})\s*$")  # «… desu 01.epub» — номер в конце имени
 VOL_RE = re.compile(r"(?:volume|vol\.?|том|т\.)\s*0*(\d+)", re.IGNORECASE)
 SIDE_RE = re.compile(r"short stor|side stor|рассказ|ss\b|外伝|短編", re.IGNORECASE)
 READY_FORMATS = {"epub", "fb2"}
@@ -15,7 +16,7 @@ READY_FORMATS = {"epub", "fb2"}
 
 def volume_key(name: str) -> tuple[str, int] | None:
     """(вид, номер) тома по имени файла: ('main', 1) или ('side', 3). None — номер не найден."""
-    m = VOL_RE.search(name)
+    m = VOL_RE.search(name) or TAIL_NO.search(Path(name).stem)
     if not m:
         return None
     kind = "side" if SIDE_RE.search(name) else "main"

@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from .book import read_book
 from .config import Config, api_key_present, load_config
 from .cost import estimate, spent_usd
+from .lang import unit_name
 from .library import Series, Volume, find_series
 from .pipeline import Pipeline, series_busy, series_paths, series_pending_warning, vol_label
 from .store import Store
@@ -199,7 +200,7 @@ class MainWindow(QMainWindow):
 
         split = QSplitter(Qt.Orientation.Vertical)
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels(["Серия / том", "Статус", "Слов", "≈ обычный, $", "≈ Batch, $", "В папке перевода"])
+        self.tree.setHeaderLabels(["Серия / том", "Статус", "Объём", "≈ обычный, $", "≈ Batch, $", "В папке перевода"])
         self.tree.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.tree.itemChanged.connect(self.on_item_changed)
         self.tree.itemDoubleClicked.connect(self.open_item)
@@ -295,7 +296,8 @@ class MainWindow(QMainWindow):
             done = sum(1 for i in infos if i.volume.status == "done")
             top = QTreeWidgetItem([f"{s.name}  [{s.source_lang}→{self.cfg['languages']['target_lang']}]",
                                    f"готово {done} из {len(infos)}" if ok else "язык пока не поддерживается",
-                                   str(sum(i.words for i in infos)) if ok else ""])
+                                   f"{sum(i.words for i in infos):,} {unit_name(self.cfg, s.source_lang)}".replace(",", " ")
+                                   if ok else ""])
             if not ok:
                 top.setFlags(top.flags() & ~Qt.ItemFlag.ItemIsEnabled)
                 top.setData(0, Qt.ItemDataRole.UserRole, ("series", s))
@@ -312,7 +314,7 @@ class MainWindow(QMainWindow):
             top.setFont(0, f)
             self.tree.addTopLevelItem(top)
             for i in infos:
-                est = estimate(i.words, self.cfg, model, store)
+                est = estimate(i.words, self.cfg, model, store, lang=s.source_lang)
                 existing = ", ".join(p.name for p in i.volume.existing) or "—"
                 it = QTreeWidgetItem([i.volume.source.name, STATUS_RU.get(i.volume.status, i.volume.status),
                                       f"{i.words:,}".replace(",", " "), f"{est.usd:.2f}", f"{est.usd_batch:.2f}", existing])
@@ -366,7 +368,7 @@ class MainWindow(QMainWindow):
         for i in sel:
             if i.volume.status == "done":
                 continue  # готовые тома только пересобираются — бесплатно
-            est = estimate(i.words, self.cfg, model, self._store(i.series))
+            est = estimate(i.words, self.cfg, model, self._store(i.series), lang=i.series.source_lang)
             total_usd += est.usd
             total_batch += est.usd_batch
         paid = [i for i in sel if i.volume.status != "done"]
@@ -375,10 +377,11 @@ class MainWindow(QMainWindow):
         batch_mode = self.mode_box.currentData() == "batch"
         price = total_batch if batch_mode else total_usd
         self._last_price = price
-        words_s = f"{words:,}".replace(",", " ")
+        units = {unit_name(self.cfg, i.series.source_lang) for i in paid}
+        words_s = f"{words:,}".replace(",", " ") + (f" {units.pop()}" if len(units) == 1 else " (слов и знаков)")
         rebuild = len(sel) - len(paid)
         self.summary.setText(
-            f"К переводу томов: <b>{len(paid)}</b>, слов: <b>{words_s}</b>"
+            f"К переводу томов: <b>{len(paid)}</b>, объём: <b>{words_s}</b>"
             + (f" (+{rebuild} готовых — только пересборка, бесплатно)" if rebuild else "") + ". "
             + f"В среднем за том: обычный ≈ ${total_usd / n:.2f}, Batch ≈ ${total_batch / n:.2f}. "
             + f"За выбранное: обычный ≈ ${total_usd:.2f}, Batch ≈ ${total_batch:.2f}. "

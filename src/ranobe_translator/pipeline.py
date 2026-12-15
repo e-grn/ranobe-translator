@@ -25,6 +25,7 @@ from .book import META_FILE, Book, read_book
 from .build import build_epub, build_fb2, plain, verify
 from .config import Config
 from .glossary import Glossary, update_glossary
+from .lang import chunking_for, load_lang
 from .library import Series, Volume
 from .llm import LLM, message_text_usage
 from .store import Store
@@ -132,10 +133,14 @@ class Pipeline:
         m = cfg["models"]
         self.llm_tr = LLM(m["translate"], m["max_output_tokens"], m.get("translate_thinking", "default"))
         self.llm_aux = LLM(m["glossary"], m["max_output_tokens"])
-        ch = cfg["chunking"]
+        self.lang = load_lang(cfg, series.source_lang)
+        self.chunking = ch = chunking_for(cfg, series.source_lang)
         self.tr = Translator(llm=self.llm_tr, store=self.store, glossary=self.glossary,
-                             style=style_text(self.p["style"]), context_paragraphs=ch["context_paragraphs"],
-                             register=self.register)
+                             style=style_text(self.p["style"], self.lang.default_style),
+                             context_paragraphs=ch["context_paragraphs"], register=self.register,
+                             rules=self.lang.translate_rules, glossary_label=self.lang.glossary_label,
+                             task_line=self.lang.task_line,
+                             llm_retry=LLM(m["translate"], m["max_output_tokens"], m.get("retry_thinking", "default")))
         self._log_lock = threading.Lock()
         self._built: set[str] = set()
         self._build_enabled = True
@@ -152,10 +157,12 @@ class Pipeline:
             self.progress({"state": f"предпроход {label}: глоссарий и обращения"})
             book = read_book(v.source)
             added = update_glossary(self.glossary, book, label, self.llm_aux, self.cfg["glossary"],
-                                    on_usage=lambda u, w=book.words: self.store.log_usage("glossary", self.llm_aux.model, u, w))
+                                    on_usage=lambda u, w=book.words: self.store.log_usage("glossary", self.llm_aux.model, u, w),
+                                    rules=self.lang.glossary_rules, lang=self.lang.code)
             self.glossary.save()
             n = update_register(self.register, book, self.glossary, label, self.llm_aux,
-                                on_usage=lambda u, w=book.words: self.store.log_usage("addressing", self.llm_aux.model, u, w))
+                                on_usage=lambda u, w=book.words: self.store.log_usage("addressing", self.llm_aux.model, u, w),
+                                rules=self.lang.addressing_rules)
             self.register.save()
             self.store.mark_prepass(label)
             self.log(f"предпроход {label}: +{len(added)} терминов, +{n} пар обращений")
@@ -163,7 +170,7 @@ class Pipeline:
     # ---------- перевод ----------
     def make_job(self, v: Volume, max_chunks: int | None = None) -> Job:
         book = read_book(v.source)
-        ch = self.cfg["chunking"]
+        ch = self.chunking
         chunks = make_chunks(book.blocks, ch["target_words"], ch["max_words"])
         if max_chunks:
             chunks = chunks[:max_chunks]

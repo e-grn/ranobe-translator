@@ -1,0 +1,442 @@
+# Глоссарий серии. Правьте ru свободно; поставьте locked: true, чтобы модель
+# никогда не меняла запись. Новые термины дописываются при обработке новых томов.
+entries:
+- en: ギルドカード
+  ru: гильдейская карта
+  kind: item
+  note: Выдаётся при регистрации в гильдии
+  first_seen: vol01
+- en: クラーケン
+  ru: кракен
+  kind: monster
+  note: Монстр ранга A
+  first_seen: vol01
+- en: ヘルオーガ
+  ru: Хелл-огр
+  kind: monster
+  note: демон-огр из подземелья, «адский огр»
+  first_seen: vol01
+- en: リザードマン
+  ru: ящеролюди
+  kind: monster
+  note: Стаями нападают на людей
+  first_seen: vol01
+- en: リヴァイアサン
+  ru: Левиафан
+  kind: monster
+  gender: f
+  note: Призываемая форма морского бога Левии
+  first_seen: vol01
+- en: ギルド
+  ru: гильдия
+  kind: org
+  note: Гильдия искателей приключений
+  first_seen: vol01
+- en: テラン商会
+  ru: Торговый дом Теран
+  kind: org
+  note: Торговая компания Терана Снитера
+  first_seen: vol01
+- en: アリゼ
+  ru: Аризе
+  kind: person
+  gender: f
+  note: Аризе Ифрил
+  first_seen: vol01
+- en: アリゼ・イフリール
+  ru: Аризе Ифрил
+  kind: person
+  gender: f
+  note: Единственная в деревне искательница приключений ранга A и штатный солдат
+  first_seen: vol01
+- en: アーメル
+  ru: Амель
+  kind: person
+  gender: f
+  note: Девочка, просящая о помощи; её история — глава 20
+  first_seen: vol01
+- en: イデス
+  ru: Идес
+  kind: person
+  gender: m
+  note: Спутник Лили
+  first_seen: vol01
+- en: エルカ
+  ru: Элька
+  kind: person
+  gender: f
+  note: Краткая форма имени Эльки Версо
+  first_seen: vol01
+- en: エルカ・ヴェルソー
+  ru: Элька Версо
+  kind: person
+  gender: f
+  note: Женщина-рыцарь с синими волосами, бывшая спутница Сецу; после тренировки обнаружила в себе склонности мазохистки
+  first_seen: vol01
+- en: カゲロウ
+  ru: Кагеро
+  kind: person
+  note: Тот, кого благодарят за разведку
+  first_seen: vol01
+  locked: true
+- en: クロイヌ
+  ru: Куроину
+  kind: person
+  note: прозвище «чёрный пёс», парное к Широнеко (シロネコ); подчинённый, которому поручено следить за Широнеко
+  first_seen: vol01
+- en: グレイン
+  ru: Грейн
+  kind: person
+  gender: m
+  note: Грейн Армони
+  first_seen: vol01
+- en: グレイン・アルモニー
+  ru: Грейн Армони
+  kind: person
+  gender: m
+  note: Бывший спутник Сецу, наставник героев
+  first_seen: vol01
+- en: シュバルツ
+  ru: Шварц
+  kind: person
+  note: Личность или существо, которое упоминают с благоговением
+  first_seen: vol01
+- en: シロネコ
+  ru: Широнеко
+  kind: person
+  note: Тот, кому Сецу поручает отправиться на континент зверолюдей; «белый кот»
+  first_seen: vol01
+- en: セツ
+  ru: Сецу
+  kind: person
+  gender: m
+  note: Главный герой, Сузаки Сецу
+  first_seen: vol01
+- en: ティア
+  ru: Тиа
+  kind: person
+  gender: f
+  note: Руководит исследованием магии в замке
+  first_seen: vol01
+- en: テラン
+  ru: Теран
+  kind: person
+  gender: m
+  note: Теран Снитер; также название торговой компании
+  first_seen: vol01
+- en: テラン・スニーター
+  ru: Теран Снитер
+  kind: person
+  gender: m
+  note: Глава торговой компании Теран
+  first_seen: vol01
+- en: デザス
+  ru: Дезас
+  kind: person
+  gender: f
+  note: Уменьшительная форма имени Дезастр
+  first_seen: vol01
+- en: デザストル
+  ru: Дезастр
+  kind: person
+  gender: f
+  note: Король демонов, говорит о себе «妾»
+  first_seen: vol01
+- en: デザストル・セレーノ
+  ru: Дезастр Серено
+  kind: person
+  gender: f
+  note: Полное имя Короля демонов
+  first_seen: vol01
+- en: ネクラユキ
+  ru: Мрачный Юки
+  kind: person
+  gender: m
+  note: 'Обидное прозвище Сецу в классе: ネクラ «мрачный, замкнутый» + Юки'
+  first_seen: vol01
+- en: バウス
+  ru: Баус
+  kind: person
+  gender: m
+  note: Хозяин таверны «Таверна Бауса»
+  first_seen: vol01
+- en: ブラッド
+  ru: Блад
+  kind: person
+  gender: m
+  note: Житель деревни, который заходит к старосте
+  first_seen: vol01
+- en: マーガレット
+  ru: Маргарет
+  kind: person
+  gender: f
+  note: Так к ней обращается король
+  first_seen: vol01
+- en: メルアー
+  ru: Мерар
+  kind: person
+  note: Тот, кого благодарят за выполненную работу
+  first_seen: vol01
+- en: ユキ
+  ru: Юки
+  kind: person
+  gender: m
+  note: 'Прозвище Сецу: так его называет Юхи (другое чтение иероглифа 雪)'
+  first_seen: vol01
+- en: ラーメル
+  ru: Рамель
+  kind: person
+  gender: m
+  note: Юноша, сражающийся с людьми-ящерами; носитель священного меча
+  first_seen: vol01
+- en: リリー
+  ru: Лили
+  kind: person
+  gender: f
+  note: Ростом с ребёнка
+  first_seen: vol01
+- en: リヴァイア
+  ru: Левиа
+  kind: person
+  gender: f
+  note: Морской бог, спутница Сецу; истинная форма — Левиафан
+  first_seen: vol01
+- en: ルリ
+  ru: Рури
+  kind: person
+  gender: f
+  note: Юная торговка-ученица, спутница Сецу (ルリ = Рури)
+  first_seen: vol01
+  locked: true
+- en: ルーナ
+  ru: Луна
+  kind: person
+  gender: f
+  note: персонаж; к ней обращаются, чтобы она отпустила Широнеко
+  first_seen: vol01
+- en: ロア
+  ru: Роа
+  kind: person
+  note: персонаж, о котором говорят «あやつ»
+  first_seen: vol01
+- en: ヴェルソー
+  ru: Версо
+  kind: person
+  gender: f
+  note: Фамилия Эльки
+  first_seen: vol01
+- en: 光真
+  ru: Кома
+  kind: person
+  gender: m
+  note: Харусаки Кома, одноклассник Сецу
+  first_seen: vol01
+- en: 冬真
+  ru: Тома
+  kind: person
+  gender: m
+  note: Тома-сама; к нему обращаются почтительно
+  first_seen: vol01
+- en: 夕陽
+  ru: Юхи
+  kind: person
+  gender: f
+  note: Ханабасира Юхи, подруга детства Сецу
+  first_seen: vol01
+- en: 岸本和葉
+  ru: Кишимото Казуха
+  kind: person
+  gender: f
+  note: автор книги (титульный лист)
+  first_seen: vol01
+  locked: true
+- en: 春崎光真
+  ru: Харусаки Кома
+  kind: person
+  gender: m
+  note: Красавчик-одноклассник с длинными каштановыми волосами; «герой класса»
+  first_seen: vol01
+- en: 朝倉美月
+  ru: Асакура Мицуки
+  kind: person
+  gender: f
+  note: Одноклассница, ростом ниже Юхи
+  first_seen: vol01
+- en: 次郎
+  ru: Джиро
+  kind: person
+  gender: m
+  note: Кондо Джиро
+  first_seen: vol01
+- en: 美月
+  ru: Мицуки
+  kind: person
+  gender: f
+  note: Асакура Мицуки
+  first_seen: vol01
+- en: 花柱
+  ru: Ханабасира
+  kind: person
+  gender: f
+  note: Фамилия Юхи
+  first_seen: vol01
+- en: 花柱夕陽
+  ru: Ханабасира Юхи
+  kind: person
+  gender: f
+  note: Подруга детства Сецу, живёт по соседству, одноклассница; в этом мире тоже призванная героиня
+  first_seen: vol01
+- en: 近藤次郎
+  ru: Кондо Джиро
+  kind: person
+  gender: m
+  note: Одноклассник с причёской «ту-блок»
+  first_seen: vol01
+- en: 遠藤
+  ru: Эндо
+  kind: person
+  gender: m
+  note: Одноклассник-задира, обижает Сецу
+  first_seen: vol01
+- en: 須崎雪
+  ru: Сузаки Сецу
+  kind: person
+  gender: m
+  note: Главный герой, рассказчик; призван в другой мир во второй раз. Иероглиф 雪 читается «сецу», но Юхи зовёт его Юки
+  first_seen: vol01
+- en: エクレール
+  ru: Эклер
+  kind: place
+  note: Название мира
+  first_seen: vol01
+- en: ディスティニア
+  ru: Дестиния
+  kind: place
+  note: Королевство в центре человеческого континента
+  first_seen: vol01
+- en: 悲しみの洞窟
+  ru: Пещера скорби
+  kind: place
+  note: Подземелье, одно из данжей мира
+  first_seen: vol01
+- en: 獣人
+  ru: зверолюди
+  kind: race
+  note: Раса; у них есть свой континент
+  first_seen: vol01
+- en: ゲート
+  ru: Врата
+  kind: skill
+  note: Масштабная магия, открывающая проход на другой континент
+  first_seen: vol01
+- en: チャームアイ
+  ru: Взор очарования
+  kind: skill
+  note: То же, что 魅了の眼
+  first_seen: vol01
+- en: ユニーク魔法
+  ru: Уникальная магия
+  kind: skill
+  note: Редкая магия, доступная лишь некоторым
+  first_seen: vol01
+- en: 促進
+  ru: Аксель
+  kind: skill
+  note: читается アクセル; заклинание «付加魔法», «ускорение, активация»
+  first_seen: vol01
+- en: 夕弾
+  ru: Закатная пуля
+  kind: skill
+  note: ゆうだん; атака Юхи
+  first_seen: vol01
+- en: 大食い
+  ru: Обжора
+  kind: skill
+  note: Священный меч типа «異形型»; будучи пробуждённым, пожирает всё до сытости
+  first_seen: vol01
+- en: 完全治癒
+  ru: Перфект Хил
+  kind: skill
+  note: читается パーフエクトヒール; лечебная магия, «полное исцеление»
+  first_seen: vol01
+- en: 影の拳
+  ru: Теневой кулак
+  kind: skill
+  note: 'Чтение: «шэдоу наклз»'
+  first_seen: vol01
+- en: 影の槍
+  ru: Теневое копьё
+  kind: skill
+  note: 'Чтение: «шэдоу лансу»'
+  first_seen: vol01
+- en: 影刺
+  ru: Теневой укол
+  kind: skill
+  note: 'Чтение: «эйси»'
+  first_seen: vol01
+- en: 影弾
+  ru: Теневая пуля
+  kind: skill
+  note: えいだん; заклинание магии теней
+  first_seen: vol01
+- en: 影魔法
+  ru: Магия теней
+  kind: skill
+  note: 'Чтение: «шэдоу мэджик»'
+  first_seen: vol01
+- en: 炎の槍
+  ru: Огненное копьё
+  kind: skill
+  note: 'Чтение: «фреймлансу»'
+  first_seen: vol01
+- en: 男殺し
+  ru: Убийца мужчин
+  kind: skill
+  note: Приём
+  first_seen: vol01
+- en: 範囲召喚
+  ru: Призыв по области
+  kind: skill
+  note: 'Чтение: «эриа самон»'
+  first_seen: vol01
+- en: 設置召喚
+  ru: Пойнт Саммон
+  kind: skill
+  note: читается ポイントサモン; оригинальная магия, «установленный призыв»
+  first_seen: vol01
+- en: 魅了の眼
+  ru: Взор очарования
+  kind: skill
+  note: 'Чтение: «чарм-ай». Техника, которой пользуется принцесса'
+  first_seen: vol01
+- en: イビルバロウ
+  ru: Ивилбарроу
+  kind: term
+  note: Название из главы «Отправление, Ивилбарроу»; возможно корабль или место
+  first_seen: vol01
+- en: エクスカリバー型
+  ru: Тип «Экскалибур»
+  kind: term
+  note: Самый распространённый тип священных мечей героев
+  first_seen: vol01
+- en: 異形型
+  ru: Тип «Необычная форма»
+  kind: term
+  note: Тип священного меча
+  first_seen: vol01
+- en: 夕日の魔女
+  ru: Закатная ведьма
+  kind: title
+  gender: f
+  note: прозвище девушки с оранжевым огнём (Юхи)
+  first_seen: vol01
+- en: 聖剣持ち
+  ru: Носитель священного меча
+  kind: title
+  note: Герой, владеющий священным мечом
+  first_seen: vol01
+- en: 魔王
+  ru: Король демонов
+  kind: title
+  note: В тексте иногда с чтением «あいつ»; Дезастр
+  first_seen: vol01
