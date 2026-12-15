@@ -25,7 +25,7 @@ from .book import META_FILE, Book, read_book
 from .build import build_epub, build_fb2, plain, verify
 from .config import Config
 from .glossary import Glossary, update_glossary
-from .lang import chunking_for, load_lang
+from .lang import chunking_for, load_lang, translate_thinking
 from .library import Series, Volume
 from .llm import LLM, message_text_usage
 from .store import Store
@@ -131,7 +131,8 @@ class Pipeline:
         self.glossary = Glossary.load(self.p["glossary"])
         self.register = Register.load(self.p["addressing"])
         m = cfg["models"]
-        self.llm_tr = LLM(m["translate"], m["max_output_tokens"], m.get("translate_thinking", "default"))
+        self.llm_tr = LLM(m["translate"], m["max_output_tokens"],
+                          translate_thinking(cfg, series.source_lang, self.p["dir"]))
         self.llm_aux = LLM(m["glossary"], m["max_output_tokens"])
         self.lang = load_lang(cfg, series.source_lang)
         self.chunking = ch = chunking_for(cfg, series.source_lang)
@@ -323,8 +324,9 @@ class Pipeline:
                 return title
         title = re.sub(r"\s*\([^)]*\)", "", plain(translated_title))
         title = re.sub(r"\s*[,—–:-]\s*[Тт]ом\s*\d+.*$", "", title).strip(" ,—-")
+        old = path.read_text(encoding="utf-8") if path.exists() else ""
         path.write_text("# Русское название серии для метаданных книг (см. [output] title_template в config.toml)\n"
-                        f'title = "{title}"\n', encoding="utf-8")
+                        f'title = "{title}"\n' + old, encoding="utf-8")
         return title
 
     def build(self, job: Job, extra_ru: list[str]) -> Path:

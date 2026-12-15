@@ -19,7 +19,7 @@ from .book import read_book
 from .config import api_key_present, load_config
 from .cost import estimate
 from .glossary import Glossary, update_glossary
-from .lang import unit_name
+from .lang import translate_thinking, unit_name
 from .library import Series, find_series, scan_series
 from .llm import LLM
 from .pipeline import Pipeline, series_paths
@@ -44,7 +44,8 @@ def cmd_translate(args, cfg) -> None:
     store = Store(series_paths(cfg, s)["cache"])
     model = cfg["models"]["translate"]
     words = sum(read_book(v.source).words for v in vols)
-    est = estimate(words, cfg, model, store, lang=s.source_lang)
+    est = estimate(words, cfg, model, store, lang=s.source_lang,
+                   thinking=translate_thinking(cfg, s.source_lang, series_paths(cfg, s)["dir"]))
     price = est.usd_batch if args.mode == "batch" else est.usd
     print(f"{s.name}: томов {len(vols)}, {words} слов · {model} · режим {args.mode}")
     print(f"прогноз ≈ ${price:.2f} (за том ≈ ${price / len(vols):.2f}); коэффициенты: {est.source}")
@@ -107,10 +108,11 @@ def cmd_scan(args, cfg) -> None:
             print(f"   {v.status:8} {w:>7} {unit_name(cfg, s.source_lang)}  {v.source.name}")
         todo = s.todo()
         if todo:
-            est = estimate(todo_words, cfg, model, store, lang=s.source_lang)
-            per = estimate(todo_words // len(todo), cfg, model, store, lang=s.source_lang)
+            th = translate_thinking(cfg, s.source_lang, p["dir"])
+            est = estimate(todo_words, cfg, model, store, lang=s.source_lang, thinking=th)
+            per = estimate(todo_words // len(todo), cfg, model, store, lang=s.source_lang, thinking=th)
             print(f"   к переводу: {len(todo)} томов, {todo_words} {unit_name(cfg, s.source_lang)}"
-                  f" · {model} · коэффициенты: {est.source}")
+                  f" · {model} · обдумывание: {'выкл' if th == 'off' else 'вкл'} · коэффициенты: {est.source}")
             print(f"   за том ≈ ${per.usd:.2f} (батч ${per.usd_batch:.2f}) · всего ≈ ${est.usd:.2f} (батч ${est.usd_batch:.2f})")
 
 

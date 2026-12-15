@@ -11,7 +11,9 @@
 
 from __future__ import annotations
 
+import tomllib
 from dataclasses import dataclass
+from pathlib import Path
 
 from .addressing import DRAFT_RULES
 from .config import Config
@@ -61,6 +63,17 @@ def chunking_for(cfg: Config, code: str) -> dict:
 def estimate_for(cfg: Config, code: str) -> dict:
     """Коэффициенты прогноза: общие [estimate] + переопределения языка (на знак для японского)."""
     return {**cfg["estimate"], **lang_settings(cfg, code).get("estimate", {})}
+
+
+def translate_thinking(cfg: Config, code: str, series_dir: Path | None = None) -> str:
+    """Обдумывание модели при переводе: translate_thinking из series.toml серии, иначе из
+    [languages.<код>], иначе из [models]. "default" — включено, "off" — выключено."""
+    if series_dir is not None and (series_dir / "series.toml").exists():
+        with open(series_dir / "series.toml", "rb") as f:
+            v = tomllib.load(f).get("translate_thinking")
+        if v:
+            return v
+    return lang_settings(cfg, code).get("translate_thinking") or cfg["models"].get("translate_thinking", "default")
 
 
 def unit_name(cfg: Config, code: str) -> str:

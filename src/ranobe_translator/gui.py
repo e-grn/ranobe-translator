@@ -37,7 +37,7 @@ from PySide6.QtWidgets import (
 from .book import read_book
 from .config import Config, api_key_present, load_config
 from .cost import estimate, spent_usd
-from .lang import unit_name
+from .lang import translate_thinking, unit_name
 from .library import Series, Volume, find_series
 from .pipeline import Pipeline, series_busy, series_paths, series_pending_warning, vol_label
 from .store import Store
@@ -190,9 +190,9 @@ class MainWindow(QMainWindow):
         self.mode_box.currentIndexChanged.connect(self.update_summary)
         row.addWidget(self.mode_box)
         row.addSpacing(16)
-        thinking = self.cfg["models"].get("translate_thinking", "default")
-        row.addWidget(QLabel("обдумывание при переводе: " + ("выкл" if thinking == "off" else "вкл")
-                             + "  (config.toml → translate_thinking)"))
+        langs = self.cfg["languages"].get("supported_sources", ["en"])
+        modes = ", ".join(f"{c.upper()} {'выкл' if translate_thinking(self.cfg, c) == 'off' else 'вкл'}" for c in langs)
+        row.addWidget(QLabel(f"обдумывание при переводе: {modes}  (config.toml → translate_thinking)"))
         row.addStretch(1)
         self.key_label = QLabel()
         row.addWidget(self.key_label)
@@ -314,7 +314,8 @@ class MainWindow(QMainWindow):
             top.setFont(0, f)
             self.tree.addTopLevelItem(top)
             for i in infos:
-                est = estimate(i.words, self.cfg, model, store, lang=s.source_lang)
+                est = estimate(i.words, self.cfg, model, store, lang=s.source_lang,
+                               thinking=translate_thinking(self.cfg, s.source_lang, series_paths(self.cfg, s)["dir"]))
                 existing = ", ".join(p.name for p in i.volume.existing) or "—"
                 it = QTreeWidgetItem([i.volume.source.name, STATUS_RU.get(i.volume.status, i.volume.status),
                                       f"{i.words:,}".replace(",", " "), f"{est.usd:.2f}", f"{est.usd_batch:.2f}", existing])
@@ -368,7 +369,9 @@ class MainWindow(QMainWindow):
         for i in sel:
             if i.volume.status == "done":
                 continue  # готовые тома только пересобираются — бесплатно
-            est = estimate(i.words, self.cfg, model, self._store(i.series), lang=i.series.source_lang)
+            lang = i.series.source_lang
+            est = estimate(i.words, self.cfg, model, self._store(i.series), lang=lang,
+                           thinking=translate_thinking(self.cfg, lang, series_paths(self.cfg, i.series)["dir"]))
             total_usd += est.usd
             total_batch += est.usd_batch
         paid = [i for i in sel if i.volume.status != "done"]
