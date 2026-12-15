@@ -11,6 +11,11 @@ entries:
   kind: item
   note: оружие, способное убить бога
   first_seen: vol01
+- en: Divine Blades
+  ru: Божественные клинки
+  kind: item
+  note: мн. число, оружие из запасов Сато
+  first_seen: vol01
 - en: Dragon Scale Powder
   ru: Порошок драконьей чешуи
   kind: item
@@ -50,6 +55,11 @@ entries:
   ru: Магический пистолет
   kind: item
   note: оружие из запасов Сато
+  first_seen: vol01
+- en: Magic Guns
+  ru: Магические пистолеты
+  kind: item
+  note: мн. число; также крупные орудия на башне против драконов
   first_seen: vol01
 - en: Magic Item
   ru: Магический предмет
@@ -99,7 +109,7 @@ entries:
 - en: Lesser Hell Demon
   ru: Малый адский демон
   kind: monster
-  gender: male
+  gender: m
   note: форма Урса
   first_seen: vol01
 - en: Primitive Demon
@@ -111,6 +121,11 @@ entries:
   ru: Нежить-зверь
   kind: monster
   note: нежить со слабостью к святому
+  first_seen: vol01
+- en: Fujimi Shobo
+  ru: Фудзими Собо
+  kind: org
+  note: издательство, заинтересовавшееся историей автора
   first_seen: vol01
 - en: Garleon Temple
   ru: храм Гарлеона
@@ -135,157 +150,170 @@ entries:
 - en: Arisa
   ru: Ариса
   kind: person
-  gender: female
+  gender: f
   note: одиннадцатилетняя девочка, «Ведьма погибшего королевства»
   first_seen: vol01
 - en: Banze
   ru: Банзе
   kind: person
-  gender: male
+  gender: m
   note: здоровяк, подручный Урса
   first_seen: vol01
 - en: Captain Kigouri
   ru: капитан Кигури
   kind: person
-  gender: male
+  gender: m
   note: командир солдат на поле боя
   first_seen: vol01
 - en: Deschamps
   ru: Дешам
   kind: person
-  gender: male
+  gender: m
   note: дворецкий дома Бельтон
   first_seen: vol01
 - en: Hiro Ainana
   ru: Хиро Айнана
   kind: person
-  gender: male
+  gender: m
   note: автор ранобе
   first_seen: vol01
 - en: Ichirou Suzuki
   ru: Итиро Судзуки
   kind: person
-  gender: male
+  gender: m
   note: настоящее имя Сато
   first_seen: vol01
 - en: Iona
   ru: Иона
   kind: person
-  gender: female
+  gender: f
   note: девушка, показавшая Сато дорогу в городе
   first_seen: vol01
 - en: Jean Belton
   ru: Жан Бельтон
   kind: person
-  gender: male
+  gender: m
   note: виконт, придворный маг, глава дома Бельтон
+  first_seen: vol01
+- en: Junior
+  ru: Младший
+  kind: person
+  note: прозвище второго программиста в компании Сато
   first_seen: vol01
 - en: Lilio
   ru: Лилио
   kind: person
-  gender: female
+  gender: f
   note: коллега Зены, арбалетчица
   first_seen: vol01
 - en: Liza
   ru: Лиза
   kind: person
-  gender: female
+  gender: f
   note: девочка-ящерка, рабыня, которую Сато освободил
   first_seen: vol01
 - en: Lulu
   ru: Лулу
   kind: person
-  gender: female
+  gender: f
   note: застенчивая девушка
   first_seen: vol01
 - en: Martha
   ru: Марта
   kind: person
-  gender: female
-  note: хозяйка гостиницы, мать Юни
+  gender: f
+  note: дочь хозяев гостиницы «У ворот», девушка-подросток, работает в зале
   first_seen: vol01
 - en: Nidoren
   ru: Нидорен
   kind: person
-  gender: male
+  gender: m
   note: сорокалетний работорговец
   first_seen: vol01
 - en: Pochi
-  ru: Поти
+  ru: Почи
   kind: person
-  gender: female
+  gender: f
   note: девочка-зверолюдка, рабыня, которую Сато освободил
   first_seen: vol01
+  locked: true
 - en: Satou
   ru: Сато
   kind: person
-  gender: male
+  gender: m
   note: главный герой, в прошлой жизни программист Итиро Судзуки; в этом мире торговец-коробейник
   first_seen: vol01
 - en: Sister Ohna
   ru: сестра Она
   kind: person
-  gender: female
+  gender: f
   note: жрица
   first_seen: vol01
 - en: Suzuki
   ru: Судзуки
   kind: person
-  gender: male
+  gender: m
   note: прежнее имя героя, как его звали в компании
   first_seen: vol01
 - en: Tama
   ru: Тама
   kind: person
-  gender: female
+  gender: f
   note: девочка-зверолюдка, рабыня, которую Сато освободил
   first_seen: vol01
 - en: Thorne
   ru: Торн
   kind: person
-  gender: male
+  gender: m
   note: рыцарь (сэр Торн), вассал графства Сэйрю
   first_seen: vol01
+- en: Tubs
+  ru: Бочонок
+  kind: person
+  gender: m
+  note: прозвище директора и ведущего дизайнера игровой компании («господин Бочонок»)
+  first_seen: vol01
+  locked: true
 - en: Urs
   ru: Урс
   kind: person
-  gender: male
+  gender: m
   note: работорговец, позже превратившийся в малого адского демона
   first_seen: vol01
 - en: Viscount Belton
   ru: виконт Бельтон
   kind: person
-  gender: male
+  gender: m
   note: титул и фамилия Жана Бельтона
   first_seen: vol01
 - en: Viscount Jean Belton
   ru: виконт Жан Бельтон
   kind: person
-  gender: male
+  gender: m
   note: полное имя и титул
   first_seen: vol01
 - en: Yamato
   ru: Ямато
   kind: person
-  gender: male
+  gender: m
   note: легендарный король-основатель, великий заклинатель
   first_seen: vol01
 - en: Yuni
   ru: Юни
   kind: person
-  gender: female
-  note: дочь Марты
+  gender: f
+  note: маленькая служанка в гостинице «У ворот»
   first_seen: vol01
 - en: Zena
   ru: Зена
   kind: person
-  gender: female
+  gender: f
   note: юная магическая солдатка из армии графа Сэйрю
   first_seen: vol01
 - en: Zena Marienteil
   ru: Зена Мариэнтель
   kind: person
-  gender: female
+  gender: f
   note: полное имя Зены
   first_seen: vol01
 - en: Center Street
@@ -323,6 +351,11 @@ entries:
   kind: place
   note: город на другом конце королевства
   first_seen: vol01
+- en: Lost Kingdom
+  ru: Погибшее королевство
+  kind: place
+  note: королевство Арисы из её титула
+  first_seen: vol01
 - en: Saga Empire
   ru: Империя Сага
   kind: place
@@ -353,6 +386,11 @@ entries:
   kind: place
   note: королевство, где находятся Сэйрю
   first_seen: vol01
+- en: 'Shiga Kingdom: Seiryuu County'
+  ru: 'Королевство Сига: графство Сэйрю'
+  kind: place
+  note: название местности на карте
+  first_seen: vol01
 - en: Skeleton Room
   ru: Комната скелетов
   kind: place
@@ -377,6 +415,11 @@ entries:
   ru: Долина драконов
   kind: place
   note: каньон, где Сато оказался в начале
+  first_seen: vol01
+- en: 'Valley of Dragons: Barrier'
+  ru: 'Долина драконов: барьер'
+  kind: place
+  note: метка AR у невидимой стены
   first_seen: vol01
 - en: Abduction
   ru: Похищение
@@ -462,6 +505,11 @@ entries:
   ru: Алое копьё
   kind: skill
   note: высшее заклинание
+  first_seen: vol01
+- en: Dark Magic
+  ru: Тёмная магия
+  kind: skill
+  note: 'краткая форма навыка «Тёмная магия: демон»'
   first_seen: vol01
 - en: 'Dark Magic: Demon'
   ru: 'Тёмная магия: демон'
@@ -623,6 +671,11 @@ entries:
   kind: skill
   note: заклинание, в произношении Inazuma
   first_seen: vol01
+- en: Lightning Magic
+  ru: Магия молнии
+  kind: skill
+  note: 'краткая форма навыка «Магия молнии: демон»'
+  first_seen: vol01
 - en: 'Lightning Magic: Demon'
   ru: 'Магия молнии: демон'
   kind: skill
@@ -708,6 +761,11 @@ entries:
   kind: skill
   note: навык
   first_seen: vol01
+- en: Practical Magic
+  ru: Прикладная магия
+  kind: skill
+  note: 'краткая форма навыка «Практическая магия: иной мир»'
+  first_seen: vol01
 - en: 'Practical Magic: Other World'
   ru: 'Прикладная магия: иной мир'
   kind: skill
@@ -778,6 +836,11 @@ entries:
   kind: skill
   note: навык Лизы
   first_seen: vol01
+- en: Summoning Magic
+  ru: Магия призыва
+  kind: skill
+  note: 'краткая форма навыка «Магия призыва: иной мир»'
+  first_seen: vol01
 - en: 'Summoning Magic: Other World'
   ru: 'Магия призыва: иной мир'
   kind: skill
@@ -787,6 +850,11 @@ entries:
   ru: Телескопическое зрение
   kind: skill
   note: навык
+  first_seen: vol01
+- en: Transport
+  ru: Транспортировка
+  kind: skill
+  note: навык, полученный Сато
   first_seen: vol01
 - en: Trap Detection
   ru: Обнаружение ловушек
@@ -873,6 +941,11 @@ entries:
   kind: term
   note: статус
   first_seen: vol01
+- en: Death March to the Parallel World Rhapsody
+  ru: 'Марш смерти в параллельный мир: рапсодия'
+  kind: term
+  note: название серии
+  first_seen: vol01
 - en: EXP
   ru: опыт
   kind: term
@@ -933,15 +1006,40 @@ entries:
   kind: term
   note: статус раба после смерти хозяина
   first_seen: vol01
+- en: Menu
+  ru: Меню
+  kind: term
+  note: элемент интерфейса в поле зрения героя
+  first_seen: vol01
 - en: MP
   ru: MP
   kind: term
   note: очки магии
   first_seen: vol01
+- en: NOT ENOUGH MP
+  ru: НЕДОСТАТОЧНО MP
+  kind: term
+  note: системное сообщение
+  first_seen: vol01
+- en: Older Scrolls
+  ru: Древние свитки
+  kind: term
+  note: пародия на западную RPG про подземелья
+  first_seen: vol01
 - en: Parion
   ru: Парион
   kind: term
   note: божество и храм
+  first_seen: vol01
+- en: Parion Faith
+  ru: Вера Париона
+  kind: term
+  note: 'часть названия навыка «Священная магия: вера Париона»'
+  first_seen: vol01
+- en: Please select a target
+  ru: Выберите цель
+  kind: term
+  note: системное всплывающее окно при использовании магии
   first_seen: vol01
 - en: Shigan
   ru: сигайский
@@ -983,6 +1081,11 @@ entries:
   kind: term
   note: браузерная стратегия, которую разрабатывал герой
   first_seen: vol01
+- en: WELCOME TO OUR WORLD
+  ru: ДОБРО ПОЖАЛОВАТЬ В НАШ МИР
+  kind: term
+  note: первое сообщение в журнале системы
+  first_seen: vol01
 - en: WW
   ru: WW
   kind: term
@@ -991,7 +1094,7 @@ entries:
 - en: Zaicuon
   ru: Зайкуон
   kind: term
-  gender: male
+  gender: m
   note: божество, которому поклоняются в храме
   first_seen: vol01
 - en: Bug Killer
@@ -1002,7 +1105,7 @@ entries:
 - en: Count Seiryuu
   ru: граф Сэйрю
   kind: title
-  gender: male
+  gender: m
   note: правитель графства Сэйрю
   first_seen: vol01
 - en: Dances with Demons
@@ -1024,7 +1127,7 @@ entries:
 - en: Duke Ougoch
   ru: герцог Огоч
   kind: title
-  gender: male
+  gender: m
   note: правитель юга; его столица была первой столицей королевства Сига
   first_seen: vol01
 - en: Godkiller
@@ -1040,7 +1143,7 @@ entries:
 - en: King Yamato
   ru: король Ямато
   kind: title
-  gender: male
+  gender: m
   note: легендарный король-основатель, призванный героем
   first_seen: vol01
 - en: Labyrinth Conqueror
@@ -1066,7 +1169,7 @@ entries:
 - en: Mad Princess
   ru: Безумная принцесса
   kind: title
-  gender: female
+  gender: f
   note: прозвище Арисы
   first_seen: vol01
 - en: Merciless One
@@ -1074,21 +1177,26 @@ entries:
   kind: title
   note: титул
   first_seen: vol01
+- en: Natural Enemy
+  ru: Естественный враг
+  kind: title
+  note: серия титулов вида «Естественный враг …»
+  first_seen: vol01
 - en: Oracle
   ru: Оракул
   kind: title
-  gender: female
+  gender: f
   note: жрица, служащая божеству
   first_seen: vol01
 - en: Parion Oracle
   ru: Оракул Париона
   kind: title
-  gender: female
+  gender: f
   note: жрица, служащая божеству Парион
   first_seen: vol01
 - en: Witch of the Lost Kingdom
   ru: Ведьма погибшего королевства
   kind: title
-  gender: female
+  gender: f
   note: титул Арисы
   first_seen: vol01

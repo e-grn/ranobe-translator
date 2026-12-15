@@ -20,6 +20,7 @@ from .llm import LLM, extract_json
 CAP_SEQ = re.compile(r"(?<![\w*])([A-Z][\w'’\-]*(?:\s+(?:of|the|de|von|van|no)?\s*[A-Z][\w'’\-]*)*)")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 SENT_START = re.compile(r"(^|[.!?…:;\"“”«»—–\-\(\[]\s*|\n)$")
+TITLE_ABBR = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|Mt|Sr|Jr)\.\s*$")
 COMMON = set("""I I'm I've I'd I'll Im The A An And But Or So If When Then There This That These Those
 It It's Its He She We You They His Her Our Your Their Me My Mine Him Us Them What Who Why How Where
 Yes No Oh Ah Um Uh Well Hey Okay OK Mr Mrs Ms Sir Lady Lord Miss Master Chapter Prologue Epilogue
@@ -111,7 +112,8 @@ def find_candidates(book: Book, min_count: int, context_chars: int, known: set[s
                 continue
             total[term] += 1
             before = plain[: m.start()]
-            if not SENT_START.search(before[-3:] if before else "\n"):
+            after_title = bool(TITLE_ABBR.search(before[-6:]))  # «Mr. Tubs» — это не начало предложения
+            if after_title or not SENT_START.search(before[-3:] if before else "\n"):
                 mid[term] += 1
             if term not in ctx:
                 s = max(0, m.start() - context_chars // 2)
@@ -144,6 +146,7 @@ GLOSSARY_RULES = """Ты составляешь глоссарий для худ
 - Японские имена и названия — по системе Поливанова: Satou → Сато, Seiryuu → Сэйрю, Ichirou → Итиро,
   shi → си, chi → ти, tsu → цу, ji → дзи, sha → ся, ou/oo → о, uu → ю/у по смыслу, e → э в начале слога после гласной.
 - Европеизированные фэнтези-имена (Zena, Arisa, Mia) — по звучанию, привычно для русского читателя.
+- Говорящие прозвища (Mr. Tubs, Eyesore, Shorty) — по смыслу, а не транслитерацией: «Бочонок», «Бельмо».
 - Навыки, заклинания, титулы, надписи окон статуса — переводить по смыслу, кратко и в одном стиле
   (например, "Unit Arrange" → «Расстановка отряда»). Если в оригинале это явная англоязычная игровая надпись
   с японской подачей — всё равно перевод, не транслитерация.

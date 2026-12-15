@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+from .addressing import Register, update_register
 from .book import read_book
 from .config import api_key_present, load_config
 from .cost import estimate
@@ -25,7 +26,26 @@ from .translate import Translator, check_terms, style_text, to_markdown
 def series_paths(cfg, s: Series) -> dict[str, Path]:
     d = cfg.data_dir / s.slug
     return {"dir": d, "glossary": d / "glossary.yaml", "style": d / "style.md",
-            "cache": d / "cache.sqlite", "reports": d / "reports"}
+            "addressing": d / "addressing.yaml", "cache": d / "cache.sqlite", "reports": d / "reports"}
+
+
+def _draft_register(reg: Register, book, g: Glossary, label: str, cfg, store: Store) -> None:
+    llm = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"])
+    n = update_register(reg, book, g, label, llm,
+                        on_usage=lambda u: store.log_usage("addressing", llm.model, u, book.words))
+    reg.save()
+    print(f"реестр обращений {label}: +{n} пар (всего записей {len(reg.items)})")
+
+
+def _write_events(p: dict, label: str, events: list[dict]) -> None:
+    if not events:
+        return
+    p["reports"].mkdir(parents=True, exist_ok=True)
+    rep = p["reports"] / f"{label}-addressing.json"
+    rep.write_text(json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8")
+    kinds = {k: sum(1 for e in events if e["event"] == k) for k in ("new", "change", "mismatch", "conflict_locked")}
+    print(f"обращения: новых пар {kinds['new']}, смен {kinds['change']}, расхождений {kinds['mismatch']},"
+          f" конфликтов с закреплёнными {kinds['conflict_locked']} → {rep}")
 
 
 def cmd_scan(args, cfg) -> None:
@@ -78,6 +98,7 @@ def cmd_glossary(args, cfg) -> None:
                                 on_usage=lambda u, w=book.words: store.log_usage("glossary", llm.model, u, w))
         g.save()
         print(f"том {n}: +{len(added)} терминов (всего {len(g.entries)})")
+        _draft_register(Register.load(p["addressing"]), book, g, f"vol{n:02d}", cfg, store)
 
 
 def cmd_pilot(args, cfg) -> None:
@@ -94,6 +115,10 @@ def cmd_pilot(args, cfg) -> None:
                                 on_usage=lambda u: store.log_usage("glossary", llm_g.model, u, book.words))
         g.save()
         print(f"глоссарий: {len(added)} терминов → {p['glossary']}")
+    label = f"vol{args.volume:02d}"
+    reg = Register.load(p["addressing"])
+    if not reg.current(label):
+        _draft_register(reg, book, g, label, cfg, store)
     # начало тома до заданного числа слов, по границе файла главы
     blocks, words, last_file = [], 0, None
     for b in book.blocks:
@@ -105,9 +130,10 @@ def cmd_pilot(args, cfg) -> None:
     ch = cfg["chunking"]
     tr = Translator(llm=LLM(cfg["models"]["translate"], cfg["models"]["max_output_tokens"]),
                     store=store, glossary=g, style=style_text(p["style"]),
-                    context_paragraphs=ch["context_paragraphs"])
-    ru = tr.translate_blocks(f"vol{args.volume:02d}", blocks, ch["target_words"], ch["max_words"],
+                    context_paragraphs=ch["context_paragraphs"], register=reg)
+    ru = tr.translate_blocks(label, blocks, ch["target_words"], ch["max_words"],
                              progress=lambda i, n: print(f"  кусок {i}/{n}", flush=True))
+    _write_events(p, f"{label}-pilot", tr.events)
     s.target_dir.mkdir(parents=True, exist_ok=True)
     out = s.target_dir / f"{v.stem} {cfg['formats']['pilot_marker']}.md"
     out.write_text(to_markdown(book, blocks, ru, f"{book.title} — пилот ({words} слов оригинала)"),
