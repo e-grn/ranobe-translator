@@ -340,10 +340,11 @@ entries:
   note: Редкая магия, доступная лишь некоторым
   first_seen: vol01
 - en: 促進
-  ru: Аксель
+  ru: Ускорение
   kind: skill
   note: читается アクセル; заклинание «付加魔法», «ускорение, активация»
   first_seen: vol01
+  locked: true
 - en: 夕弾
   ru: Закатная пуля
   kind: skill
@@ -355,10 +356,11 @@ entries:
   note: Священный меч типа «異形型»; будучи пробуждённым, пожирает всё до сытости
   first_seen: vol01
 - en: 完全治癒
-  ru: Перфект Хил
+  ru: Полное исцеление
   kind: skill
   note: читается パーフエクトヒール; лечебная магия, «полное исцеление»
   first_seen: vol01
+  locked: true
 - en: 影の拳
   ru: Теневой кулак
   kind: skill
@@ -400,10 +402,11 @@ entries:
   note: 'Чтение: «эриа самон»'
   first_seen: vol01
 - en: 設置召喚
-  ru: Пойнт Саммон
+  ru: Установленный призыв
   kind: skill
   note: читается ポイントサモン; оригинальная магия, «установленный призыв»
   first_seen: vol01
+  locked: true
 - en: 魅了の眼
   ru: Взор очарования
   kind: skill
