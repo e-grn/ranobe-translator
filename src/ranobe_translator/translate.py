@@ -164,15 +164,18 @@ class Translator:
         got = parse_marked(res, len(chunk.blocks))
         return [got.get(i + 1, "") for i in range(len(chunk.blocks))]
 
-    def params(self, volume: str, chunk: Chunk, prev: list[str]) -> dict:
+    def params(self, volume: str, chunk: Chunk, prev: list[str], lead: str = "") -> dict:
         context = ""
         if prev:
             context = ("Конец предыдущего фрагмента (уже переведён, только для связности, не переводить):\n"
                        + "\n\n".join(prev[-self.context_paragraphs:]) + "\n\n")
+        elif lead:  # начало параллельного потока: перевода предыдущей части ещё нет — даём оригинал
+            context = ("Конец предыдущего фрагмента в оригинале (переводится отдельно, только для связности,"
+                       " не переводить):\n" + lead + "\n\n")
         user = context + f"Переведи {len(chunk.blocks)} абзацев:\n\n" + chunk.source_text()
         return self.llm.params(self.system_static(), self.system_dynamic(volume, chunk.source_text()), user)
 
-    def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str]) -> list[str]:
+    def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str], lead: str = "") -> list[str]:
         """Обычный (синхронный) перевод куска; готовый ответ из Batch API берётся из store.raw."""
         h = self.key(volume, chunk)
         done = self.cached(volume, chunk, h)
@@ -180,7 +183,7 @@ class Translator:
             return done
         raw = self.store.get_raw(h)
         if raw is None:
-            p = self.params(volume, chunk, prev)
+            p = self.params(volume, chunk, prev, lead)
             sys_static, sys_dyn = p["system"][0]["text"], (p["system"][1]["text"] if len(p["system"]) > 1 else "")
             text, usage = self.llm.call(sys_static, sys_dyn, p["messages"][0]["content"])
         else:

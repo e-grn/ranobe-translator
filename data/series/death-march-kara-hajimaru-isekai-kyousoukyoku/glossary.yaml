@@ -618,10 +618,10 @@ entries:
   note: полное имя Тразаюи
   first_seen: vol02
 - en: Tubs
-  ru: Бочонок
+  ru: Табс
   kind: person
   gender: m
-  note: прозвище директора и ведущего дизайнера игровой компании («господин Бочонок»)
+  note: прозвище директора и ведущего дизайнера игровой компании; с «Mr.» — «мистер Табс»
   first_seen: vol01
   locked: true
 - en: Undead King Zen
@@ -2267,6 +2267,13 @@ entries:
   kind: term
   note: очки магии
   first_seen: vol01
+- en: Mr. Tubs
+  ru: мистер Табс
+  kind: term
+  gender: m
+  note: обращение к директору (прозвище транслитерируется)
+  first_seen: vol01
+  locked: true
 - en: Murder
   ru: Убийство человека
   kind: term

@@ -45,6 +45,7 @@ class Stream:
     """Поток — непрерывная часть тома (от начала главы); куски внутри идут по порядку с контекстом."""
     label: str
     chunks: list[Chunk]
+    lead: str = ""  # конец предыдущей части тома в оригинале — контекст для первого куска потока
     pos: int = 0
     out: list[str] = field(default_factory=list)
     fails: dict[int, int] = field(default_factory=dict)
@@ -80,12 +81,15 @@ def split_streams(chunks: list[Chunk], n: int) -> list[list[Chunk]]:
     if n <= 1:
         return [chunks]
     starts = [i for i in range(1, len(chunks)) if chunks[i].blocks[0].file != chunks[i - 1].blocks[-1].file]
+    tolerance = max(1, len(chunks) // (4 * n))  # насколько можно отойти от ровной точки ради начала главы
     cuts: list[int] = []
     for k in range(1, n):
         target = round(len(chunks) * k / n)
-        pool = [i for i in (starts or range(1, len(chunks))) if i not in cuts and (not cuts or i > cuts[-1])]
-        if pool:
-            cuts.append(min(pool, key=lambda i: abs(i - target)))
+        lo = cuts[-1] + 1 if cuts else 1
+        near = [i for i in starts if lo <= i < len(chunks) and abs(i - target) <= tolerance]
+        cut = min(near, key=lambda i: abs(i - target)) if near else max(lo, min(target, len(chunks) - 1))
+        if cut not in cuts and lo <= cut < len(chunks):
+            cuts.append(cut)
     bounds = [0, *cuts, len(chunks)]
     return [chunks[a:b] for a, b in zip(bounds, bounds[1:], strict=False) if b > a]
 
@@ -139,7 +143,12 @@ class Pipeline:
             k += 1
         parts = ([chunks[:k]] if k else []) + (split_streams(chunks[k:], ch.get("streams_per_volume", 1))
                                                if k < len(chunks) else [])
-        return Job(volume=v, label=label, book=book, streams=[Stream(label, p) for p in parts])
+        streams, prev_blocks = [], []
+        for p in parts:
+            lead = "\n\n".join(b.text for b in prev_blocks[-ch["context_paragraphs"]:])
+            streams.append(Stream(label, p, lead=lead))
+            prev_blocks = [b for c in p for b in c.blocks]
+        return Job(volume=v, label=label, book=book, streams=streams)
 
     def _advance(self, s: Stream) -> None:
         """Забирает готовое (кэш или сырой ответ батча) и двигает поток до первого непереведённого куска."""
@@ -155,16 +164,16 @@ class Pipeline:
             s.out.extend(res)
             s.pos += 1
 
-    def _run_stream(self, s: Stream, total: int, counter: list[int]) -> None:
+    def _run_stream(self, s: Stream, total: int, siblings: list[Stream]) -> None:
         while True:
             self._advance(s)
             if s.done:
                 return
-            s.out.extend(self.tr.translate_chunk(s.label, s.chunks[s.pos], s.out))
+            s.out.extend(self.tr.translate_chunk(s.label, s.chunks[s.pos], s.out, s.lead))
             s.pos += 1
+            self._advance(s)  # забрать идущие следом готовые куски, чтобы счётчик был честным
             with self._log_lock:
-                counter[0] += 1
-                self.log(f"{s.label}: готово кусков {counter[0]}/{total}")
+                self.log(f"{s.label}: готово кусков {sum(x.pos for x in siblings)}/{total}")
 
     def translate_sync(self, jobs: list[Job]) -> None:
         """Тома по очереди; внутри тома потоки параллельно (streams_per_volume в config.toml)."""
@@ -172,10 +181,11 @@ class Pipeline:
             for s in job.streams:
                 self._advance(s)
             total = len(job.chunks)
-            counter = [sum(s.pos for s in job.streams)]
-            self.log(f"{job.label}: кусков {total}, уже готово {counter[0]}, потоков {len(job.streams)}")
-            with ThreadPoolExecutor(max_workers=len(job.streams)) as ex:
-                for f in [ex.submit(self._run_stream, s, total, counter) for s in job.streams]:
+            done = sum(s.pos for s in job.streams)
+            todo = sum(1 for s in job.streams if not s.done)
+            self.log(f"{job.label}: кусков {total}, уже готово {done}, работающих потоков {todo}")
+            with ThreadPoolExecutor(max_workers=max(1, len(job.streams))) as ex:
+                for f in [ex.submit(self._run_stream, s, total, job.streams) for s in job.streams]:
                     f.result()
 
     def translate_batch(self, jobs: list[Job]) -> None:
@@ -194,7 +204,7 @@ class Pipeline:
             if len(active) < bcfg["min_requests"]:
                 self.log(f"волна {wave}: потоков {len(active)} — без батча, обычными запросами")
                 for s in active:
-                    s.out.extend(self.tr.translate_chunk(s.label, s.chunks[s.pos], s.out))
+                    s.out.extend(self.tr.translate_chunk(s.label, s.chunks[s.pos], s.out, s.lead))
                     s.pos += 1
                 continue
             reqs, items = [], []
@@ -202,11 +212,11 @@ class Pipeline:
                 chunk = j.chunks[j.pos]
                 if j.fails.get(j.pos, 0) >= bcfg["max_failures"]:
                     self.log(f"{j.label}: кусок {j.pos + 1} не прошёл в батче {bcfg['max_failures']} раз — обычный запрос")
-                    j.out.extend(self.tr.translate_chunk(j.label, chunk, j.out))
+                    j.out.extend(self.tr.translate_chunk(j.label, chunk, j.out, j.lead))
                     j.pos += 1
                     continue
                 cid = f"{j.label}-c{chunk.no}"[:64]
-                reqs.append({"custom_id": cid, "params": self.tr.params(j.label, chunk, j.out)})
+                reqs.append({"custom_id": cid, "params": self.tr.params(j.label, chunk, j.out, j.lead)})
                 items.append((cid, self.tr.key(j.label, chunk), j, j.pos))
             if not reqs:
                 continue

@@ -22,6 +22,14 @@ def test_split_keeps_order_and_all_chunks():
     assert len(parts) == 3
 
 
+def test_balanced_when_chapters_are_long():
+    # Как в томе 1 Death March: главы по 11, 4, 2 и 12 кусков.
+    files = ["a"] * 11 + ["b"] * 4 + ["c"] * 2 + ["d"] * 12
+    sizes = [len(p) for p in split_streams(_chunks(files), 4)]
+    assert sum(sizes) == 29 and len(sizes) == 4
+    assert max(sizes) - min(sizes) <= 2
+
+
 def test_small_volume_fewer_streams():
     assert len(split_streams(_chunks(["a"] * 3), 4)) == 1
     assert len(split_streams(_chunks(["a"] * 7), 4)) == 3
