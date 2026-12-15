@@ -91,6 +91,9 @@ class Store(metaclass=_LockedMeta):
         if "batch" not in cols:  # миграция: куски, переведённые через Batch API (цена −50 %)
             self.db.execute("ALTER TABLE chunks ADD COLUMN batch INTEGER NOT NULL DEFAULT 0")
             self.db.commit()
+        if "thinking" not in cols:  # миграция: режим обдумывания модели; старые куски — с обдумыванием
+            self.db.execute("ALTER TABLE chunks ADD COLUMN thinking TEXT NOT NULL DEFAULT 'default'")
+            self.db.commit()
 
     def get_chunk(self, volume: str, chunk_no: int, src_hash: str) -> str | None:
         row = self.db.execute(
@@ -102,9 +105,10 @@ class Store(metaclass=_LockedMeta):
     def put_chunk(self, volume, chunk_no, src_hash, src_words, result, model, usage) -> None:
         self.db.execute(
             "INSERT OR REPLACE INTO chunks(volume, chunk_no, src_hash, src_words, result, model,"
-            " in_tokens, out_tokens, cache_read_tokens, batch) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            " in_tokens, out_tokens, cache_read_tokens, batch, thinking) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (volume, chunk_no, src_hash, src_words, result, model,
-             usage["in"], usage["out"], usage.get("cache_read", 0), int(bool(usage.get("batch")))),
+             usage["in"], usage["out"], usage.get("cache_read", 0), int(bool(usage.get("batch"))),
+             usage.get("thinking_mode", "default")),
         )
         self.db.commit()
 
@@ -170,13 +174,20 @@ class Store(metaclass=_LockedMeta):
         )
         self.db.commit()
 
-    def measured_ratios(self, batch: bool | None = None) -> dict | None:
+    def measured_ratios(self, batch: bool | None = None, thinking: str | None = None) -> dict | None:
         """Фактические токены на английское слово по переведённым кускам этой серии
-        (batch=True/False — только куски этого режима: в батче модель обдумывает дольше)."""
-        where = "" if batch is None else f" WHERE batch={int(batch)}"
+        (batch / thinking — только куски этого режима: обдумывание и батч сильно меняют расход)."""
+        conds, args = [], []
+        if batch is not None:
+            conds.append("batch=?")
+            args.append(int(batch))
+        if thinking is not None:
+            conds.append("thinking=?")
+            args.append(thinking)
+        where = (" WHERE " + " AND ".join(conds)) if conds else ""
         row = self.db.execute(
             "SELECT SUM(src_words), SUM(in_tokens), SUM(cache_read_tokens), SUM(out_tokens), COUNT(*)"
-            " FROM chunks" + where
+            " FROM chunks" + where, args
         ).fetchone()
         if not row or not row[0]:
             return None

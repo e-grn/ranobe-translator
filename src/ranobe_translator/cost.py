@@ -27,7 +27,8 @@ class Estimate:
 
 
 def _ratios(store: Store | None, batch: bool | None, cfg: Config) -> tuple[tuple[float, float, float], str]:
-    m = store.measured_ratios(batch) if store else None
+    thinking = cfg["models"].get("translate_thinking", "default")
+    m = store.measured_ratios(batch, thinking) if store else None
     if m and m["chunks"] >= MIN_CHUNKS:
         return (m["in_per_word"], m["cache_read_per_word"], m["out_per_word"]), f"{m['chunks']} кусков"
     e = cfg["estimate"]

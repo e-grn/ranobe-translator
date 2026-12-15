@@ -221,6 +221,7 @@ class Translator:
             a = self.translate_chunk(volume + "/a", Chunk(chunk.no, chunk.blocks[:half]), prev)
             b = self.translate_chunk(volume + "/b", Chunk(chunk.no, chunk.blocks[half:]), prev + a)
             return a + b
+        usage["thinking_mode"] = self.llm.thinking  # для замеров прогноза по режиму обдумывания
         self.store.put_chunk(volume, chunk.no, h, chunk.words, text, self.llm.model, usage)
         return [got.get(i + 1, f"[НЕ ПЕРЕВЕДЕНО] {chunk.blocks[i].text}") for i in range(n)]
 
