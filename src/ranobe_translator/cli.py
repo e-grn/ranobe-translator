@@ -69,7 +69,7 @@ def cmd_glossary(args, cfg) -> None:
     p = series_paths(cfg, s)
     g = Glossary.load(p["glossary"])
     store = Store(p["cache"])
-    llm = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"], 0.0)
+    llm = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"])
     numbers = [int(x) for x in args.volumes.split(",")] if args.volumes else [v.key[1] for v in s.volumes if v.key]
     for n in numbers:
         v = _volume(s, n)
@@ -89,7 +89,7 @@ def cmd_pilot(args, cfg) -> None:
     g = Glossary.load(p["glossary"])
     store = Store(p["cache"])
     if not g.entries:
-        llm_g = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"], 0.0)
+        llm_g = LLM(cfg["models"]["glossary"], cfg["models"]["max_output_tokens"])
         added = update_glossary(g, book, f"vol{args.volume:02d}", llm_g, cfg["glossary"],
                                 on_usage=lambda u: store.log_usage("glossary", llm_g.model, u, book.words))
         g.save()
@@ -103,8 +103,7 @@ def cmd_pilot(args, cfg) -> None:
         words += b.words
         last_file = b.file
     ch = cfg["chunking"]
-    tr = Translator(llm=LLM(cfg["models"]["translate"], cfg["models"]["max_output_tokens"],
-                            cfg["models"]["temperature"]),
+    tr = Translator(llm=LLM(cfg["models"]["translate"], cfg["models"]["max_output_tokens"]),
                     store=store, glossary=g, style=style_text(p["style"]),
                     context_paragraphs=ch["context_paragraphs"])
     ru = tr.translate_blocks(f"vol{args.volume:02d}", blocks, ch["target_words"], ch["max_words"],

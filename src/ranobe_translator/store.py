@@ -70,10 +70,20 @@ class Store:
     def measured_ratios(self) -> dict | None:
         """Фактические токены на английское слово по переведённым кускам этой серии."""
         row = self.db.execute(
-            "SELECT SUM(src_words), SUM(in_tokens + cache_read_tokens), SUM(out_tokens), COUNT(*)"
+            "SELECT SUM(src_words), SUM(in_tokens), SUM(cache_read_tokens), SUM(out_tokens), COUNT(*)"
             " FROM chunks"
         ).fetchone()
         if not row or not row[0]:
             return None
-        words, tin, tout, n = row
-        return {"in_per_word": tin / words, "out_per_word": tout / words, "chunks": n, "words": words}
+        words, tin, tcr, tout, n = row
+        return {"in_per_word": tin / words, "cache_read_per_word": tcr / words,
+                "out_per_word": tout / words, "chunks": n, "words": words}
+
+    def glossary_usage(self) -> dict | None:
+        """Токены сборки глоссария на слово тома."""
+        row = self.db.execute(
+            "SELECT SUM(in_tokens), SUM(out_tokens), SUM(src_words) FROM usage WHERE purpose='glossary'"
+        ).fetchone()
+        if not row or not row[2]:
+            return None
+        return {"in_per_word": row[0] / row[2], "out_per_word": row[1] / row[2]}

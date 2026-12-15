@@ -27,6 +27,12 @@ Afterword Volume Hello Thank Thanks Please Sorry Good Even Just Still Now Not Of
 Maybe Once Since While Before After Should Could Would Am Is Are Was As Great All Some Any""".split())
 
 
+def norm_gender(g: str | None) -> str:
+    g = (g or "").strip().lower()
+    return {"male": "m", "м": "m", "муж": "m", "female": "f", "ж": "f", "жен": "f",
+            "neuter": "n", "ср": "n"}.get(g, g if g in ("m", "f", "n") else "")
+
+
 def _is_common(word: str) -> bool:
     w = word.replace("’", "'")
     return w in COMMON or bool(re.fullmatch(r"I'\w+", w))
@@ -55,6 +61,7 @@ class Glossary:
             data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
             for raw in data.get("entries", []):
                 e = Entry(**raw)
+                e.gender = norm_gender(e.gender)
                 g.entries[e.en] = e
         return g
 
@@ -78,7 +85,7 @@ class Glossary:
     @staticmethod
     def render(entries: list[Entry]) -> str:
         lines = []
-        for e in sorted(entries, key=lambda x: -len(x.en)):
+        for e in sorted(entries, key=lambda x: (-len(x.en), x.en)):
             extra = ", ".join(x for x in (e.kind, {"m": "муж.", "f": "жен.", "n": "ср."}.get(e.gender, ""), e.note) if x)
             lines.append(f"- {e.en} → {e.ru}" + (f" ({extra})" if extra else ""))
         return "\n".join(lines)
@@ -167,7 +174,7 @@ def update_glossary(g: Glossary, book: Book, volume_label: str, llm: LLM, cfg_gl
             ru = (raw.get("ru") or "").strip()
             if not en or not ru or en in g.entries:
                 continue
-            e = Entry(en=en, ru=ru, kind=raw.get("kind") or "term", gender=raw.get("gender") or "",
+            e = Entry(en=en, ru=ru, kind=raw.get("kind") or "term", gender=norm_gender(raw.get("gender")),
                       note=raw.get("note") or "", first_seen=volume_label)
             g.entries[en] = e
             added.append(e)

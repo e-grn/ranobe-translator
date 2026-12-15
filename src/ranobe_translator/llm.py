@@ -10,11 +10,10 @@ import anthropic
 
 
 class LLM:
-    def __init__(self, model: str, max_tokens: int, temperature: float):
+    def __init__(self, model: str, max_tokens: int):
         self.client = anthropic.Anthropic()
         self.model = model
         self.max_tokens = max_tokens
-        self.temperature = temperature
 
     def call(self, system_static: str, system_dynamic: str, user: str, retries: int = 3) -> tuple[str, dict]:
         """system_static кэшируется между вызовами (правила, стиль), system_dynamic — нет."""
@@ -27,7 +26,6 @@ class LLM:
                 with self.client.messages.stream(
                     model=self.model,
                     max_tokens=self.max_tokens,
-                    temperature=self.temperature,
                     system=system,
                     messages=[{"role": "user", "content": user}],
                 ) as stream:

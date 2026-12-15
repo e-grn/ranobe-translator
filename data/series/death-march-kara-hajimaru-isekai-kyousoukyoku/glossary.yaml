@@ -1,0 +1,1094 @@
+# Глоссарий серии. Правьте ru свободно; поставьте locked: true, чтобы модель
+# никогда не меняла запись. Новые термины дописываются при обработке новых томов.
+entries:
+- en: Claíomh Solais
+  ru: Клаумх Солас
+  kind: item
+  note: священный меч, охраняющий королевство
+  first_seen: vol01
+- en: Divine Blade
+  ru: Божественный клинок
+  kind: item
+  note: оружие, способное убить бога
+  first_seen: vol01
+- en: Dragon Scale Powder
+  ru: Порошок драконьей чешуи
+  kind: item
+  note: магический материал в бутылочке
+  first_seen: vol01
+- en: Excalibur
+  ru: Экскалибур
+  kind: item
+  note: меч из запасов Сато
+  first_seen: vol01
+- en: Garage Bag
+  ru: Сумка-гараж
+  kind: item
+  note: местный аналог бездонной сумки
+  first_seen: vol01
+- en: Gjallarhorn
+  ru: Гьяллархорн
+  kind: item
+  note: священный меч, оставленный королём Ямато
+  first_seen: vol01
+- en: Holy Sword
+  ru: Священный меч
+  kind: item
+  note: меч героя, светится синим
+  first_seen: vol01
+- en: Holy Swords
+  ru: Священные мечи
+  kind: item
+  note: мн. число
+  first_seen: vol01
+- en: Light Shower Chandelier
+  ru: Люстра «Световой ливень»
+  kind: item
+  note: магический светильник
+  first_seen: vol01
+- en: Magic Gun
+  ru: Магический пистолет
+  kind: item
+  note: оружие из запасов Сато
+  first_seen: vol01
+- en: Magic Item
+  ru: Магический предмет
+  kind: item
+  note: категория вещей
+  first_seen: vol01
+- en: Magic Items
+  ru: Магические предметы
+  kind: item
+  note: мн. число
+  first_seen: vol01
+- en: Magic Sword
+  ru: Магический меч
+  kind: item
+  note: меч рыцарей, светится красным
+  first_seen: vol01
+- en: Tinder Rod
+  ru: Жезл-огниво
+  kind: item
+  note: магический предмет для розжига
+  first_seen: vol01
+- en: Well Bag
+  ru: Сумка-колодец
+  kind: item
+  note: магический предмет с неиссякаемой водой
+  first_seen: vol01
+- en: Wing Shoes
+  ru: Крылатые ботинки
+  kind: item
+  note: обувь, облегчающая ходьбу
+  first_seen: vol01
+- en: Yamato stone
+  ru: камень Ямато
+  kind: item
+  note: камень, на котором записывают сведения; используется для удостоверения личности
+  first_seen: vol01
+- en: Aconcagua
+  ru: Аконкагуа
+  kind: monster
+  note: бог-дракон, убитый Сато
+  first_seen: vol01
+- en: Elite Lizardmen
+  ru: Элитные ящеролюды
+  kind: monster
+  note: враги в начале
+  first_seen: vol01
+- en: Lesser Hell Demon
+  ru: Малый адский демон
+  kind: monster
+  gender: male
+  note: форма Урса
+  first_seen: vol01
+- en: Primitive Demon
+  ru: Примитивный демон
+  kind: monster
+  note: низшие создания лабиринта (лягушки, змеи и т. п.)
+  first_seen: vol01
+- en: Undead Beast
+  ru: Нежить-зверь
+  kind: monster
+  note: нежить со слабостью к святому
+  first_seen: vol01
+- en: Garleon Temple
+  ru: храм Гарлеона
+  kind: org
+  note: храм, где лечат раненых
+  first_seen: vol01
+- en: Parion Temple
+  ru: храм Париона
+  kind: org
+  note: храм, где лечат раненых
+  first_seen: vol01
+- en: Street Rats
+  ru: Уличные крысы
+  kind: org
+  note: гильдия городских низов
+  first_seen: vol01
+- en: Zaicuon Temple
+  ru: храм Зайкуона
+  kind: org
+  note: храм, теряющий прихожан
+  first_seen: vol01
+- en: Arisa
+  ru: Ариса
+  kind: person
+  gender: female
+  note: одиннадцатилетняя девочка, «Ведьма погибшего королевства»
+  first_seen: vol01
+- en: Banze
+  ru: Банзе
+  kind: person
+  gender: male
+  note: здоровяк, подручный Урса
+  first_seen: vol01
+- en: Captain Kigouri
+  ru: капитан Кигури
+  kind: person
+  gender: male
+  note: командир солдат на поле боя
+  first_seen: vol01
+- en: Deschamps
+  ru: Дешам
+  kind: person
+  gender: male
+  note: дворецкий дома Бельтон
+  first_seen: vol01
+- en: Hiro Ainana
+  ru: Хиро Айнана
+  kind: person
+  gender: male
+  note: автор ранобе
+  first_seen: vol01
+- en: Ichirou Suzuki
+  ru: Итиро Судзуки
+  kind: person
+  gender: male
+  note: настоящее имя Сато
+  first_seen: vol01
+- en: Iona
+  ru: Иона
+  kind: person
+  gender: female
+  note: девушка, показавшая Сато дорогу в городе
+  first_seen: vol01
+- en: Jean Belton
+  ru: Жан Бельтон
+  kind: person
+  gender: male
+  note: виконт, придворный маг, глава дома Бельтон
+  first_seen: vol01
+- en: Lilio
+  ru: Лилио
+  kind: person
+  gender: female
+  note: коллега Зены, арбалетчица
+  first_seen: vol01
+- en: Liza
+  ru: Лиза
+  kind: person
+  gender: female
+  note: девочка-ящерка, рабыня, которую Сато освободил
+  first_seen: vol01
+- en: Lulu
+  ru: Лулу
+  kind: person
+  gender: female
+  note: застенчивая девушка
+  first_seen: vol01
+- en: Martha
+  ru: Марта
+  kind: person
+  gender: female
+  note: хозяйка гостиницы, мать Юни
+  first_seen: vol01
+- en: Nidoren
+  ru: Нидорен
+  kind: person
+  gender: male
+  note: сорокалетний работорговец
+  first_seen: vol01
+- en: Pochi
+  ru: Поти
+  kind: person
+  gender: female
+  note: девочка-зверолюдка, рабыня, которую Сато освободил
+  first_seen: vol01
+- en: Satou
+  ru: Сато
+  kind: person
+  gender: male
+  note: главный герой, в прошлой жизни программист Итиро Судзуки; в этом мире торговец-коробейник
+  first_seen: vol01
+- en: Sister Ohna
+  ru: сестра Она
+  kind: person
+  gender: female
+  note: жрица
+  first_seen: vol01
+- en: Suzuki
+  ru: Судзуки
+  kind: person
+  gender: male
+  note: прежнее имя героя, как его звали в компании
+  first_seen: vol01
+- en: Tama
+  ru: Тама
+  kind: person
+  gender: female
+  note: девочка-зверолюдка, рабыня, которую Сато освободил
+  first_seen: vol01
+- en: Thorne
+  ru: Торн
+  kind: person
+  gender: male
+  note: рыцарь (сэр Торн), вассал графства Сэйрю
+  first_seen: vol01
+- en: Urs
+  ru: Урс
+  kind: person
+  gender: male
+  note: работорговец, позже превратившийся в малого адского демона
+  first_seen: vol01
+- en: Viscount Belton
+  ru: виконт Бельтон
+  kind: person
+  gender: male
+  note: титул и фамилия Жана Бельтона
+  first_seen: vol01
+- en: Viscount Jean Belton
+  ru: виконт Жан Бельтон
+  kind: person
+  gender: male
+  note: полное имя и титул
+  first_seen: vol01
+- en: Yamato
+  ru: Ямато
+  kind: person
+  gender: male
+  note: легендарный король-основатель, великий заклинатель
+  first_seen: vol01
+- en: Yuni
+  ru: Юни
+  kind: person
+  gender: female
+  note: дочь Марты
+  first_seen: vol01
+- en: Zena
+  ru: Зена
+  kind: person
+  gender: female
+  note: юная магическая солдатка из армии графа Сэйрю
+  first_seen: vol01
+- en: Zena Marienteil
+  ru: Зена Мариэнтель
+  kind: person
+  gender: female
+  note: полное имя Зены
+  first_seen: vol01
+- en: Center Street
+  ru: Центральная улица
+  kind: place
+  note: улица города Сэйрю
+  first_seen: vol01
+- en: Demon's Labyrinth
+  ru: Лабиринт демона
+  kind: place
+  note: подземелье, куда попадает Сато
+  first_seen: vol01
+- en: 'Demon''s Labyrinth: Bottom Floor'
+  ru: 'Лабиринт демона: нижний этаж'
+  kind: place
+  note: надпись на карте
+  first_seen: vol01
+- en: East Street
+  ru: Восточная улица
+  kind: place
+  note: улица города Сэйрю
+  first_seen: vol01
+- en: Flue Kingdom
+  ru: Королевство Флю
+  kind: place
+  note: откуда родом золотые монеты из запасов Сато
+  first_seen: vol01
+- en: Gatefront Inn
+  ru: Гостиница «У ворот»
+  kind: place
+  note: гостиница у главных ворот города
+  first_seen: vol01
+- en: Labyrinth City
+  ru: Город-лабиринт
+  kind: place
+  note: город на другом конце королевства
+  first_seen: vol01
+- en: Saga Empire
+  ru: Империя Сага
+  kind: place
+  note: государство, где призывают героев
+  first_seen: vol01
+- en: Saga Kingdom
+  ru: Королевство Сага
+  kind: place
+  note: государство с магией Призыва героя
+  first_seen: vol01
+- en: Seiryuu
+  ru: Сэйрю
+  kind: place
+  note: 'сокращённо: город или графство'
+  first_seen: vol01
+- en: Seiryuu City
+  ru: город Сэйрю
+  kind: place
+  note: ближайший к Сато город
+  first_seen: vol01
+- en: Seiryuu County
+  ru: графство Сэйрю
+  kind: place
+  note: владения графа Сэйрю в королевстве Сига
+  first_seen: vol01
+- en: Shiga Kingdom
+  ru: Королевство Сига
+  kind: place
+  note: королевство, где находятся Сэйрю
+  first_seen: vol01
+- en: Skeleton Room
+  ru: Комната скелетов
+  kind: place
+  note: ловушка в подземелье
+  first_seen: vol01
+- en: Soldiers' Stronghold
+  ru: Крепость солдат
+  kind: place
+  note: местность на карте
+  first_seen: vol01
+- en: South Street
+  ru: Южная улица
+  kind: place
+  note: улица города Сэйрю
+  first_seen: vol01
+- en: Teputa Avenue
+  ru: проспект Тепута
+  kind: place
+  note: улица города Сэйрю
+  first_seen: vol01
+- en: Valley of Dragons
+  ru: Долина драконов
+  kind: place
+  note: каньон, где Сато оказался в начале
+  first_seen: vol01
+- en: Abduction
+  ru: Похищение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Acting
+  ru: Актёрство
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Aim
+  ru: Прицеливание
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Air Cushion
+  ru: Воздушная подушка
+  kind: skill
+  note: заклинание магии ветра; в заклинании звучит как Kiheki
+  first_seen: vol01
+- en: Air Hammer
+  ru: Воздушный молот
+  kind: skill
+  note: заклинание магии ветра
+  first_seen: vol01
+- en: Alcohol Resistance
+  ru: Сопротивление алкоголю
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Amplification
+  ru: Усиление
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Ancient Scalefolk Language
+  ru: Древний язык чешуйчатых
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Animal Taming
+  ru: Приручение животных
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Area Heal
+  ru: Исцеление области
+  kind: skill
+  note: целительное заклинание, в произношении Han'i Kaifuku
+  first_seen: vol01
+- en: Assassination
+  ru: Убийство
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Bind Air
+  ru: Воздушные путы
+  kind: skill
+  note: заклинание магии ветра, в произношении Fuubaku
+  first_seen: vol01
+- en: Blast Pole
+  ru: Взрывной столб
+  kind: skill
+  note: заклинание магии пламени
+  first_seen: vol01
+- en: Blaze Magic
+  ru: Магия пламени
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Bribery
+  ru: Подкуп
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Circle of Anti-Evil
+  ru: Круг против зла
+  kind: skill
+  note: заклинание, в произношении Fuuma no Enjin
+  first_seen: vol01
+- en: Crimson Javelin
+  ru: Алое копьё
+  kind: skill
+  note: высшее заклинание
+  first_seen: vol01
+- en: 'Dark Magic: Demon'
+  ru: 'Тёмная магия: демон'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Dark Resistance
+  ru: Сопротивление тьме
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Decay Resistance
+  ru: Сопротивление гниению
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Demonology
+  ru: Демонология
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Direction
+  ru: Руководство
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Disassembly
+  ru: Разборка
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Disease Resistance
+  ru: Сопротивление болезням
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Dry
+  ru: Сушка
+  kind: skill
+  note: заклинание бытовой магии, Kansou
+  first_seen: vol01
+- en: Enemy Detection
+  ru: Обнаружение врагов
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Entomology
+  ru: Энтомология
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Estimation
+  ru: Оценка
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Everyday Magic
+  ru: Бытовая магия
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Evil-Eye Resistance
+  ru: Сопротивление дурному глазу
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Excavation
+  ru: Раскопки
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Eye of Judgment
+  ru: Око правосудия
+  kind: skill
+  note: дар, позволяющий находить преступников
+  first_seen: vol01
+- en: Fabrication
+  ru: Вымысел
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: False Accusation
+  ru: Ложное обвинение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Fear Resistance
+  ru: Сопротивление страху
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Fire Magic
+  ru: Магия огня
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Fire Shot
+  ru: Огненный выстрел
+  kind: skill
+  note: атакующее заклинание магии огня
+  first_seen: vol01
+- en: Flame Spear
+  ru: Огненное копьё
+  kind: skill
+  note: заклинание магии пламени, в произношении Honoo no Yari
+  first_seen: vol01
+- en: Flame Tongue
+  ru: Язык пламени
+  kind: skill
+  note: заклинание магии пламени виконта
+  first_seen: vol01
+- en: Haggling
+  ru: Торговля
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Hand-to-Hand Combat
+  ru: Рукопашный бой
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Heat
+  ru: Нагрев
+  kind: skill
+  note: заклинание, в произношении Kanetsu
+  first_seen: vol01
+- en: Hero Summoning
+  ru: Призыв героя
+  kind: skill
+  note: мощная магия королевства Сага
+  first_seen: vol01
+- en: Holy Magic
+  ru: Священная магия
+  kind: skill
+  note: целительная магия храмов
+  first_seen: vol01
+- en: 'Holy Magic: Parion Faith'
+  ru: 'Священная магия: вера Париона'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Judgment
+  ru: Суждение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Keen Hearing
+  ru: Чуткий слух
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Leather Crafting
+  ru: Выделка кожи
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Lightning Bolt
+  ru: Удар молнии
+  kind: skill
+  note: заклинание, в произношении Inazuma
+  first_seen: vol01
+- en: 'Lightning Magic: Demon'
+  ru: 'Магия молнии: демон'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Lightning Resistance
+  ru: Сопротивление молнии
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Lip Reading
+  ru: Чтение по губам
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Long-Distance Vision
+  ru: Дальнее зрение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Making Excuses
+  ru: Отговорки
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Meteor Shower
+  ru: Метеоритный дождь
+  kind: skill
+  note: аварийное заклинание для новичков, созданное героем
+  first_seen: vol01
+- en: Negotiation
+  ru: Переговоры
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: One-Handed Sword
+  ru: Одноручный меч
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Organization
+  ru: Организация
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Pain Resistance
+  ru: Сопротивление боли
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Paralysis Resistance
+  ru: Сопротивление параличу
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Path Finder
+  ru: Поиск пути
+  kind: skill
+  note: заклинание Зены, считывает потоки воздуха
+  first_seen: vol01
+- en: Persuasion
+  ru: Убеждение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Petrification Resistance
+  ru: Сопротивление окаменению
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Petrifying Breath
+  ru: Дыхание окаменения
+  kind: skill
+  note: врождённый навык вида
+  first_seen: vol01
+- en: Poison Resistance
+  ru: Сопротивление яду
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Poker Face
+  ru: Покерфейс
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: 'Practical Magic: Other World'
+  ru: 'Прикладная магия: иной мир'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Quick Maneuvers
+  ru: Быстрые манёвры
+  kind: skill
+  note: навык нежити-зверя
+  first_seen: vol01
+- en: Resist Fall
+  ru: Смягчение падения
+  kind: skill
+  note: заклинание, в произношении Rakkasokudo Keigen
+  first_seen: vol01
+- en: Sacred Javelin
+  ru: Священное копьё
+  kind: skill
+  note: заклинание, в произношении Seinaru Yari
+  first_seen: vol01
+- en: Scheming
+  ru: Интриги
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Search Entire Map
+  ru: Поиск по всей карте
+  kind: skill
+  note: аварийный навык
+  first_seen: vol01
+- en: Secret Maneuvers
+  ru: Тайные манёвры
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Shigan Language
+  ru: Сигайский язык
+  kind: skill
+  note: навык языка королевства Сига
+  first_seen: vol01
+- en: Shooting
+  ru: Стрельба
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Sniping
+  ru: Снайперская стрельба
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Soft Wash
+  ru: Мягкая стирка
+  kind: skill
+  note: заклинание бытовой магии, Juusenjou
+  first_seen: vol01
+- en: Spatial Mobility
+  ru: Пространственная мобильность
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Spawn Creation
+  ru: Создание порождений
+  kind: skill
+  note: врождённый навык демона
+  first_seen: vol01
+- en: Spear Thrust
+  ru: Удар копьём
+  kind: skill
+  note: навык Лизы
+  first_seen: vol01
+- en: 'Summoning Magic: Other World'
+  ru: 'Магия призыва: иной мир'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Telescopic Sight
+  ru: Телескопическое зрение
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Trap Detection
+  ru: Обнаружение ловушек
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Trap Disarming
+  ru: Обезвреживание ловушек
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Trap Setting
+  ru: Установка ловушек
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Treasure Box Unlocking
+  ru: Вскрытие сундуков
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Treasure Hunting
+  ru: Поиск сокровищ
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Turn Undead
+  ru: Изгнание нежити
+  kind: skill
+  note: приём из игр, очищающий зло
+  first_seen: vol01
+- en: Weapon Crafting
+  ru: Изготовление оружия
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Whisper Wind
+  ru: Шёпот ветра
+  kind: skill
+  note: заклинание магии ветра для передачи приказов
+  first_seen: vol01
+- en: Wind Magic
+  ru: Магия ветра
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: 'Wind Magic: Demon'
+  ru: 'Магия ветра: демон'
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Wind Protection
+  ru: Ветряная защита
+  kind: skill
+  note: заклинание магии ветра против стрел
+  first_seen: vol01
+- en: Wind Resistance
+  ru: Сопротивление ветру
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: Woodworking
+  ru: Столярное дело
+  kind: skill
+  note: навык
+  first_seen: vol01
+- en: AR
+  ru: AR
+  kind: term
+  note: дополненная реальность, метки в поле зрения героя
+  first_seen: vol01
+- en: Belton
+  ru: Бельтон
+  kind: term
+  note: знатный род виконта
+  first_seen: vol01
+- en: Boril
+  ru: Борил
+  kind: term
+  note: семья, глава которой тяжело болен
+  first_seen: vol01
+- en: Charmed
+  ru: Очарован
+  kind: term
+  note: статус
+  first_seen: vol01
+- en: EXP
+  ru: опыт
+  kind: term
+  note: шкала опыта в статусе
+  first_seen: vol01
+- en: Fantasy War World
+  ru: 'Фэнтези: мир войны'
+  kind: term
+  note: старое название WW
+  first_seen: vol01
+- en: FFL
+  ru: FFL
+  kind: term
+  note: сокращение от Freedom Fantasy Life
+  first_seen: vol01
+- en: FFW
+  ru: FFW
+  kind: term
+  note: сокращение от Freedom Fantasy World
+  first_seen: vol01
+- en: Freedom Fantasy Life
+  ru: Свободная фэнтези-жизнь
+  kind: term
+  note: название RPG, сокращённо FFL
+  first_seen: vol01
+- en: Freedom Fantasy World
+  ru: Свободный фэнтези-мир
+  kind: term
+  note: прежнее название RPG
+  first_seen: vol01
+- en: Garleon
+  ru: Гарлеон
+  kind: term
+  note: божество и храм
+  first_seen: vol01
+- en: HP
+  ru: HP
+  kind: term
+  note: очки здоровья
+  first_seen: vol01
+- en: Level Up
+  ru: Новый уровень
+  kind: term
+  note: надпись системного окна
+  first_seen: vol01
+- en: Life Drainer
+  ru: Похититель жизни
+  kind: term
+  note: название ловушки в лабиринте
+  first_seen: vol01
+- en: Marienteil
+  ru: Мариэнтель
+  kind: term
+  note: фамилия рода Зены
+  first_seen: vol01
+- en: Masterless
+  ru: Без хозяина
+  kind: term
+  note: статус раба после смерти хозяина
+  first_seen: vol01
+- en: MP
+  ru: MP
+  kind: term
+  note: очки магии
+  first_seen: vol01
+- en: Parion
+  ru: Парион
+  kind: term
+  note: божество и храм
+  first_seen: vol01
+- en: Shigan
+  ru: сигайский
+  kind: term
+  note: 'прилагательное от Сига: сигайская монета, язык'
+  first_seen: vol01
+- en: Skill Acquired
+  ru: Получен навык
+  kind: term
+  note: надпись системного окна
+  first_seen: vol01
+- en: Storage
+  ru: Хранилище
+  kind: term
+  note: пространство для хранения вещей
+  first_seen: vol01
+- en: Street Rat
+  ru: Уличная крыса
+  kind: term
+  note: отдельный член гильдии «Уличные крысы»
+  first_seen: vol01
+- en: Title Acquired
+  ru: Получен титул
+  kind: term
+  note: надпись системного окна
+  first_seen: vol01
+- en: Urion
+  ru: Урион
+  kind: term
+  note: божество, вера в которого связана с особым даром
+  first_seen: vol01
+- en: VIT
+  ru: VIT
+  kind: term
+  note: характеристика «живучесть»
+  first_seen: vol01
+- en: War World
+  ru: Мир войны
+  kind: term
+  note: браузерная стратегия, которую разрабатывал герой
+  first_seen: vol01
+- en: WW
+  ru: WW
+  kind: term
+  note: сокращённо War World, браузерная игра
+  first_seen: vol01
+- en: Zaicuon
+  ru: Зайкуон
+  kind: term
+  gender: male
+  note: божество, которому поклоняются в храме
+  first_seen: vol01
+- en: Bug Killer
+  ru: Убийца насекомых
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Count Seiryuu
+  ru: граф Сэйрю
+  kind: title
+  gender: male
+  note: правитель графства Сэйрю
+  first_seen: vol01
+- en: Dances with Demons
+  ru: Танцующий с демонами
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Demon Slayer
+  ru: Убийца демонов
+  kind: title
+  note: 'серия титулов с уточнением в скобках: [Greater] — великих'
+  first_seen: vol01
+- en: Dragon Slayer
+  ru: Убийца драконов
+  kind: title
+  note: 'серия титулов с уточнением в скобках: [Lesser] — младших, [Fully Grown] — взрослых, [Ancient] — древних, [God] —
+    богов'
+  first_seen: vol01
+- en: Duke Ougoch
+  ru: герцог Огоч
+  kind: title
+  gender: male
+  note: правитель юга; его столица была первой столицей королевства Сига
+  first_seen: vol01
+- en: Godkiller
+  ru: Убийца богов
+  kind: title
+  note: титул за убийство бога-дракона
+  first_seen: vol01
+- en: Hero
+  ru: Герой
+  kind: title
+  note: призванный воин, способный владеть священными мечами
+  first_seen: vol01
+- en: King Yamato
+  ru: король Ямато
+  kind: title
+  gender: male
+  note: легендарный король-основатель, призванный героем
+  first_seen: vol01
+- en: Labyrinth Conqueror
+  ru: Покоритель лабиринта
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Labyrinth Explorer
+  ru: Исследователь лабиринта
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Lifesaver
+  ru: Спаситель жизни
+  kind: title
+  note: полученный титул
+  first_seen: vol01
+- en: Lizardman Slayer
+  ru: Убийца ящеролюдов
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Mad Princess
+  ru: Безумная принцесса
+  kind: title
+  gender: female
+  note: прозвище Арисы
+  first_seen: vol01
+- en: Merciless One
+  ru: Беспощадный
+  kind: title
+  note: титул
+  first_seen: vol01
+- en: Oracle
+  ru: Оракул
+  kind: title
+  gender: female
+  note: жрица, служащая божеству
+  first_seen: vol01
+- en: Parion Oracle
+  ru: Оракул Париона
+  kind: title
+  gender: female
+  note: жрица, служащая божеству Парион
+  first_seen: vol01
+- en: Witch of the Lost Kingdom
+  ru: Ведьма погибшего королевства
+  kind: title
+  gender: female
+  note: титул Арисы
+  first_seen: vol01

@@ -107,7 +107,10 @@ class Translator:
 
     def translate_chunk(self, volume: str, chunk: Chunk, prev: list[str]) -> list[str]:
         src = chunk.source_text()
-        h = text_hash(src + "\n" + self.system_static())
+        # Ключ кэша: текст куска + стиль + только те записи глоссария, что в нём встречаются.
+        # Правка одного имени переводит заново лишь куски, где оно есть.
+        relevant = Glossary.render(self.glossary.slice_for(src))
+        h = text_hash(src + "\n" + self.style + "\n" + relevant)
         cached = self.store.get_chunk(volume, chunk.no, h)
         n = len(chunk.blocks)
         if cached is not None:
